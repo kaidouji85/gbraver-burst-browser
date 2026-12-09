@@ -10,6 +10,7 @@ import {
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";
 import { NPCBattleStage } from "../arcade-mode/stages/npc-battle-stage";
+import { loadBrowserConfig } from "../config/repository/local-storage";
 import { createSeriousMatchEvent } from "../custom-battle-events/serious-match-event";
 import { GameProps } from "../game-props";
 import { NPCBattleRoom } from "../npc/npc-battle-room";
@@ -55,7 +56,7 @@ export async function startNPCBattleStage(
   const battleProgress = {
     progress: (v: Command) => Promise.resolve(npcBattle.progress(v)),
   };
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   props.renderer.setPixelRatio(config.webGLPixelRatio);
   const players: [Player, Player] = [npcBattle.player, npcBattle.enemy];
   props.resources = await updateBattleSceneResources({

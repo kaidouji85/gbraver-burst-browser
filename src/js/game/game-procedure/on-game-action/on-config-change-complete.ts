@@ -1,3 +1,4 @@
+import { saveBrowserConfig } from "../../config/repository/local-storage";
 import { ConfigChangeComplete } from "../../game-actions/config-change-complete";
 import { GameProps } from "../../game-props";
 import { applyBattleWindowFontSize } from "../apply-battle-window-font-size";
@@ -27,7 +28,7 @@ export async function onConfigChangeComplete(options: Options): Promise<void> {
     action.config.performanceStatsVisibility,
   );
   applyBattleWindowFontSize(action.config.battleWindowFontSize);
-  await props.config.save(action.config);
+  saveBrowserConfig(action.config);
   const title = await startTitle(props);
   title.startTitleBackgroundLoop();
   await props.fader.fadeIn();

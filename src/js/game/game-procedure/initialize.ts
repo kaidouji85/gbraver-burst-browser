@@ -5,6 +5,7 @@ import { loadSharedResources } from "../../resource/loading/load-shared-resource
 import { PathIds } from "../../resource/path/ids";
 import { preloadImages } from "../../resource/preload-images";
 import { loadServiceWorker } from "../../service-worker/load-service-worker";
+import { loadBrowserConfig } from "../config/repository/local-storage";
 import { GameProps } from "../game-props";
 import { applyBattleWindowFontSize } from "./apply-battle-window-font-size";
 import { applyPerformanceStatsVisibility } from "./apply-performance-stats-visibility";
@@ -28,7 +29,7 @@ export async function initialize(props: GameProps): Promise<void> {
   const resourceLoading = loadBootResources(props);
   props.resources = await resourceLoading.resources;
   const [config] = await Promise.all([
-    props.config.load(),
+    loadBrowserConfig(),
     preloadImages(props.resources, [PathIds.CLOSER, PathIds.BATTERY_ICON]),
   ]);
   applyPerformanceStatsVisibility(props, config.performanceStatsVisibility);

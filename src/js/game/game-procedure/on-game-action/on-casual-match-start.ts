@@ -1,4 +1,5 @@
 import { waitTime } from "../../../event/wait/wait-time";
+import { loadBrowserConfig } from "../../config/repository/local-storage";
 import { CasualMatchStart } from "../../game-actions/casual-match-start";
 import { GameProps } from "../../game-props";
 import { MAX_LOADING_TIME } from "../../scenes/dom-scenes/dom-scene-binder/max-loading-time";
@@ -29,7 +30,7 @@ export async function onCasualMatchStart(options: Options): Promise<void> {
     casualMatch: { type: "PlayerSelect" },
   };
   await props.fader.fadeOut();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   await Promise.race([
     bindPlayerSelectAccordingToConfig(
       props,
