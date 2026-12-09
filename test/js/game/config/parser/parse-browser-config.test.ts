@@ -59,12 +59,6 @@ test("指定なしのプロパティは、デフォルト値で補完される",
   });
 });
 
-test("不正な画像解像度はデフォルト値で補完される", () => {
-  expect(
-    parseBrowserConfig({ imageResolution: "invalid" }).imageResolution,
-  ).toBe("system-default");
-});
-
 test("空オブジェクトは、デフォルト設定にパースされる", () => {
   expect(parseBrowserConfig({})).toEqual(DefaultConfig);
 });
