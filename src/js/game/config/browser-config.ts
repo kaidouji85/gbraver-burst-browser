@@ -12,6 +12,12 @@ export const WebGLPixelRatios = [0.5, 0.75, 1, 2];
 /** WebGLピクセルレート */
 export type WebGLPixelRatio = (typeof WebGLPixelRatios)[number];
 
+/** 画像解像度をあつめたもの */
+export const ImageResolutions = ["system-default", "high", "low"] as const;
+
+/** 画像解像度 */
+export type ImageResolution = (typeof ImageResolutions)[number];
+
 /** 設定可能な戦闘アニメタイムスケールをあつめたもの */
 export const BattleAnimationTimeScales = [1, 0.5, 0.25] as const;
 
