@@ -5,23 +5,29 @@ import {
 import { ROOT_CLASS } from "./class-name";
 import imageResolutionTemplate from "./image-resolution.hbs";
 
+/** 画像解像度オプション */
 type ImageResolutionOption = {
+  /** ラベル */
   label: string;
+  /** 説明文 */
   description: string;
 };
 
+/** 画像解像度オプションをあつめたもの */
 const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
   "system-default": {
-    label: "システム標準",
-    description: "システム標準の画像解像度を使用します。",
+    label: "自動",
+    description:
+      "デバイスに応じた解像度が自動選択されます。PC、タブレットは「高」、低性能端末は「低」が選択されます。",
   },
   high: {
     label: "高",
-    description: "画質を優先します。端末への負荷が高くなる場合があります。",
+    description:
+      "高解像度の画像を使用します。PC、タブレットなどの高性能端末向けです。",
   },
   low: {
     label: "低",
-    description: "画質を抑えて、端末への負荷を軽減します。",
+    description: "低解像度の画像を使用します。低性能端末向けです。",
   },
 };
 
