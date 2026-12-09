@@ -15,7 +15,7 @@ type ImageResolutionOption = {
 
 /** 画像解像度オプションをあつめたもの */
 const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
-  "system-default": {
+  auto: {
     label: "自動",
     description:
       "デバイスに応じた解像度が自動選択されます。PC、タブレットは「高」、低性能端末は「低」が選択されます。",

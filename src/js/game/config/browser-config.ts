@@ -13,7 +13,7 @@ export const WebGLPixelRatios = [0.5, 0.75, 1, 2];
 export type WebGLPixelRatio = (typeof WebGLPixelRatios)[number];
 
 /** 画像解像度をあつめたもの */
-export const ImageResolutions = ["system-default", "high", "low"] as const;
+export const ImageResolutions = ["auto", "high", "low"] as const;
 
 /** 画像解像度 */
 export type ImageResolution = (typeof ImageResolutions)[number];

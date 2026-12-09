@@ -4,7 +4,7 @@ import { isConfigChanged } from "../../../../src/js/game/config/config-changed";
 const origin: GBraverBurstBrowserConfig = {
   playerSelectorType: "open",
   webGLPixelRatio: 2,
-  imageResolution: "system-default",
+  imageResolution: "auto",
   battleAnimationTimeScale: 1,
   battleControllerType: "BigButton",
   playerPilotVisibility: "visible",

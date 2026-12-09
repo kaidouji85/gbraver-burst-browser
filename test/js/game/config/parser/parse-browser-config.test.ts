@@ -6,7 +6,7 @@ test("ブラウザ設定を正しくパースできる", () => {
   const data: GBraverBurstBrowserConfig = {
     playerSelectorType: "open",
     webGLPixelRatio: 2,
-    imageResolution: "system-default",
+    imageResolution: "auto",
     battleAnimationTimeScale: 1,
     playerPilotVisibility: "visible",
     battleControllerType: "BigButton",
@@ -57,6 +57,12 @@ test("指定なしのプロパティは、デフォルト値で補完される",
     webGLPixelRatio: 2,
     battleAnimationTimeScale: 1,
   });
+});
+
+test("旧画像解像度値はデフォルト値autoで補完される", () => {
+  expect(
+    parseBrowserConfig({ imageResolution: "system-default" }).imageResolution,
+  ).toBe("auto");
 });
 
 test("空オブジェクトは、デフォルト設定にパースされる", () => {
