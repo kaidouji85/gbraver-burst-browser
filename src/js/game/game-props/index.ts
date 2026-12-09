@@ -10,7 +10,6 @@ import { ResourceRoot } from "../../resource/resource-root";
 import { BGMManagerContainer } from "../../sounds/bgm/bgm-manager";
 import { SEPlayerContainer } from "../../sounds/se/se-player";
 import { Renderer } from "../../web-gl/render";
-import { GBraverBurstBrowserConfigRepository } from "../config/repository/repository";
 import { DOMDialogBinder } from "../dialogs/dom-dialog-binder";
 import { PostBattleFloater } from "../floaters/post-battle";
 import { DOMFader } from "../game-dom/dom-fader/dom-fader";
@@ -64,9 +63,6 @@ export interface GameProps
   performanceStats: PerformanceStats | null;
   /** ServiceWorkerRegistrationのキャッシュ */
   serviceWorker: ServiceWorkerRegistration | null;
-
-  /** ブラウザ設定リポジトリ */
-  readonly config: GBraverBurstBrowserConfigRepository;
 
   /** 現在進行中のフロー */
   inProgress: InProgress;

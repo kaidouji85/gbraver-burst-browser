@@ -1,6 +1,7 @@
 import { waitTime } from "../../../event/wait/wait-time";
 import { PathIds } from "../../../resource/path/ids";
 import { preloadImages } from "../../../resource/preload-images";
+import { loadBrowserConfig } from "../../config/repository/local-storage";
 import { ArcadeStart } from "../../game-actions/arcade-start";
 import { GameProps } from "../../game-props";
 import { MAX_LOADING_TIME } from "../../scenes/dom-scenes/dom-scene-binder/max-loading-time";
@@ -32,7 +33,7 @@ export async function onArcadeStart(options: Options): Promise<void> {
     },
   };
   await props.fader.fadeOut();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   await Promise.race([
     Promise.all([
       bindPlayerSelectAccordingToConfig(

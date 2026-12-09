@@ -1,3 +1,4 @@
+import { loadBrowserConfig } from "../../config/repository/local-storage";
 import { ConfigChangeCancel } from "../../game-actions/config-change-cancel";
 import { GameProps } from "../../game-props";
 import { applyBattleWindowFontSize } from "../apply-battle-window-font-size";
@@ -20,7 +21,7 @@ type Options = {
 export async function onConfigChangeCancel(options: Options): Promise<void> {
   const { props } = options;
   await props.fader.fadeOut();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   applyBattleWindowFontSize(config.battleWindowFontSize);
   await applySoundVolume(props, config);
   const title = await startTitle(props);

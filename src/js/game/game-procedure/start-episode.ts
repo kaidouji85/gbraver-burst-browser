@@ -9,6 +9,7 @@ import {
 } from "../../resource/preload-images";
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";
+import { loadBrowserConfig } from "../config/repository/local-storage";
 import { GameProps } from "../game-props";
 import { NPCBattleRoom } from "../npc/npc-battle-room";
 import { MAX_LOADING_TIME } from "../scenes/dom-scenes/dom-scene-binder/max-loading-time";
@@ -52,7 +53,7 @@ export async function startEpisode(options: {
   await Promise.race([scene.waitUntilLoaded(), waitTime(MAX_LOADING_TIME)]);
   await props.fader.fadeIn();
   const startTutorialStageTime = Date.now();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   props.renderer.setPixelRatio(config.webGLPixelRatio);
   const players: [Player, Player] = [npcBattle.player, npcBattle.enemy];
   props.resources = await updateBattleSceneResources({

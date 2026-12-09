@@ -13,6 +13,7 @@ import {
 import { SOUND_IDS } from "../../resource/sound/ids";
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";
+import { loadBrowserConfig } from "../config/repository/local-storage";
 import { createSeriousMatchEvent } from "../custom-battle-events/serious-match-event";
 import { NetworkErrorDialog } from "../dialogs/network-error";
 import { ENEMY_THINKING } from "../dialogs/waiting/captions";
@@ -92,7 +93,7 @@ export async function startNetworkBattle(
   await Promise.race([scene.waitUntilLoaded(), waitTime(MAX_LOADING_TIME)]);
   await props.fader.fadeIn();
   const battleProgress = createBattleProgress(props, battle);
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   props.renderer.setPixelRatio(config.webGLPixelRatio);
   const players: [Player, Player] = [battle.player, battle.enemy];
   props.resources = await updateBattleSceneResources({

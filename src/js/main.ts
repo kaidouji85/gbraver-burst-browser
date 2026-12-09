@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { ConfigJSON, fetchConfigJSON } from "./config-json";
 import { isMobile } from "./dom/device-ditect/is-mobile";
 import { Game } from "./game";
-import { createLocalStorageConfigRepository } from "./game/config/repository/local-storage";
 import { NetworkContext } from "./game/network-context";
 import { createOfflineLanContext } from "./game/network-context/offline-lan";
 import { createOnlineContext } from "./game/network-context/online";
@@ -87,7 +86,6 @@ export async function main(): Promise<void> {
     resourceRoot,
     webglPowerPreference,
     networkContext,
-    config: createLocalStorageConfigRepository(),
     howToPlayURL: GBRAVER_BURST_HOW_TO_PLAY_URL,
     characterDescriptionURL: GBRAVER_BURST_CHARACTER_DESCRIPTION_URL,
     termsOfServiceURL: GBRAVER_BURST_TERMS_OF_SERVICE_URL,

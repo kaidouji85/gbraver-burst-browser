@@ -1,4 +1,5 @@
 import { waitTime } from "../../../event/wait/wait-time";
+import { loadBrowserConfig } from "../../config/repository/local-storage";
 import { PrivateMatchHostStart } from "../../game-actions/private-match-host-start";
 import { GameProps } from "../../game-props";
 import { MAX_LOADING_TIME } from "../../scenes/dom-scenes/dom-scene-binder/max-loading-time";
@@ -29,7 +30,7 @@ export async function onPrivateMatchHostStart(options: Options): Promise<void> {
     privateMatchHost: { type: "PlayerSelect" },
   };
   await props.fader.fadeOut();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   await Promise.race([
     bindPlayerSelectAccordingToConfig(
       props,
