@@ -32,6 +32,17 @@ export const extractWebGLPixelRatioSelector = (
   document.createElement("div");
 
 /**
+ * 画像解像度セレクタを抽出する
+ * @param root 抽出対象となるルート要素
+ * @returns 抽出結果
+ */
+export const extractImageResolutionSelector = (
+  root: HTMLElement,
+): HTMLElement =>
+  root.querySelector(`[data-id="imageResolutionSelector"]`) ??
+  document.createElement("div");
+
+/**
  * バトルコントローラータイプセレクタを抽出する
  * @param root 抽出対象となるルート要素
  * @returns 抽出結果

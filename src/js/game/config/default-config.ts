@@ -2,6 +2,7 @@
 export const DefaultConfig = {
   playerSelectorType: "open",
   webGLPixelRatio: 2,
+  imageResolution: "system-default",
   battleAnimationTimeScale: 1,
   battleControllerType: "BigButton",
   playerPilotVisibility: "visible",

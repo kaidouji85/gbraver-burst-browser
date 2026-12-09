@@ -6,6 +6,7 @@ test("ブラウザ設定を正しくパースできる", () => {
   const data: GBraverBurstBrowserConfig = {
     playerSelectorType: "open",
     webGLPixelRatio: 2,
+    imageResolution: "system-default",
     battleAnimationTimeScale: 1,
     playerPilotVisibility: "visible",
     battleControllerType: "BigButton",
@@ -22,6 +23,7 @@ test("データ型が異なっても、ある程度はパースできる", () =>
     parseBrowserConfig({
       playerSelectorType: "secret",
       webGLPixelRatio: "2",
+      imageResolution: "high",
       battleAnimationTimeScale: "1",
       battleControllerType: "BigButton",
       playerPilotVisibility: "visible",
@@ -33,6 +35,7 @@ test("データ型が異なっても、ある程度はパースできる", () =>
   ).toEqual({
     playerSelectorType: "secret",
     webGLPixelRatio: 2,
+    imageResolution: "high",
     battleAnimationTimeScale: 1,
     battleControllerType: "BigButton",
     playerPilotVisibility: "visible",
@@ -54,6 +57,12 @@ test("指定なしのプロパティは、デフォルト値で補完される",
     webGLPixelRatio: 2,
     battleAnimationTimeScale: 1,
   });
+});
+
+test("不正な画像解像度はデフォルト値で補完される", () => {
+  expect(
+    parseBrowserConfig({ imageResolution: "invalid" }).imageResolution,
+  ).toBe("system-default");
 });
 
 test("空オブジェクトは、デフォルト設定にパースされる", () => {

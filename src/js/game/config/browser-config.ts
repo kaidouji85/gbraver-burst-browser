@@ -54,6 +54,8 @@ export type GBraverBurstBrowserConfig = {
   playerSelectorType: PlayerSelectorType;
   /** WebGLピクセルレート */
   webGLPixelRatio: WebGLPixelRatio;
+  /** 画像解像度 */
+  imageResolution: ImageResolution;
   /** 戦闘アニメタイムスケール */
   battleAnimationTimeScale: BattleAnimationTimeScale;
   /** 戦闘シーンコントローラータイプ */

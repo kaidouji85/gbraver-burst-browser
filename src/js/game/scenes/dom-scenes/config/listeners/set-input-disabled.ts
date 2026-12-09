@@ -13,6 +13,9 @@ export function setInputDisabled(props: ConfigProps): void {
   props.webGLPixelRatioSelector.querySelectorAll("input").forEach((input) => {
     input.disabled = true;
   });
+  props.imageResolutionSelector.querySelectorAll("input").forEach((input) => {
+    input.disabled = true;
+  });
   props.battleControllerTypeSelector
     .querySelectorAll("input")
     .forEach((input) => {

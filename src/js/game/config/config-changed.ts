@@ -13,6 +13,7 @@ export function isConfigChanged(
   return (
     origin.playerSelectorType !== update.playerSelectorType ||
     origin.webGLPixelRatio !== update.webGLPixelRatio ||
+    origin.imageResolution !== update.imageResolution ||
     origin.battleWindowFontSize !== update.battleWindowFontSize ||
     origin.battleControllerType !== update.battleControllerType ||
     origin.playerPilotVisibility !== update.playerPilotVisibility ||
