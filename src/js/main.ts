@@ -5,10 +5,12 @@ import * as THREE from "three";
 import { ConfigJSON, fetchConfigJSON } from "./config-json";
 import { isMobile } from "./dom/device-ditect/is-mobile";
 import { Game } from "./game";
+import { loadBrowserConfig } from "./game/config/repository/local-storage";
 import { NetworkContext } from "./game/network-context";
 import { createOfflineLanContext } from "./game/network-context/offline-lan";
 import { createOnlineContext } from "./game/network-context/online";
 import { createStandAloneContext } from "./game/network-context/stand-alone";
+import { GBraverBurstBrowserConfig } from "./game/config/browser-config";
 
 /** webpack.config.js Webpack Define Pluginで定義したグローバル変数 */
 declare let GBRAVER_BURST_DESKTOP_RESOURCE_ROOT: string;
@@ -75,13 +77,37 @@ async function createNetworkContext(
 }
 
 /**
+ * 状況に応じたリソースルートを取得する
+ * @param browserConfig ブラウザ設定
+ * @param isMobileDevice モバイル環境かどうか
+ * @returns 取得結果
+ */
+const getResourceRoot = (
+  browserConfig: GBraverBurstBrowserConfig,
+  isMobileDevice: boolean,
+) => {
+  switch (browserConfig.imageResolution) {
+    case "auto":
+      return isMobileDevice ? mobileResourceRoot : desktopResourceRoot;
+    case "high":
+      return desktopResourceRoot;
+    case "low":
+      return mobileResourceRoot;
+  }
+};
+
+/**
  * Gブレイバーバーストのエントリポイント
  */
 export async function main(): Promise<void> {
   const configJSON = await fetchConfigJSON();
   const networkContext = await createNetworkContext(configJSON);
-  const resourceRoot = isMobile() ? mobileResourceRoot : desktopResourceRoot;
-  const webglPowerPreference = isMobile() ? "low-power" : "high-performance";
+  const browserConfig = loadBrowserConfig();
+  const isMobileDevice = isMobile();
+  const resourceRoot = getResourceRoot(browserConfig, isMobileDevice);
+  const webglPowerPreference = isMobileDevice
+    ? "low-power"
+    : "high-performance";
   const game = new Game({
     resourceRoot,
     webglPowerPreference,
