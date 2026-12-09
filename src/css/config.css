@@ -89,11 +89,7 @@
 
 .config__battle-animation-time-scale-selector,
 .config__battle-window-font-size-selector,
-.config__webgl-pixel-ratio-selector {
-  display: flex;
-  gap: calc(var(--responsive-font-size) * 2);
-}
-
+.config__webgl-pixel-ratio-selector,
 .config__image-resolution-selector {
   display: flex;
   gap: calc(var(--responsive-font-size) * 2);
