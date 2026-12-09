@@ -7,6 +7,8 @@ const Keys = {
   PlayerSelectorType: "PlayerSelectorType",
   /** WebGLのピクセルレート */
   WebGLPixelRatio: "WebGLPixelRatio",
+  /** 画像解像度 */
+  ImageResolution: "ImageResolution",
   /** 戦闘アニメタイムスケール */
   BattleAnimationTimeScale: "BattleAnimationTimeScale",
   /** 戦闘画面コントローラータイプ */
@@ -30,6 +32,7 @@ const Keys = {
 export const saveBrowserConfig = (config: GBraverBurstBrowserConfig): void => {
   localStorage.setItem(Keys.PlayerSelectorType, config.playerSelectorType);
   localStorage.setItem(Keys.WebGLPixelRatio, `${config.webGLPixelRatio}`);
+  localStorage.setItem(Keys.ImageResolution, config.imageResolution);
   localStorage.setItem(
     Keys.BattleAnimationTimeScale,
     `${config.battleAnimationTimeScale}`,
@@ -56,6 +59,7 @@ export const loadBrowserConfig = (): GBraverBurstBrowserConfig =>
   parseBrowserConfig({
     playerSelectorType: localStorage.getItem(Keys.PlayerSelectorType),
     webGLPixelRatio: localStorage.getItem(Keys.WebGLPixelRatio),
+    imageResolution: localStorage.getItem(Keys.ImageResolution),
     battleAnimationTimeScale: localStorage.getItem(
       Keys.BattleAnimationTimeScale,
     ),

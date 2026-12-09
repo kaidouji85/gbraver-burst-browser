@@ -17,6 +17,7 @@ import {
   extractBgmVolumeSelector,
   extractBgmVolumeValue,
   extractConfigChange,
+  extractImageResolutionSelector,
   extractPerformanceStatsVisibilitySelector,
   extractPlayerPilotVisibilitySelector,
   extractPlayerSelectorTypeSelector,
@@ -47,6 +48,8 @@ export type ConfigProps = BGMManagerContainer &
     battleWindowFontSizeSelector: HTMLElement;
     /** webglピクセルレートセレクタ */
     webGLPixelRatioSelector: HTMLElement;
+    /** 画像解像度セレクタ */
+    imageResolutionSelector: HTMLElement;
     /** bgm音量セレクタ */
     bgmVolumeSelector: HTMLInputElement;
     /** bgm音量値 */
@@ -107,6 +110,7 @@ export function createConfigProps(params: PropsCreatorParams): ConfigProps {
     battleAnimationTimeScaleSelector:
       extractBattleAnimationTimeScaleSelector(root),
     webGLPixelRatioSelector: extractWebGLPixelRatioSelector(root),
+    imageResolutionSelector: extractImageResolutionSelector(root),
     bgmVolumeSelector: extractBgmVolumeSelector(root),
     battleWindowFontSizeSelector: extractBattleWindowFontSizeSelector(root),
     battleControllerTypeSelector: extractBattleControllerTypeSelector(root),

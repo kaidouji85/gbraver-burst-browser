@@ -60,6 +60,7 @@
 
 .config__player-selector-type-caption,
 .config__webgl-pixel-ratio-caption,
+.config__image-resolution-caption,
 .config__battle-animation-time-scale-caption,
 .config__battle-controller-type-caption,
 .config__player-pilot-visibility-caption,
@@ -75,6 +76,7 @@
 
 .config__player-selector-type-description,
 .config__webgl-pixel-ratio-description,
+.config__image-resolution-description,
 .config__battle-controller-type-description,
 .config__player-pilot-visibility-description,
 .config__battle-animation-time-scale-description,
@@ -94,6 +96,7 @@
 
 .config__player-selector-type-selector,
 .config__battle-controller-type-selector,
+.config__image-resolution-selector,
 .config__player-pilot-visibility-selector {
   font-size: var(--font-size);
   display: flex;
@@ -103,6 +106,7 @@
 
 .config__player-selector-type-label,
 .config__webgl-pixel-ratio-selector-label,
+.config__image-resolution-selector-label,
 .config__battle-animation-time-scale-label,
 .config__battle-controller-type-label,
 .config__player-pilot-visibility-label,
@@ -114,6 +118,7 @@
 
 .config__player-selector-type-radio,
 .config__webgl-pixel-ratio-selector-radio,
+.config__image-resolution-selector-radio,
 .config__battle-animation-time-scale-radio,
 .config__battle-controller-type-radio,
 .config__player-pilot-visibility-radio,
@@ -127,6 +132,7 @@
 .config__player-selector-type-detail,
 .config__big-button-detail,
 .config__mini-controller-detail,
+.config__image-resolution-detail,
 .config__player-pilot-visibility-detail {
   padding-left: calc(var(--responsive-font-size) * 1);
 }

@@ -4,6 +4,7 @@ import { isConfigChanged } from "../../../../src/js/game/config/config-changed";
 const origin: GBraverBurstBrowserConfig = {
   playerSelectorType: "open",
   webGLPixelRatio: 2,
+  imageResolution: "auto",
   battleAnimationTimeScale: 1,
   battleControllerType: "BigButton",
   playerPilotVisibility: "visible",
@@ -23,6 +24,14 @@ test("ロボ、パイロット選択タイプの変更を正しく検知でき�
 
 test("WebGLピクセルレートの変更を正しく検知できる", () => {
   const update: GBraverBurstBrowserConfig = { ...origin, webGLPixelRatio: 1 };
+  expect(isConfigChanged(origin, update)).toBe(true);
+});
+
+test("画像解像度の変更を正しく検知できる", () => {
+  const update: GBraverBurstBrowserConfig = {
+    ...origin,
+    imageResolution: "high",
+  };
   expect(isConfigChanged(origin, update)).toBe(true);
 });
 
