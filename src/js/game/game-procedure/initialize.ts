@@ -28,10 +28,8 @@ export async function initialize(props: GameProps): Promise<void> {
 
   const resourceLoading = loadBootResources(props);
   props.resources = await resourceLoading.resources;
-  const [config] = await Promise.all([
-    loadBrowserConfig(),
-    preloadImages(props.resources, [PathIds.CLOSER, PathIds.BATTERY_ICON]),
-  ]);
+  const config = loadBrowserConfig();
+  await preloadImages(props.resources, [PathIds.CLOSER, PathIds.BATTERY_ICON]);
   applyPerformanceStatsVisibility(props, config.performanceStatsVisibility);
   applyBattleWindowFontSize(config.battleWindowFontSize);
   await applySoundVolume(props, config);
