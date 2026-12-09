@@ -21,7 +21,7 @@ const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
       "デバイスに応じた解像度が自動選択されます。PC、タブレットは「高画質」、モバイルは「軽量」が選択されます。",
   },
   high: {
-    label: "高画質",
+    label: "高解像度",
     description:
       "PC、タブレットなどの高性能端末向けに、高解像度の画像を使用します。",
   },
