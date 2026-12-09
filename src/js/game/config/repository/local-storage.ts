@@ -24,6 +24,52 @@ const Keys = {
   PerformanceStatsVisibility: "PerformanceStatsVisibility",
 };
 
+/**
+ * ブラウザ設定をローカルストレージに保存する
+ * @param config 設定内容
+ */
+const saveBrowserConfig = (config: GBraverBurstBrowserConfig): void => {
+  localStorage.setItem(Keys.PlayerSelectorType, config.playerSelectorType);
+  localStorage.setItem(Keys.WebGLPixelRatio, `${config.webGLPixelRatio}`);
+  localStorage.setItem(
+    Keys.BattleAnimationTimeScale,
+    `${config.battleAnimationTimeScale}`,
+  );
+  localStorage.setItem(Keys.BattleControllerType, config.battleControllerType);
+  localStorage.setItem(
+    Keys.PlayerPilotVisibility,
+    config.playerPilotVisibility,
+  );
+  localStorage.setItem(Keys.BattleWindowFontSize, config.battleWindowFontSize);
+  localStorage.setItem(Keys.BGMVolume, `${config.bgmVolume}`);
+  localStorage.setItem(Keys.SEVolume, `${config.seVolume}`);
+  localStorage.setItem(
+    Keys.PerformanceStatsVisibility,
+    config.performanceStatsVisibility,
+  );
+};
+
+/**
+ * ローカルストレージからブラウザ設定を読み込む
+ * @returns 読み込んだブラウザ設定
+ */
+const loadGBrowserConfig = (): GBraverBurstBrowserConfig =>
+  parseBrowserConfig({
+    playerSelectorType: localStorage.getItem(Keys.PlayerSelectorType),
+    webGLPixelRatio: localStorage.getItem(Keys.WebGLPixelRatio),
+    battleAnimationTimeScale: localStorage.getItem(
+      Keys.BattleAnimationTimeScale,
+    ),
+    battleControllerType: localStorage.getItem(Keys.BattleControllerType),
+    playerPilotVisibility: localStorage.getItem(Keys.PlayerPilotVisibility),
+    battleWindowFontSize: localStorage.getItem(Keys.BattleWindowFontSize),
+    bgmVolume: localStorage.getItem(Keys.BGMVolume),
+    seVolume: localStorage.getItem(Keys.SEVolume),
+    performanceStatsVisibility: localStorage.getItem(
+      Keys.PerformanceStatsVisibility,
+    ),
+  });
+
 /** ブラウザ設定リポジトリのLocalStorage実装 */
 class LocalStorageConfigRepository implements GBraverBurstBrowserConfigRepository {
   /** @override */
