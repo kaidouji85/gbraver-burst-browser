@@ -6,6 +6,7 @@ import { battleAnimationTimeScaleOptions } from "./battle-animation-time-scale-o
 import { battleControllerTypeItems } from "./battle-controller-type-items";
 import { battleWindowFontSizeItem } from "./battle-window-font-size-item";
 import { ROOT_CLASS } from "./class-name";
+import { imageResolutionOptions } from "./image-resolution-options";
 import { playerPilotVisibilityOptions } from "./player-pilot-visibility-options";
 import { playerSelectorTypeItems } from "./player-selector-types";
 import rootInnerHTMLTemplate from "./root-inner-html.hbs";
@@ -23,6 +24,7 @@ export function rootInnerHTML(config: GBraverBurstBrowserConfig): string {
     config.playerSelectorType,
   );
   const webGLPixelRatios = webGLPixelRatioOptions(config.webGLPixelRatio);
+  const imageResolutions = imageResolutionOptions(config.imageResolution);
   const battleAnimationTimeScales = battleAnimationTimeScaleOptions(
     config.battleAnimationTimeScale,
   );
@@ -46,6 +48,7 @@ export function rootInnerHTML(config: GBraverBurstBrowserConfig): string {
     playerSelectorTypes,
     battleAnimationTimeScales,
     webGLPixelRatios,
+    imageResolutions,
     battleControllerTypes,
     playerPilotVisibilities,
     battleWindowFontSizes,

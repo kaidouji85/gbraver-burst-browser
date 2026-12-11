@@ -5,6 +5,7 @@ import { DefaultConfig } from "../default-config";
 import { BattleAnimationTimeScaleSchema } from "./battle-animation-time-scale";
 import { BattleControllerTypeSchema } from "./battle-controller-type";
 import { BattleWindowFontSizeSchema } from "./battle-window-font-size";
+import { ImageResolutionSchema } from "./image-resolution";
 import { PerformanceStatsVisibilitySchema } from "./performance-stats-visibility";
 import { PlayerPilotVisibilitySchema } from "./player-pilot-visibility";
 import { PlayerSelectorTypeSchema } from "./player-selector-type";
@@ -17,6 +18,7 @@ export const BrowserConfigSchema = z.object({
     DefaultConfig.playerSelectorType,
   ),
   webGLPixelRatio: WebGLPixelRatioSchema.catch(DefaultConfig.webGLPixelRatio),
+  imageResolution: ImageResolutionSchema.catch(DefaultConfig.imageResolution),
   battleAnimationTimeScale: BattleAnimationTimeScaleSchema.catch(
     DefaultConfig.battleAnimationTimeScale,
   ),

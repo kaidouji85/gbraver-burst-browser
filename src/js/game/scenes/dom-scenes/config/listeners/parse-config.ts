@@ -46,6 +46,20 @@ const parseWebGLPixelRatio = (props: ConfigProps) => {
 };
 
 /**
+ * 画面の入力値から画像解像度をパースする
+ * @param props シーンプロパティ
+ * @returns パース結果、パースできなかった場合はnull
+ */
+const parseImageResolution = (props: ConfigProps) => {
+  const foundImageResolution = props.imageResolutionSelector.querySelector(
+    'input[type="radio"]:checked',
+  );
+  return foundImageResolution instanceof HTMLInputElement
+    ? foundImageResolution.value
+    : null;
+};
+
+/**
  * 画面の入力値からバトルコントローラータイプをパースする
  * @param props シーンプロパティ
  * @returns パース結果、パースできなかった場合はnull
@@ -115,6 +129,7 @@ export const parseConfig = (props: ConfigProps): GBraverBurstBrowserConfig =>
     playerSelectorType: parsePlayerSelectorType(props),
     battleAnimationTimeScale: parseBattleAnimationTimeScale(props),
     webGLPixelRatio: parseWebGLPixelRatio(props),
+    imageResolution: parseImageResolution(props),
     battleControllerType: parseBattleControllerType(props),
     playerPilotVisibility: parsePlayerPilotVisibility(props),
     battleWindowFontSize: parseBattleWindowFontSize(props),

@@ -1,3 +1,4 @@
+import { loadBrowserConfig } from "../../config/repository/local-storage";
 import { ConfigChangeStart } from "../../game-actions/config-change-start";
 import { GameProps } from "../../game-props";
 import { Config } from "../../scenes/dom-scenes/config";
@@ -19,7 +20,7 @@ type Options = {
 export async function onConfigChangeStart(options: Options): Promise<void> {
   const { props } = options;
   await props.fader.fadeOut();
-  const config = await props.config.load();
+  const config = loadBrowserConfig();
   const scene = new Config({
     ...props,
     config,

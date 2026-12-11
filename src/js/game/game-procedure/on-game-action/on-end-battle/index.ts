@@ -1,4 +1,8 @@
 import { parseBrowserConfig } from "../../../config/parser/browser-config";
+import {
+  loadBrowserConfig,
+  saveBrowserConfig,
+} from "../../../config/repository/local-storage";
 import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { endCasualMatch } from "./end-casual-match";
@@ -26,8 +30,8 @@ type Options = {
  */
 export async function onEndBattle(options: Options): Promise<void> {
   const { props, action } = options;
-  const config = await props.config.load();
-  await props.config.save(
+  const config = loadBrowserConfig();
+  saveBrowserConfig(
     parseBrowserConfig({
       ...config,
       battleAnimationTimeScale: action.animationTimeScale,

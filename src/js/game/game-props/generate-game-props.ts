@@ -8,7 +8,6 @@ import { ResourceRoot } from "../../resource/resource-root";
 import { createBGMManager } from "../../sounds/bgm/bgm-manager";
 import { createSEPlayer } from "../../sounds/se/se-player";
 import { Renderer } from "../../web-gl/render";
-import { GBraverBurstBrowserConfigRepository } from "../config/repository/repository";
 import { DOMDialogBinder } from "../dialogs/dom-dialog-binder";
 import { PostBattleFloater } from "../floaters/post-battle";
 import { GameAction } from "../game-actions";
@@ -45,9 +44,6 @@ export type GamePropsGeneratorParams = {
   contactURL: string;
   /** プライバシーポリシーページのURL */
   privacyPolicyURL: string;
-
-  /** ブラウザ設定リポジトリ */
-  config: GBraverBurstBrowserConfigRepository;
 
   /** ネットワークコンテキスト */
   networkContext: NetworkContext;
