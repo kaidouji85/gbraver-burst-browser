@@ -5,6 +5,7 @@ import type {
 import { focusOutBurstButton, isBurstButtonFocused } from "../../focus";
 import { ZeroDefenseTutorialProps } from "../props";
 import type { ZeroDefenseTutorialState } from "../state";
+import { shouldNotBurst } from "../stories/should-not-burst";
 
 /** イベント終了情報 */
 type Ret = {
@@ -28,6 +29,18 @@ export async function onBurstCommandSelected(
       eventState: props.eventState,
       cancel: {
         isCommandCanceled: false,
+      },
+    };
+  }
+
+  const isPlayerFullBattery =
+    props.player.armdozer.battery === props.player.armdozer.maxBattery;
+  if (isPlayerFullBattery) {
+    await shouldNotBurst(props);
+    return {
+      eventState: props.eventState,
+      cancel: {
+        isCommandCanceled: true,
       },
     };
   }
