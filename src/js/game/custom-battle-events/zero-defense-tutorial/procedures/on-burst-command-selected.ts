@@ -32,6 +32,8 @@ export async function onBurstCommandSelected(
     };
   }
 
+  props.player
+
   return {
     eventState: props.eventState,
     cancel: {

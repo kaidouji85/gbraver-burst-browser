@@ -125,6 +125,19 @@ export type BurstSelectedEventProps = CustomBattleEventProps &
   LastStateContainer & {
     /** プレイヤーが選択したバーストコマンド */
     readonly burst: BurstCommand;
+
+    /** メインターン数 */
+    readonly mainTurnCount: number;
+
+    /** プレイヤーのステート */
+    readonly player: PlayerState;
+    /** プレイヤーのメインターン数 */
+    readonly playerMainTurnCount: number;
+
+    /** 敵のステート */
+    readonly enemy: PlayerState;
+    /** 敵のメインターン数 */
+    readonly enemyMainTurnCount: number;
   };
 
 /** パイロットスキル選択イベントのプロパティ */

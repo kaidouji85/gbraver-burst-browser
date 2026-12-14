@@ -1,7 +1,9 @@
 import { BurstCommand } from "gbraver-burst-core";
 
 import { CommandCanceled } from "../custom-battle-event";
+import { getMainTurnCount } from "../get-main-turn-count";
 import { BattleSceneProps } from "../props";
+import { separatePlayers } from "../separate-players";
 
 /**
  * カスタムバトルイベントがセットされていれば onBurstCommandSelected を実行する
@@ -14,12 +16,39 @@ export async function doBurstEventIfNeeded(
   props: Readonly<BattleSceneProps>,
   burst: Readonly<BurstCommand>,
 ): Promise<CommandCanceled> {
+  if (!props.customBattleEvent) {
+    return { isCommandCanceled: false };
+  }
+
   const lastState = props.stateHistory.at(-1);
-  return props.customBattleEvent && lastState
-    ? await props.customBattleEvent.onBurstCommandSelected({
-        ...props,
-        burst,
-        lastState,
-      })
-    : { isCommandCanceled: false };
+  if (!lastState) {
+    return { isCommandCanceled: false };
+  }
+
+  const players = separatePlayers(props, lastState);
+  if (!players) {
+    return { isCommandCanceled: false };
+  }
+
+  const { player, enemy } = players;
+  const playerMainTurnCount = getMainTurnCount({
+    stateHistory: props.stateHistory,
+    playerId: player.playerId,
+  });
+  const enemyMainTurnCount = getMainTurnCount({
+    stateHistory: props.stateHistory,
+    playerId: enemy.playerId,
+  });
+  const mainTurnCount = playerMainTurnCount + enemyMainTurnCount;
+
+  return await props.customBattleEvent.onBurstCommandSelected({
+    ...props,
+    lastState,
+    burst,
+    mainTurnCount,
+    player,
+    playerMainTurnCount,
+    enemy,
+    enemyMainTurnCount,
+  });
 }
