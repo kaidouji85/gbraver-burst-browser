@@ -45,9 +45,12 @@ export async function doBurstEventIfNeeded(
     ...props,
     lastState,
     burst,
+
     mainTurnCount,
+
     player,
     playerMainTurnCount,
+
     enemy,
     enemyMainTurnCount,
   });
