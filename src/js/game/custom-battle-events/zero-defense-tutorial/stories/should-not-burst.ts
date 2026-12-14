@@ -17,25 +17,23 @@ export async function shouldNotBurst(
 ): Promise<void> {
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
-    [
-      "ツバサ",
-      `「待てシンヤ いまは${wbr}バースト${wbr}するべき${wbr}時ではない」`,
-    ],
+    ["ツバサ", `「待てシンヤ`],
+    [`いまは${wbr}バースト${wbr}するべき${wbr}時ではない」`],
   ]);
 
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [["シンヤ", "「どうしてッスか？」"]]);
+  await scrollRightMessages(props, [["シンヤ", "「どうしてッスか」"]]);
 
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
     ["ツバサ", `「バーストすれば${wbr}バッテリーが${wbr}回復できる`],
-    [`だから 満タンの${wbr}時に${wbr}使っても${wbr}意味が${wbr}ないんだ」`],
+    [`だから 満タンの${wbr}時に${wbr}使っても${wbr}効果が${wbr}薄いんだ」`],
   ]);
 
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [["シンヤ", `「了解ッス」`]]);
+  await scrollRightMessages(props, [["シンヤ", `「なるほど 了解ッス」`]]);
   invisibleAllMessageWindows(props);
 }
