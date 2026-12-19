@@ -3,14 +3,14 @@ import { totalCorrectPower } from "gbraver-burst-core";
 import { LastStateEventProps } from "../../../../scenes/td-scenes/battle/custom-battle-event";
 import { turnCount } from "../../../turn-count";
 import { PilotSkillTutorial02Props } from "../../props";
-import { shouldAttack3OrMore } from "../../stories/should-attack3-or-more";
+import { shouldAttack2OrMore } from "../../stories/should-attack2-or-more";
 
 /**
- * 条件を満たせば「3以上で攻撃する」を再生する
+ * 条件を満たせば「2以上で攻撃する」を再生する
  * @param props イベントプロパティ
  * @returns ストーリーを再生したか否か、trueで再生した
  */
-export async function executeShouldAttack3OrMoreIfNeeded(
+export async function executeShouldAttack2OrMoreIfNeeded(
   props: Readonly<LastStateEventProps & PilotSkillTutorial02Props>,
 ): Promise<boolean> {
   const { lastState } = props;
@@ -24,9 +24,9 @@ export async function executeShouldAttack3OrMoreIfNeeded(
   if (
     0 < correctPower &&
     turn === 2 &&
-    !props.eventState.isShouldAttack3OrMoreComplete
+    !props.eventState.isShouldAttack2OrMoreComplete
   ) {
-    await shouldAttack3OrMore(props);
+    await shouldAttack2OrMore(props);
     return true;
   }
 

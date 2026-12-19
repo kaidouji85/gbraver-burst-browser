@@ -4,14 +4,14 @@ import { invisibleAllMessageWindows } from "../../invisible-all-message-windows"
 import { scrollLeftMessages } from "../../scroll-messages";
 
 /**
- * 3以上で攻撃する
+ * 2以上で攻撃する
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function shouldAttack3OrMore(
+export async function shouldAttack2OrMore(
   props: Readonly<CustomBattleEventProps>,
 ): Promise<void> {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  await scrollLeftMessages(props, [["ツバサ", "「よし 次は3以上で攻撃だ」"]]);
+  await scrollLeftMessages(props, [["ツバサ", "「よし 次は2以上で攻撃だ」"]]);
   invisibleAllMessageWindows(props);
 }

@@ -4,7 +4,7 @@ import {
 } from "../../../../scenes/td-scenes/battle/custom-battle-event";
 import { PilotSkillTutorial02Props } from "../../props";
 import { PilotSkillTutorial02State } from "../../state";
-import { executeLessThanAttack3IfNeeded } from "./execute-less-than-attack3-if-needed";
+import { executeLessThanAttack2IfNeeded } from "./execute-less-than-attack2-if-needed";
 import { executeNoZeroDefenseIfNeeded } from "./execute-no-zero-defense-if-needed";
 
 /** イベント終了情報 */
@@ -33,8 +33,8 @@ export async function onBatteryCommandSelected(
     };
   }
 
-  const isLessThanAttack3Executed = await executeLessThanAttack3IfNeeded(props);
-  if (isLessThanAttack3Executed) {
+  const isLessThanAttack2Executed = await executeLessThanAttack2IfNeeded(props);
+  if (isLessThanAttack2Executed) {
     return {
       eventState: props.eventState,
       cancel: {

@@ -14,7 +14,7 @@ export function createPilotSkillTutorial02Props(): PilotSkillTutorial02Props {
   const eventState = {
     isIntroductionComplete: false,
     isDoPilotSkillComplete: false,
-    isShouldAttack3OrMoreComplete: false,
+    isShouldAttack2OrMoreComplete: false,
   };
   return { eventState };
 }

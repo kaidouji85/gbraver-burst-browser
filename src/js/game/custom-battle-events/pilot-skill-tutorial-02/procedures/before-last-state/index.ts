@@ -5,7 +5,7 @@ import { turnCount } from "../../../turn-count";
 import { PilotSkillTutorial02Props } from "../../props";
 import { PilotSkillTutorial02State } from "../../state";
 import { introduction } from "../../stories/introduction";
-import { executeShouldAttack3OrMoreIfNeeded } from "../on-battery-command-selected/execute-should-attack3-or-more-if-needed";
+import { executeShouldAttack2OrMoreIfNeeded } from "../on-battery-command-selected/execute-should-attack2-or-more-if-needed";
 import { executeDoPilotSkillIfNeeded } from "./execute-do-pilot-skill-if-needed";
 
 /**
@@ -33,8 +33,8 @@ export async function beforeLastState(
     return { ...props.eventState, isDoPilotSkillComplete: true };
   }
 
-  if (await executeShouldAttack3OrMoreIfNeeded(props)) {
-    return { ...props.eventState, isShouldAttack3OrMoreComplete: true };
+  if (await executeShouldAttack2OrMoreIfNeeded(props)) {
+    return { ...props.eventState, isShouldAttack2OrMoreComplete: true };
   }
 
   return props.eventState;
