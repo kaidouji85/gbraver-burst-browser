@@ -1,14 +1,14 @@
 import { BatteryCommandSelectedEventProps } from "../../../../scenes/td-scenes/battle/custom-battle-event";
 import { batterySelectorPushBatteryAdjustButtonsSilently } from "../../../battery-selector-animations";
 import { PilotSkillTutorial02Props } from "../../props";
-import { lessThanAttack3 } from "../../stories/less-than-attack3";
+import { lessThanAttack2 } from "../../stories/less-than-attack2";
 
 /**
- * 条件を満たした場合「3未満攻撃だと警告」を再生する
+ * 条件を満たした場合「2未満攻撃だと警告」を再生する
  * @param props イベントプロパティ
  * @returns 再生した否か、trueで再生した
  */
-export async function executeLessThanAttack3IfNeeded(
+export async function executeLessThanAttack2IfNeeded(
   props: Readonly<BatteryCommandSelectedEventProps & PilotSkillTutorial02Props>,
 ): Promise<boolean> {
   const { lastState } = props;
@@ -20,12 +20,12 @@ export async function executeLessThanAttack3IfNeeded(
   const isPlayerTurn = lastState.activePlayerId === props.playerId;
   if (
     isPlayerTurn &&
-    3 <= player.armdozer.battery &&
-    props.eventState.isShouldAttack3OrMoreComplete &&
-    props.battery.battery < 3
+    2 <= player.armdozer.battery &&
+    props.eventState.isShouldAttack2OrMoreComplete &&
+    props.battery.battery < 2
   ) {
-    batterySelectorPushBatteryAdjustButtonsSilently(props, 3);
-    await lessThanAttack3(props);
+    batterySelectorPushBatteryAdjustButtonsSilently(props, 2);
+    await lessThanAttack2(props);
     return true;
   }
 
