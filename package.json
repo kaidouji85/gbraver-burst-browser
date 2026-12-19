@@ -12,7 +12,7 @@
     "@gbraver-burst-network/browser-sdk": "3.1.1",
     "@gbraver-burst-network/offline-browser-sdk": "3.1.1",
     "@tweenjs/tween.js": "^25.0.0",
-    "gbraver-burst-core": "1.46.0",
+    "gbraver-burst-core": "1.48.0",
     "handlebars": "^4.7.10",
     "howler": "^2.2.4",
     "jsqr": "^1.4.0",
