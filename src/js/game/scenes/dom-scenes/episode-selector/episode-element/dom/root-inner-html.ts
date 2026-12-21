@@ -6,6 +6,7 @@ import { Episode } from "../../episode";
 import { BLOCK, CHECKER_INVISIBLE } from "./class-name";
 import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**

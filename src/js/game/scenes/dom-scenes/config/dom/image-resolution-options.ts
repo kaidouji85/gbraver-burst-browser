@@ -7,6 +7,7 @@ import {
 import { ROOT_CLASS } from "./class-name";
 import imageResolutionTemplateSource from "./image-resolution.hbs";
 
+/** handlebarsテンプレート */
 const imageResolutionTemplate = Handlebars.compile(
   imageResolutionTemplateSource,
 );

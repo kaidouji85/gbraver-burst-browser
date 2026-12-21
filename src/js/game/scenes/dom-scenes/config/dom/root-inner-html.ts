@@ -15,6 +15,7 @@ import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
 import { soundVolumeLabel } from "./sound-volume-label";
 import { webGLPixelRatioOptions } from "./webgl-pixel-ratio-options";
 
+/** handlebarsテンプレート */
 const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**

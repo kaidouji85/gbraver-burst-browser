@@ -4,6 +4,7 @@ import { BattleWindowFontSize } from "../../../../config/browser-config";
 import templateSource from "./battle-window-font-size-item.hbs";
 import { ROOT_CLASS } from "./class-name";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /** 戦闘ウインドウのフォントサイズ値に対応するラベル */

@@ -5,6 +5,7 @@ import { PathIds } from "../../../../resource/path/ids";
 import { ROOT } from "./class-name";
 import templateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /** ルート要素のオプション */

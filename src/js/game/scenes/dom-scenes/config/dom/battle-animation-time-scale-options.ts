@@ -7,6 +7,7 @@ import {
 import battleAnimationTimeScaleTemplateSource from "./battle-animation-time-scale.hbs";
 import { ROOT_CLASS } from "./class-name";
 
+/** handlebarsテンプレート */
 const battleAnimationTimeScaleTemplate = Handlebars.compile(
   battleAnimationTimeScaleTemplateSource,
 );

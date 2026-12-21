@@ -9,12 +9,15 @@ import OpenPlayerSelectorDetailTemplateSource from "./open-player-selector-detai
 import PlayerSelectorTypeTemplateSource from "./player-selector-type.hbs";
 import SecretPlayerSelectorDetailTemplateSource from "./secret-player-selector-detail.hbs";
 
+/** handlebarsテンプレート */
 const OpenPlayerSelectorDetailTemplate = Handlebars.compile(
   OpenPlayerSelectorDetailTemplateSource,
 );
+/** handlebarsテンプレート */
 const PlayerSelectorTypeTemplate = Handlebars.compile(
   PlayerSelectorTypeTemplateSource,
 );
+/** handlebarsテンプレート */
 const SecretPlayerSelectorDetailTemplate = Handlebars.compile(
   SecretPlayerSelectorDetailTemplateSource,
 );

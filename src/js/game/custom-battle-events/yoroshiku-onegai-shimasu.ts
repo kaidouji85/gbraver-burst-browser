@@ -3,6 +3,7 @@ import Handlebars from "handlebars";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../game-dom/message-window/dom/class-name";
 import templateSource from "./yoroshiku-onegai-shimasu.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /**

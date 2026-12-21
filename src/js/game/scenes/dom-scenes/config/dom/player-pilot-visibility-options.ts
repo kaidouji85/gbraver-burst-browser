@@ -7,6 +7,7 @@ import {
 import { ROOT_CLASS } from "./class-name";
 import templateSource from "./player-pilot-visibility-option.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /** 「visible」のオプション情報 */

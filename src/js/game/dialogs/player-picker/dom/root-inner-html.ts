@@ -3,6 +3,7 @@ import Handlebars from "handlebars";
 import { ROOT } from "./class-name";
 import templateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /** ルートHTML要素のinner HTML生成オプション */

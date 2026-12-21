@@ -7,6 +7,7 @@ import {
 import { ROOT_CLASS } from "./class-name";
 import webglPixelRatioTemplateSource from "./webgl-pixel-ratio.hbs";
 
+/** handlebarsテンプレート */
 const webglPixelRatioTemplate = Handlebars.compile(
   webglPixelRatioTemplateSource,
 );

@@ -9,12 +9,15 @@ import bigButtonDetailTemplateSource from "./big-button-detail.hbs";
 import { ROOT_CLASS } from "./class-name";
 import miniControllerDetailTemplateSource from "./mini-controller-detail.hbs";
 
+/** handlebarsテンプレート */
 const battleControllerTemplate = Handlebars.compile(
   battleControllerTemplateSource,
 );
+/** handlebarsテンプレート */
 const bigButtonDetailTemplate = Handlebars.compile(
   bigButtonDetailTemplateSource,
 );
+/** handlebarsテンプレート */
 const miniControllerDetailTemplate = Handlebars.compile(
   miniControllerDetailTemplateSource,
 );

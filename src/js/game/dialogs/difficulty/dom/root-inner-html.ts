@@ -7,6 +7,7 @@ import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
 import templateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /**

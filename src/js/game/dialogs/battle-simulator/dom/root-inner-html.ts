@@ -17,6 +17,7 @@ import {
 } from "./get-armdozer-class-name";
 import templateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const template = Handlebars.compile(templateSource);
 
 /** 生成パラメータ */

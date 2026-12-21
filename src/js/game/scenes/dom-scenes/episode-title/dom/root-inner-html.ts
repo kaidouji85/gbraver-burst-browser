@@ -7,6 +7,7 @@ import { createArmdozerPictureConfig } from "./armdozer-picture-config";
 import { ROOT_CLASS } from "./class-name";
 import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /** ルート要素innerHTMLのパラメータ */

@@ -3,6 +3,7 @@ import Handlebars from "handlebars";
 import { DataIDs } from "./data-ids";
 import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
 
+/** handlebarsテンプレート */
 const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**
