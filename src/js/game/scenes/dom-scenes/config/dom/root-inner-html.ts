@@ -1,3 +1,5 @@
+import Handlebars from "handlebars";
+
 import {
   BattleWindowFontSizes,
   GBraverBurstBrowserConfig,
@@ -9,9 +11,11 @@ import { ROOT_CLASS } from "./class-name";
 import { imageResolutionOptions } from "./image-resolution-options";
 import { playerPilotVisibilityOptions } from "./player-pilot-visibility-options";
 import { playerSelectorTypeItems } from "./player-selector-types";
-import rootInnerHTMLTemplate from "./root-inner-html.hbs";
+import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
 import { soundVolumeLabel } from "./sound-volume-label";
 import { webGLPixelRatioOptions } from "./webgl-pixel-ratio-options";
+
+const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**
  * ルート要素のHTML要素

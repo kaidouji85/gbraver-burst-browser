@@ -1,4 +1,5 @@
 import { correctPower, PlayerState } from "gbraver-burst-core";
+import Handlebars from "handlebars";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
@@ -11,7 +12,9 @@ import {
   ARMDOZER_POWER_VALUE,
   ARMDOZER_POWER_VALUE_BUFFED,
 } from "./class-name";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** オプション */
 export type RootInnerHTMLOptions = ResourcesContainer & {

@@ -1,8 +1,12 @@
+import Handlebars from "handlebars";
+
 import { Resources } from "../../../../../../resource";
 import { PathIds } from "../../../../../../resource/path/ids";
 import { Episode } from "../../episode";
 import { BLOCK, CHECKER_INVISIBLE } from "./class-name";
-import rootInnerHTMLTemplate from "./root-inner-html.hbs";
+import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
+
+const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**
  * ルート要素のinnerHTML

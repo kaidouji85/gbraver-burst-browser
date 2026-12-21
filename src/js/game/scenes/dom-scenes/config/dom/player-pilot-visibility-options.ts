@@ -1,9 +1,13 @@
+import Handlebars from "handlebars";
+
 import {
   PlayerPilotVisibilities,
   PlayerPilotVisibility,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./player-pilot-visibility-option.hbs";
+import templateSource from "./player-pilot-visibility-option.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** 「visible」のオプション情報 */
 const visible = {

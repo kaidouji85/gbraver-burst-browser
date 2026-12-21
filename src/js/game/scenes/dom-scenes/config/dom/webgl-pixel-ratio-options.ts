@@ -1,9 +1,15 @@
+import Handlebars from "handlebars";
+
 import {
   WebGLPixelRatio,
   WebGLPixelRatios,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import webglPixelRatioTemplate from "./webgl-pixel-ratio.hbs";
+import webglPixelRatioTemplateSource from "./webgl-pixel-ratio.hbs";
+
+const webglPixelRatioTemplate = Handlebars.compile(
+  webglPixelRatioTemplateSource,
+);
 
 /**
  * 戦闘画面ピクセルレートのラジオボタン要素HTMLを生成する

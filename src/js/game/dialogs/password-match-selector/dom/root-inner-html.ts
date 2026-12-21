@@ -1,7 +1,11 @@
+import Handlebars from "handlebars";
+
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS } from "./class-name";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** ルート要素のinnerHTML生成オプション */
 export type RootInnerHTMLOptions = ResourcesContainer;

@@ -1,6 +1,10 @@
+import Handlebars from "handlebars";
+
 import { ROOT } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * ルートHTML要素のinnerHTMLを生成する

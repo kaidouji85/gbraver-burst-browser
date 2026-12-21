@@ -18,7 +18,7 @@ module.exports = {
           },
           {
             test: /\.hbs$/i,
-            use: "handlebars-loader",
+            type: "asset/source",
           },
         ],
       },

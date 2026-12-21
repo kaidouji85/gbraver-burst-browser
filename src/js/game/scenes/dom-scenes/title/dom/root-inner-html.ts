@@ -1,3 +1,5 @@
+import Handlebars from "handlebars";
+
 import { ResourcesContainer } from "../../../../../resource";
 import { PathIds } from "../../../../../resource/path/ids";
 import { TitleAccount } from "../title-account";
@@ -20,7 +22,10 @@ import {
   PASSWORD_MATCH_CLASS,
   ROOT_CLASS,
 } from "./class-name";
-import template from "./root-inner-html.hbs";
+import handlebars from "./root-inner-html.hbs";
+
+/** handlebarsテンプレート */
+const template = Handlebars.compile(handlebars);
 
 /** data-id以外のinnerHTMLジェネレータパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {

@@ -1,4 +1,4 @@
 declare module "*.hbs" {
-  const value: (v: unknown) => string;
+  const value: string;
   export default value;
 }

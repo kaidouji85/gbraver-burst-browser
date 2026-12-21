@@ -1,7 +1,11 @@
+import Handlebars from "handlebars";
+
 import { PostNetworkError } from "../../../post-network-error";
 import { ROOT_CLASS } from "./class-name";
 import { postNetworkErrorLabels } from "./post-network-error-labels";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** ルートinnerHTML要素のオプション */
 export type RootInnerHtmlOptions = {

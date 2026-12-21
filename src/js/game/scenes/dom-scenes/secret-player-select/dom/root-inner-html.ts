@@ -1,10 +1,14 @@
+import Handlebars from "handlebars";
+
 import {
   ARMDOZER_UNSELECTED,
   OK_BUTTON_DISABLED,
   PILOT_UNSELECTED,
   ROOT,
 } from "./class-name";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * ルートHTML要素のinnerHTMLを生成する

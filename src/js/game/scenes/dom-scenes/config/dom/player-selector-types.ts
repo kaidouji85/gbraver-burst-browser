@@ -1,11 +1,23 @@
+import Handlebars from "handlebars";
+
 import {
   PlayerSelectorType,
   PlayerSelectorTypes,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.hbs";
-import PlayerSelectorTypeTemplate from "./player-selector-type.hbs";
-import SecretPlayerSelectorDetailTemplate from "./secret-player-selector-detail.hbs";
+import OpenPlayerSelectorDetailTemplateSource from "./open-player-selector-detail.hbs";
+import PlayerSelectorTypeTemplateSource from "./player-selector-type.hbs";
+import SecretPlayerSelectorDetailTemplateSource from "./secret-player-selector-detail.hbs";
+
+const OpenPlayerSelectorDetailTemplate = Handlebars.compile(
+  OpenPlayerSelectorDetailTemplateSource,
+);
+const PlayerSelectorTypeTemplate = Handlebars.compile(
+  PlayerSelectorTypeTemplateSource,
+);
+const SecretPlayerSelectorDetailTemplate = Handlebars.compile(
+  SecretPlayerSelectorDetailTemplateSource,
+);
 
 /** ボタン設定 */
 type ButtonConfig = {

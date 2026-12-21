@@ -1,3 +1,5 @@
+import Handlebars from "handlebars";
+
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import {
@@ -10,7 +12,9 @@ import {
   RETRY_DISABLED,
   ROOT,
 } from "./class-name";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** innerHTML生成パラメーター */
 export type RootInnerHTMLParams = ResourcesContainer & {

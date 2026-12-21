@@ -1,5 +1,9 @@
+import Handlebars from "handlebars";
+
 import { BLOCK, EPISODE_TYPE, EPISODE_TYPE_SELECTED } from "./class-name";
-import rootInnerHTMLTemplate from "./root-inner-html.hbs";
+import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
+
+const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /**
  * ルート要素のinnerHTML

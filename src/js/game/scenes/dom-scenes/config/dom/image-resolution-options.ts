@@ -1,9 +1,15 @@
+import Handlebars from "handlebars";
+
 import {
   ImageResolution,
   ImageResolutions,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import imageResolutionTemplate from "./image-resolution.hbs";
+import imageResolutionTemplateSource from "./image-resolution.hbs";
+
+const imageResolutionTemplate = Handlebars.compile(
+  imageResolutionTemplateSource,
+);
 
 /** 画像解像度オプション */
 type ImageResolutionOption = {

@@ -1,9 +1,13 @@
+import Handlebars from "handlebars";
+
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { PathId } from "../../../../resource/path/resource";
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * リソースからパスを取得するヘルパー関数

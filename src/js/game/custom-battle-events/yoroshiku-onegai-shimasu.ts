@@ -1,5 +1,9 @@
+import Handlebars from "handlebars";
+
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../game-dom/message-window/dom/class-name";
-import template from "./yoroshiku-onegai-shimasu.hbs";
+import templateSource from "./yoroshiku-onegai-shimasu.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * メッセージウインドウのinnerHTMLで使う「よろしくお願いします」を生成する

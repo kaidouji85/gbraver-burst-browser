@@ -69,7 +69,7 @@ module.exports = async () => ({
       },
       {
         test: /\.hbs$/i,
-        use: "handlebars-loader",
+        type: "asset/source",
       },
     ],
   },

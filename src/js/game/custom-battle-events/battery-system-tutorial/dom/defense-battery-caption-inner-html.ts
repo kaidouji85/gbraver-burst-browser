@@ -1,7 +1,11 @@
+import Handlebars from "handlebars";
+
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../../../game-dom/message-window/dom/class-name";
-import template from "./defense-battery-caption-inner-html.hbs";
+import templateSource from "./defense-battery-caption-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * 防御バッテリー注釈の innerHTML を生成する

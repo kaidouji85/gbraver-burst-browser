@@ -1,5 +1,9 @@
+import Handlebars from "handlebars";
+
 import { BLOCK } from "./class-name";
-import template from "./root-inner-html.hbs";
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /**
  * ルート要素のinnerHTML

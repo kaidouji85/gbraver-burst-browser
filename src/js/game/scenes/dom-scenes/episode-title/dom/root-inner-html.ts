@@ -1,10 +1,13 @@
 import { ArmdozerId } from "gbraver-burst-core";
+import Handlebars from "handlebars";
 
 import { ResourcesContainer } from "../../../../../resource";
 import { EpisodeNumber } from "../../../../story-mode/episode";
 import { createArmdozerPictureConfig } from "./armdozer-picture-config";
 import { ROOT_CLASS } from "./class-name";
-import rootInnerHTMLTemplate from "./root-inner-html.hbs";
+import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
+
+const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 
 /** ルート要素innerHTMLのパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {

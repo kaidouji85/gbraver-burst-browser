@@ -1,9 +1,15 @@
+import Handlebars from "handlebars";
+
 import {
   BattleAnimationTimeScale,
   BattleAnimationTimeScales,
 } from "../../../../config/browser-config";
-import battleAnimationTimeScaleTemplate from "./battle-animation-time-scale.hbs";
+import battleAnimationTimeScaleTemplateSource from "./battle-animation-time-scale.hbs";
 import { ROOT_CLASS } from "./class-name";
+
+const battleAnimationTimeScaleTemplate = Handlebars.compile(
+  battleAnimationTimeScaleTemplateSource,
+);
 
 /**
  * 戦闘アニメ再生速度のラジオボタン要素HTMLを生成する

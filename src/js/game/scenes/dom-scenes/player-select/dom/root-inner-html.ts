@@ -1,4 +1,8 @@
-import template from "./root-inner-html.hbs";
+import Handlebars from "handlebars";
+
+import templateSource from "./root-inner-html.hbs";
+
+const template = Handlebars.compile(templateSource);
 
 /** ルート要素innerHTML生成オプション */
 export type RootInnerHTMLOptions = {

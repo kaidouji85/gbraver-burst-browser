@@ -1,11 +1,23 @@
+import Handlebars from "handlebars";
+
 import {
   BattleControllerType,
   BattleControllerTypes,
 } from "../../../td-scenes/battle/controller-type";
-import battleControllerTemplate from "./battle-controller-type.hbs";
-import bigButtonDetailTemplate from "./big-button-detail.hbs";
+import battleControllerTemplateSource from "./battle-controller-type.hbs";
+import bigButtonDetailTemplateSource from "./big-button-detail.hbs";
 import { ROOT_CLASS } from "./class-name";
-import miniControllerDetailTemplate from "./mini-controller-detail.hbs";
+import miniControllerDetailTemplateSource from "./mini-controller-detail.hbs";
+
+const battleControllerTemplate = Handlebars.compile(
+  battleControllerTemplateSource,
+);
+const bigButtonDetailTemplate = Handlebars.compile(
+  bigButtonDetailTemplateSource,
+);
+const miniControllerDetailTemplate = Handlebars.compile(
+  miniControllerDetailTemplateSource,
+);
 
 /** accesskey参考文献URL */
 const accesskeyReference =
