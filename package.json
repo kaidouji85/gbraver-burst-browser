@@ -102,7 +102,7 @@
     "build:sw": "webpack --config webpack.sw.js",
     "clean": "rimraf build",
     "code-format": "run-s code-format:*",
-    "code-format-check": "run-s code-format:check:*",
+    "code-format-check": "run-s code-format-check:*",
     "code-format-check:html": "djlint --check --extension html src",
     "code-format-check:mustache": "djlint --check src",
     "code-format-check:prettier": "prettier --check .",
