@@ -15,7 +15,7 @@ import {
   getEnemyArmdozerClassName,
   getPlayerArmdozerClassName,
 } from "./get-armdozer-class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** 生成パラメータ */
 type RootInnerHtmlParams = ResourcesContainer & {

@@ -22,7 +22,7 @@ import {
   PASSWORD_MATCH_CLASS,
   ROOT_CLASS,
 } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** data-id以外のinnerHTMLジェネレータパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {

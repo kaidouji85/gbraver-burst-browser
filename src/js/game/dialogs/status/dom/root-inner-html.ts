@@ -12,7 +12,7 @@ import {
   ARMDOZER_POWER_VALUE,
   ARMDOZER_POWER_VALUE_BUFFED,
 } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** オプション */
 export type RootInnerHTMLOptions = ResourcesContainer & {

@@ -12,7 +12,7 @@ import {
   RETRY_DISABLED,
   ROOT,
 } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** innerHTML生成パラメーター */
 export type RootInnerHTMLParams = ResourcesContainer & {

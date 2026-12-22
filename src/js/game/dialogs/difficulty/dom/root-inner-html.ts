@@ -5,7 +5,7 @@ import { PathIds } from "../../../../resource/path/ids";
 import { PathId } from "../../../../resource/path/resource";
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /**
  * リソースからパスを取得するヘルパー関数

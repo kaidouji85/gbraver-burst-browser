@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { BattleWindowFontSize } from "../../../../config/browser-config";
-import template from "./battle-window-font-size-item.mustache";
+import template from "./battle-window-font-size-item.mustache?raw";
 import { ROOT_CLASS } from "./class-name";
 
 /** 戦闘ウインドウのフォントサイズ値に対応するラベル */

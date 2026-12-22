@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../game-dom/message-window/dom/class-name";
-import template from "./yoroshiku-onegai-shimasu.mustache";
+import template from "./yoroshiku-onegai-shimasu.mustache?raw";
 
 /**
  * メッセージウインドウのinnerHTMLで使う「よろしくお願いします」を生成する

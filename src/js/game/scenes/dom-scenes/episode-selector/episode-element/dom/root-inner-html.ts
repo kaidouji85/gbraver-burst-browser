@@ -4,7 +4,7 @@ import { Resources } from "../../../../../../resource";
 import { PathIds } from "../../../../../../resource/path/ids";
 import { Episode } from "../../episode";
 import { BLOCK, CHECKER_INVISIBLE } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /**
  * ルート要素のinnerHTML

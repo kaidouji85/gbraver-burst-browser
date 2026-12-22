@@ -1,13 +1,11 @@
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
-const mustacheRawPlugin = require("./vite-plugins/mustache-raw");
 
 const PROJECT_ROOT = __dirname;
 
 module.exports = {
   root: PROJECT_ROOT,
   base: "./",
-  plugins: [mustacheRawPlugin()],
   define: {
     GBRAVER_BURST_SW_BUILD_HASH: JSON.stringify(randomUUID()),
   },

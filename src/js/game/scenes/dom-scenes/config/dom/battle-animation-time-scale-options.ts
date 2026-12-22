@@ -4,7 +4,7 @@ import {
   BattleAnimationTimeScale,
   BattleAnimationTimeScales,
 } from "../../../../config/browser-config";
-import template from "./battle-animation-time-scale.mustache";
+import template from "./battle-animation-time-scale.mustache?raw";
 import { ROOT_CLASS } from "./class-name";
 
 /**

@@ -4,7 +4,6 @@ const { randomUUID } = require("node:crypto");
 
 const { appDescription } = require("./app-description");
 const { createCriticalCSS } = require("./create-critical-css");
-const mustacheRawPlugin = require("./vite-plugins/mustache-raw");
 
 const PROJECT_ROOT = __dirname;
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
@@ -237,7 +236,6 @@ module.exports = async ({ mode }) => {
     base: "./",
     define,
     plugins: [
-      mustacheRawPlugin(),
       createDevDefinePlugin(define),
       createResourceDevMiddleware(),
       copyStaticResourcesPlugin(env),
