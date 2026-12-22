@@ -9,8 +9,6 @@ const PROJECT_ROOT = __dirname;
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
 const RESOURCE_HASH = randomUUID();
-const DESKTOP_RESOURCE_ROOT = `resources/${RESOURCE_HASH}/desktop`;
-const MOBILE_RESOURCE_ROOT = `resources/${RESOURCE_HASH}/mobile`;
 const DEV_BUILD_FILES = new Set([
   "app-icon-180x180.png",
   "app-icon-192x192.png",
@@ -21,13 +19,9 @@ const DEV_BUILD_FILES = new Set([
   "sw.js",
 ]);
 const CONTENT_TYPES = {
-  ".glb": "model/gltf-binary",
   ".ico": "image/x-icon",
   ".js": "text/javascript; charset=utf-8",
-  ".mp3": "audio/mpeg",
   ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".webp": "image/webp",
 };
 
 const ENVIRONMENT_VARIABLES = {
@@ -75,43 +69,33 @@ const getAppIconPath = (iconType) => {
   }
 };
 
-const copyStaticResourcesPlugin = (env) => {
-  let command;
+const copyStaticResourcesPlugin = (
+  env,
+  desktopResourceRoot,
+  mobileResourceRoot,
+) => {
+  let outputRoot;
   return {
     name: "copy-static-resources",
+    apply: "build",
     configResolved(config) {
-      command = config.command;
+      outputRoot = path.resolve(config.root, config.build.outDir);
     },
     async writeBundle() {
-      if (command !== "build") {
-        return;
-      }
-
       await Promise.all([
         fs.cp(
           path.join(SOURCE_ROOT, "resources"),
-          path.join(OUTPUT_ROOT, DESKTOP_RESOURCE_ROOT),
+          path.join(outputRoot, desktopResourceRoot),
           { recursive: true },
         ),
         fs.cp(
           path.join(SOURCE_ROOT, "resources"),
-          path.join(OUTPUT_ROOT, MOBILE_RESOURCE_ROOT),
+          path.join(outputRoot, mobileResourceRoot),
           { recursive: true },
-        ),
-        ...[
-          "manifest.json",
-          "ogp-thumbnail.png",
-          "pegass85.webp",
-          "config.json",
-        ].map((file) =>
-          fs.copyFile(
-            path.join(SOURCE_ROOT, file),
-            path.join(OUTPUT_ROOT, file),
-          ),
         ),
         fs.copyFile(
           getAppIconPath(env.APP_ICON_TYPE),
-          path.join(OUTPUT_ROOT, "app-icon-512x512.png"),
+          path.join(outputRoot, "app-icon-512x512.png"),
         ),
       ]);
     },
@@ -153,82 +137,28 @@ const createResourceDevMiddleware = () => ({
         return;
       }
 
-      const resourcePath = pathname.match(
-        new RegExp(`^/resources/${RESOURCE_HASH}/(?:desktop|mobile)/(.+)$`),
-      );
-      if (!resourcePath) {
-        next();
-        return;
-      }
-
-      const sourcePath = path.resolve(
-        SOURCE_ROOT,
-        "resources",
-        resourcePath[1],
-      );
-      const resourceRoot = path.resolve(SOURCE_ROOT, "resources");
-      if (!sourcePath.startsWith(`${resourceRoot}${path.sep}`)) {
-        response.statusCode = 400;
-        response.end();
-        return;
-      }
-
-      fs.readFile(sourcePath)
-        .then((contents) => {
-          response.setHeader(
-            "Content-Type",
-            CONTENT_TYPES[path.extname(sourcePath)] ??
-              "application/octet-stream",
-          );
-          response.end(contents);
-        })
-        .catch((error) => {
-          if (error.code === "ENOENT") {
-            next();
-            return;
-          }
-          next(error);
-        });
+      next();
     });
   },
 });
 
-const createDevDefinePlugin = (define) => ({
-  name: "dev-build-constants",
-  apply: "serve",
-  enforce: "post",
-  transform(code, id) {
-    if (!id.startsWith(SOURCE_ROOT)) {
-      return null;
-    }
-
-    let transformedCode = code;
-    for (const [name, value] of Object.entries(define)) {
-      transformedCode = transformedCode.replace(
-        new RegExp(`\\b${name}\\b`, "g"),
-        value,
-      );
-    }
-    return transformedCode === code
-      ? null
-      : { code: transformedCode, map: null };
-  },
-});
-
-module.exports = async ({ mode }) => {
+module.exports = async ({ command, mode }) => {
   const { loadEnv } = await import("vite");
   const env = loadEnv(mode, PROJECT_ROOT, "");
+  const desktopResourceRoot =
+    command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/desktop`;
+  const mobileResourceRoot =
+    command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/mobile`;
   const define = Object.fromEntries(
     Object.entries(ENVIRONMENT_VARIABLES).map(([defineName, envName]) => [
       defineName,
       JSON.stringify(env[envName] ?? ""),
     ]),
   );
-  define.GBRAVER_BURST_DESKTOP_RESOURCE_ROOT = JSON.stringify(
-    DESKTOP_RESOURCE_ROOT,
-  );
+  define.GBRAVER_BURST_DESKTOP_RESOURCE_ROOT =
+    JSON.stringify(desktopResourceRoot);
   define.GBRAVER_BURST_MOBILE_RESOURCE_ROOT =
-    JSON.stringify(MOBILE_RESOURCE_ROOT);
+    JSON.stringify(mobileResourceRoot);
 
   return {
     root: SOURCE_ROOT,
@@ -236,9 +166,8 @@ module.exports = async ({ mode }) => {
     base: "./",
     define,
     plugins: [
-      createDevDefinePlugin(define),
       createResourceDevMiddleware(),
-      copyStaticResourcesPlugin(env),
+      copyStaticResourcesPlugin(env, desktopResourceRoot, mobileResourceRoot),
       {
         name: "index-html-template",
         enforce: "pre",
@@ -264,21 +193,6 @@ module.exports = async ({ mode }) => {
           },
         },
       },
-      {
-        name: "index-html-static-paths",
-        transformIndexHtml: {
-          order: "post",
-          handler(html) {
-            return html
-              .replace("__MANIFEST_PATH__", "./manifest.json")
-              .replace("__PEGASS85_PATH__", "./pegass85.webp")
-              .replace(
-                "<!-- FIRST_VIEW_SCRIPT -->",
-                '<script defer src="./first-view.js"></script>',
-              );
-          },
-        },
-      },
     ],
     server: {
       host: "0.0.0.0",
@@ -292,10 +206,7 @@ module.exports = async ({ mode }) => {
       outDir: OUTPUT_ROOT,
       emptyOutDir: true,
       rollupOptions: {
-        input: {
-          index: path.join(SOURCE_ROOT, "index.html"),
-          "first-view": path.join(SOURCE_ROOT, "first-view.js"),
-        },
+        input: path.join(SOURCE_ROOT, "index.html"),
         output: {
           entryFileNames: "[name].js",
           chunkFileNames: "chunks/[name]-[hash].js",

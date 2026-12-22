@@ -16,7 +16,7 @@
     <meta name="twitter:site" content="__TWITTER_SITE__" />
     <meta name="theme-color" content="#474a4d" />
     <!-- SEARCH_ENGINE_NO_INDEX -->
-    <link rel="manifest" href="__MANIFEST_PATH__" />
+    <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="app-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
@@ -26,11 +26,11 @@
   </head>
   <body>
     <script type="module" src="/js/index.ts"></script>
-    <!-- FIRST_VIEW_SCRIPT -->
+    <script type="module" src="/first-view.js"></script>
     <div id="first-view" class="first-view">
       <div id="first-view__initializing" class="first-view__initializing">
         <img class="first-view__pegass85"
-             src="__PEGASS85_PATH__"
+             src="/pegass85.webp"
              alt="pegass85" />
       </div>
       <div id="first-view__initialize-is-slow"
