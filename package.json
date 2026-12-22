@@ -89,7 +89,7 @@
   "scripts": {
     "add-csp": "node add-csp.js",
     "build": "run-s build:*",
-    "build:clear-sw": "vite build --config vite.clear.config.js",
+    "build:clear-sw": "vite build --config vite.clear.config.mjs",
     "build:electron": "electron-builder --win --publish=never",
     "build:production": "vite build",
     "build:storybook": "storybook build -o build/storybook",

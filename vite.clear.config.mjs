@@ -1,9 +1,10 @@
-const path = require("node:path");
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const PROJECT_ROOT = __dirname;
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 
-module.exports = {
+export default {
   root: SOURCE_ROOT,
   base: "./",
   build: {
