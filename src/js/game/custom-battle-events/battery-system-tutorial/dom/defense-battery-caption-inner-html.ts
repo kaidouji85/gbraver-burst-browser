@@ -1,12 +1,9 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../../../game-dom/message-window/dom/class-name";
-import templateSource from "./defense-battery-caption-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./defense-battery-caption-inner-html.mustache";
 
 /**
  * 防御バッテリー注釈の innerHTML を生成する
@@ -23,7 +20,7 @@ export function defenseBatteryCaptionInnerHtml(resources: Resources): string {
   const defenseBatteryPath =
     resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_DEFENSE_BATTERY)
       ?.path ?? "";
-  return template({
+  return Mustache.render(templateSource, {
     MESSAGE_WINDOW_ROOT,
     minusBatteryPath,
     plusBatteryPath,

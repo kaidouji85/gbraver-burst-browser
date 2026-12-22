@@ -1,10 +1,7 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ROOT } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** ルートHTML要素のinner HTML生成オプション */
 export type RootInnerHTMLOptions = {
@@ -21,7 +18,7 @@ export type RootInnerHTMLOptions = {
  */
 export const rootInnerHTML = (options: RootInnerHTMLOptions) => {
   const { confirmLabel, closeLabel } = options;
-  return template({
+  return Mustache.render(templateSource, {
     ROOT,
     confirmLabel,
     closeLabel,

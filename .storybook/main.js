@@ -17,7 +17,7 @@ module.exports = {
             use: ["style-loader", "css-loader", "postcss-loader"],
           },
           {
-            test: /\.hbs$/i,
+            test: /\.mustache$/i,
             type: "asset/source",
           },
         ],

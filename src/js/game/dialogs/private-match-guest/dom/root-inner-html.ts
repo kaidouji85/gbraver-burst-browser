@@ -1,12 +1,9 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** ルートHTML要素の生成オプション */
 export type RootHTMLOptions = ResourcesContainer & {
@@ -26,7 +23,7 @@ export function rootInnerHtml(options: RootHTMLOptions): string {
     resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
   const cameraIconPath =
     resources.paths.find((v) => v.id === PathIds.CAMERA_ICON)?.path ?? "";
-  return template({
+  return Mustache.render(templateSource, {
     ROOT_CLASS,
     closerPath,
     cameraIconPath,

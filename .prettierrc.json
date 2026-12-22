@@ -1,1 +1,10 @@
-{}
+{
+  "overrides": [
+    {
+      "files": "*.mustache",
+      "options": {
+        "parser": "html"
+      }
+    }
+  ]
+}

@@ -1,12 +1,9 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** ルート要素のオプション */
 export type RootInnerHTMLOptions = ResourcesContainer;
@@ -19,7 +16,7 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
   const { resources } = options;
   const closerPath =
     resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
-  return template({
+  return Mustache.render(templateSource, {
     ROOT,
     closerPath,
   });

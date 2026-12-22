@@ -1,16 +1,11 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import {
   ImageResolution,
   ImageResolutions,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import imageResolutionTemplateSource from "./image-resolution.hbs";
-
-/** handlebarsテンプレート */
-const imageResolutionTemplate = Handlebars.compile(
-  imageResolutionTemplateSource,
-);
+import imageResolutionTemplateSource from "./image-resolution.mustache";
 
 /** 画像解像度オプション */
 type ImageResolutionOption = {
@@ -46,7 +41,7 @@ const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
 export const imageResolutionOptions = (selected: ImageResolution) =>
   ImageResolutions.map((value) => {
     const { label, description } = ImageResolutionOptions[value];
-    return imageResolutionTemplate({
+    return Mustache.render(imageResolutionTemplateSource, {
       ROOT_CLASS,
       value,
       label,

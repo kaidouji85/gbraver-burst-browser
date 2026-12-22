@@ -1,26 +1,13 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import {
   PlayerSelectorType,
   PlayerSelectorTypes,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import OpenPlayerSelectorDetailTemplateSource from "./open-player-selector-detail.hbs";
-import PlayerSelectorTypeTemplateSource from "./player-selector-type.hbs";
-import SecretPlayerSelectorDetailTemplateSource from "./secret-player-selector-detail.hbs";
-
-/** handlebarsテンプレート */
-const OpenPlayerSelectorDetailTemplate = Handlebars.compile(
-  OpenPlayerSelectorDetailTemplateSource,
-);
-/** handlebarsテンプレート */
-const PlayerSelectorTypeTemplate = Handlebars.compile(
-  PlayerSelectorTypeTemplateSource,
-);
-/** handlebarsテンプレート */
-const SecretPlayerSelectorDetailTemplate = Handlebars.compile(
-  SecretPlayerSelectorDetailTemplateSource,
-);
+import OpenPlayerSelectorDetailTemplateSource from "./open-player-selector-detail.mustache";
+import PlayerSelectorTypeTemplateSource from "./player-selector-type.mustache";
+import SecretPlayerSelectorDetailTemplateSource from "./secret-player-selector-detail.mustache";
 
 /** ボタン設定 */
 type ButtonConfig = {
@@ -34,11 +21,15 @@ type ButtonConfig = {
 export const configs: { [key in PlayerSelectorType]: ButtonConfig } = {
   open: {
     label: "オープン",
-    detail: OpenPlayerSelectorDetailTemplate({ ROOT_CLASS }),
+    detail: Mustache.render(OpenPlayerSelectorDetailTemplateSource, {
+      ROOT_CLASS,
+    }),
   },
   secret: {
     label: "シークレット",
-    detail: SecretPlayerSelectorDetailTemplate({ ROOT_CLASS }),
+    detail: Mustache.render(SecretPlayerSelectorDetailTemplateSource, {
+      ROOT_CLASS,
+    }),
   },
 };
 
@@ -52,7 +43,7 @@ export const playerSelectorTypeItems = (selected: PlayerSelectorType) =>
     const config = configs[value] ?? configs.open;
     const { label, detail } = config;
     const checked = selected === value ? "checked" : "";
-    return PlayerSelectorTypeTemplate({
+    return Mustache.render(PlayerSelectorTypeTemplateSource, {
       ROOT_CLASS,
       label,
       detail,

@@ -1,5 +1,5 @@
 import { correctPower, PlayerState } from "gbraver-burst-core";
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
@@ -12,10 +12,7 @@ import {
   ARMDOZER_POWER_VALUE,
   ARMDOZER_POWER_VALUE_BUFFED,
 } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** オプション */
 export type RootInnerHTMLOptions = ResourcesContainer & {
@@ -55,7 +52,11 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
   const pilotSkillDescription = pilotSkillDetail(pilot.skill).join("");
   const allEffects = armdozer.effects
     .map((e) => getEffectOverView(e))
-    .filter((e) => e !== null);
+    .filter((e) => e !== null)
+    .map((effect, index, effects) => ({
+      ...effect,
+      hasSeparator: index < effects.length - 1,
+    }));
 
   const closerPath =
     resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
@@ -68,7 +69,7 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
   const batteryIconPath =
     resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
 
-  return template({
+  return Mustache.render(templateSource, {
     isEnemy,
     isPilotHidden,
 

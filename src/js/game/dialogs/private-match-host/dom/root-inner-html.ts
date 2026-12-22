@@ -1,12 +1,9 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する
@@ -17,7 +14,7 @@ const template = Handlebars.compile(templateSource);
 export function rootInnerHTML(resources: Resources, roomID: string): string {
   const closerPath =
     resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
-  return template({
+  return Mustache.render(templateSource, {
     ROOT_CLASS,
     closerPath,
     roomID,

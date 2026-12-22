@@ -1,16 +1,11 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import {
   BattleAnimationTimeScale,
   BattleAnimationTimeScales,
 } from "../../../../config/browser-config";
-import battleAnimationTimeScaleTemplateSource from "./battle-animation-time-scale.hbs";
+import battleAnimationTimeScaleTemplateSource from "./battle-animation-time-scale.mustache";
 import { ROOT_CLASS } from "./class-name";
-
-/** handlebarsテンプレート */
-const battleAnimationTimeScaleTemplate = Handlebars.compile(
-  battleAnimationTimeScaleTemplateSource,
-);
 
 /**
  * 戦闘アニメ再生速度のラジオボタン要素HTMLを生成する
@@ -23,7 +18,7 @@ export const battleAnimationTimeScaleOptions = (
   BattleAnimationTimeScales.map((value) => {
     const checked = value === selected ? "checked" : "";
     const magnification = Math.floor(1 / value);
-    return battleAnimationTimeScaleTemplate({
+    return Mustache.render(battleAnimationTimeScaleTemplateSource, {
       ROOT_CLASS,
       value,
       checked,

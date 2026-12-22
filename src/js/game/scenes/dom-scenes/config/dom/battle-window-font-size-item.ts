@@ -1,11 +1,8 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { BattleWindowFontSize } from "../../../../config/browser-config";
-import templateSource from "./battle-window-font-size-item.hbs";
+import templateSource from "./battle-window-font-size-item.mustache";
 import { ROOT_CLASS } from "./class-name";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
 
 /** 戦闘ウインドウのフォントサイズ値に対応するラベル */
 const battleWindowFontSizeLabel = {
@@ -28,7 +25,7 @@ type Params = {
  * @returns 生成結果
  */
 export function battleWindowFontSizeItem(params: Params) {
-  return template({
+  return Mustache.render(templateSource, {
     ...params,
     ROOT_CLASS,
     checked: params.isChecked ? "checked" : "",

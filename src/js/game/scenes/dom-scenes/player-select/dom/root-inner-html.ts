@@ -1,9 +1,6 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** ルート要素innerHTML生成オプション */
 export type RootInnerHTMLOptions = {
@@ -21,5 +18,5 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
     ? "player-select__battle-mode"
     : "player-select__battle-mode--invisible";
   const battleModeValue = options?.battleMode ?? "";
-  return template({ battleModeClass, battleModeValue });
+  return Mustache.render(templateSource, { battleModeClass, battleModeValue });
 }

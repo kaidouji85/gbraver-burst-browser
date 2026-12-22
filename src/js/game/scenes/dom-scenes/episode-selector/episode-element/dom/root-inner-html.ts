@@ -1,13 +1,10 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { Resources } from "../../../../../../resource";
 import { PathIds } from "../../../../../../resource/path/ids";
 import { Episode } from "../../episode";
 import { BLOCK, CHECKER_INVISIBLE } from "./class-name";
-import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
+import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
 
 /**
  * ルート要素のinnerHTML
@@ -18,7 +15,7 @@ const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
 export function rootInnerHTML(resources: Resources, episode: Episode): string {
   const checkPath =
     resources.paths.find((v) => v.id === PathIds.CHECK)?.path ?? "";
-  return rootInnerHTMLTemplate({
+  return Mustache.render(rootInnerHTMLTemplateSource, {
     ...episode,
     BLOCK,
     CHECKER_INVISIBLE,

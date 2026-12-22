@@ -1,11 +1,8 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ROOT } from "./class-name";
 import { DataIDs } from "./data-ids";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する
@@ -13,5 +10,5 @@ const template = Handlebars.compile(templateSource);
  * @returns 生成結果
  */
 export function rootInnerHTML(ids: DataIDs): string {
-  return template({ ids, ROOT });
+  return Mustache.render(templateSource, { ids, ROOT });
 }

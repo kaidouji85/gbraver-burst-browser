@@ -1,4 +1,4 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
@@ -12,10 +12,7 @@ import {
   RETRY_DISABLED,
   ROOT,
 } from "./class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** innerHTML生成パラメーター */
 export type RootInnerHTMLParams = ResourcesContainer & {
@@ -35,7 +32,7 @@ export function rootInnerHTML(params: RootInnerHTMLParams): string {
   const closerPath =
     resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
   const retryClass = canRetry ? RETRY : RETRY_DISABLED;
-  return template({
+  return Mustache.render(templateSource, {
     ROOT,
     BACKGROUND_HIDDEN,
     MENU_HIDDEN,

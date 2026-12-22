@@ -68,10 +68,6 @@ module.exports = async () => ({
         use: ["style-loader", "css-loader", "postcss-loader"],
       },
       {
-        test: /\.hbs$/i,
-        type: "asset/source",
-      },
-      {
         test: /\.mustache$/i,
         type: "asset/source",
       },

@@ -1,17 +1,14 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { BLOCK, EPISODE_TYPE, EPISODE_TYPE_SELECTED } from "./class-name";
-import rootInnerHTMLTemplateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const rootInnerHTMLTemplate = Handlebars.compile(rootInnerHTMLTemplateSource);
+import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
 
 /**
  * ルート要素のinnerHTML
  * @returns innerHTML
  */
 export function rootInnerHTML(): string {
-  return rootInnerHTMLTemplate({
+  return Mustache.render(rootInnerHTMLTemplateSource, {
     BLOCK,
     EPISODE_TYPE,
     EPISODE_TYPE_SELECTED,

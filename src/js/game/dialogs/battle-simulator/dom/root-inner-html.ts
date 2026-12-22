@@ -1,5 +1,5 @@
 import { ArmdozerIds, correctPower, PlayerState } from "gbraver-burst-core";
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
@@ -15,10 +15,7 @@ import {
   getEnemyArmdozerClassName,
   getPlayerArmdozerClassName,
 } from "./get-armdozer-class-name";
-import templateSource from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(templateSource);
+import templateSource from "./root-inner-html.mustache";
 
 /** 生成パラメータ */
 type RootInnerHtmlParams = ResourcesContainer & {
@@ -68,7 +65,7 @@ export function rootInnerHTML(params: RootInnerHtmlParams) {
 
   const batteryIconPath =
     resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
-  return template({
+  return Mustache.render(templateSource, {
     player,
     playerPower,
     enemy,
