@@ -1,10 +1,13 @@
-const path = require("node:path");
-const { randomUUID } = require("node:crypto");
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
-const { appDescription } = require("./app-description");
-const { createCriticalCSS } = require("./create-critical-css");
+import { appDescription } from "./app-description.mjs";
+import { createCriticalCSS } from "./create-critical-css.mjs";
+import { loadEnv } from "vite";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
-const PROJECT_ROOT = __dirname;
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
 const RESOURCE_HASH = randomUUID();
@@ -54,9 +57,7 @@ const getAppIconFilename = (iconType) => {
   }
 };
 
-module.exports = async ({ command, mode }) => {
-  const { loadEnv } = await import("vite");
-  const { viteStaticCopy } = await import("vite-plugin-static-copy");
+export default async ({ command, mode }) => {
   const env = loadEnv(mode, PROJECT_ROOT, "");
   const desktopResourceRoot =
     command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/desktop`;
