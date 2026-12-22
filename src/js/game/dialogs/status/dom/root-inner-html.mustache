@@ -1,26 +1,21 @@
-<div class="status__background" data-id="background"></div>
+<div class="status__background" data-id="background">
+</div>
 <div class="status__dialog">
-  <img
-    class="status__closer"
-    alt="閉じる"
-    src="{{closerPath}}"
-    data-id="closer"
-  />
+  <img class="status__closer"
+       alt="閉じる"
+       src="{{closerPath}}"
+       data-id="closer" />
   <div class="status__contents">
     <div class="status__armdozer">
       <div class="status__armdozer-icon">
         {{#isEnemy}}
-        <img
-          class="status__armdozer-icon-img--enemy"
-          src="{{armdozerIconPath}}"
-          alt="アームドーザアイコン"
-        />
+        <img class="status__armdozer-icon-img--enemy"
+             src="{{armdozerIconPath}}"
+             alt="アームドーザアイコン" />
         {{/isEnemy}} {{^isEnemy}}
-        <img
-          class="status__armdozer-icon-img"
-          src="{{armdozerIconPath}}"
-          alt="アームドーザアイコン"
-        />
+        <img class="status__armdozer-icon-img"
+             src="{{armdozerIconPath}}"
+             alt="アームドーザアイコン" />
         {{/isEnemy}}
       </div>
       <div class="status__armdozer-info">
@@ -32,11 +27,9 @@
           </span>
           <span class="status__armdozer-battery">
             <span class="status__armdozer-battery-label">
-              <img
-                class="status__battery-icon"
-                src="{{batteryIconPath}}"
-                alt="バッテリーアイコン"
-              />
+              <img class="status__battery-icon"
+                   src="{{batteryIconPath}}"
+                   alt="バッテリーアイコン" />
             </span>
             <span class="status__armdozer-battery-value">
               {{armdozer.battery}}
@@ -71,52 +64,48 @@
         {{#isPilotHidden}}
         <span class="status__unknown-pilot">?</span>
         {{/isPilotHidden}} {{^isPilotHidden}} {{#isEnemy}}
-        <img
-          class="status__pilot-icon-img--enemy"
-          src="{{pilotIconPath}}"
-          alt="パイロットアイコン"
-        />
+        <img class="status__pilot-icon-img--enemy"
+             src="{{pilotIconPath}}"
+             alt="パイロットアイコン" />
         {{/isEnemy}} {{^isEnemy}}
-        <img
-          class="status__pilot-icon-img"
-          src="{{pilotIconPath}}"
-          alt="パイロットアイコン"
-        />
+        <img class="status__pilot-icon-img"
+             src="{{pilotIconPath}}"
+             alt="パイロットアイコン" />
         {{/isEnemy}} {{/isPilotHidden}}
       </div>
       <div class="status__pilot-info">
         <span class="status__pilot-name">
           {{#isPilotHidden}} ??? {{/isPilotHidden}} {{^isPilotHidden}}
           {{pilot.name}} {{/isPilotHidden}}
-        </span>
-        <div class="status__pilot-skill">
-          <span class="status__pilot-skill-icon">
-            <span class="status__pilot-skill-label">スキル</span>
+    </span>
+    <div class="status__pilot-skill">
+      <span class="status__pilot-skill-icon">
+        <span class="status__pilot-skill-label">スキル</span>
             {{#pilot.enableSkill}}
-            <span class="status__pilot-skill-available-box"></span>
-            <span class="status__pilot-skill-available-caption">発動可</span>
-            {{/pilot.enableSkill}} {{^pilot.enableSkill}}
-            <span class="status__pilot-skill-disabled-box"></span>
-            <span class="status__pilot-skill-disabled-caption">発動済</span>
-            {{/pilot.enableSkill}}
-          </span>
-          <span class="status__pilot-skill-description">
+        <span class="status__pilot-skill-available-box"></span>
+        <span class="status__pilot-skill-available-caption">発動可</span>
+        {{/pilot.enableSkill}} {{^pilot.enableSkill}}
+        <span class="status__pilot-skill-disabled-box"></span>
+        <span class="status__pilot-skill-disabled-caption">発動済</span>
+        {{/pilot.enableSkill}}
+      </span>
+      <span class="status__pilot-skill-description">
             {{#isPilotHidden}} ??? {{/isPilotHidden}} {{^isPilotHidden}}
             {{pilotSkillDescription}} {{/isPilotHidden}}
-          </span>
-        </div>
-      </div>
-    </div>
-    <div class="status__effects">
-      <span class="status__effects-label">適用中の効果：</span>
+  </span>
+</div>
+</div>
+</div>
+<div class="status__effects">
+  <span class="status__effects-label">適用中の効果：</span>
       {{#allEffects}}
-      <span class="status__effect">
-        <span class="status__effect-description">{{effect}}</span>
-        <span class="status__effect-annotation"> {{annotation}} </span>
-      </span>
+  <span class="status__effect">
+    <span class="status__effect-description">{{effect}}</span>
+    <span class="status__effect-annotation"> {{annotation}} </span>
+  </span>
       {{#hasSeparator}}、{{/hasSeparator}} {{/allEffects}} {{^allEffects}}
-      <span class="status__no-effects">なし</span>
-      {{/allEffects}}
-    </div>
-  </div>
+<span class="status__no-effects">なし</span>
+{{/allEffects}}
+</div>
+</div>
 </div>

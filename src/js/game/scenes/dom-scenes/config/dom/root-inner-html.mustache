@@ -4,14 +4,13 @@
     <div class="{{ROOT_CLASS}}__player-selector-type-caption">
       ロボ、パイロット選択タイプ
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__player-selector-type-description">
       ロボ、パイロット選択画面のタイプを変更します。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__player-selector-type-selector"
-      data-id="playerSelectorTypeSelector"
-    >
+    <div class="{{ROOT_CLASS}}__player-selector-type-selector"
+         data-id="playerSelectorTypeSelector">
       {{{playerSelectorTypes}}}
     </div>
   </div>
@@ -19,14 +18,13 @@
     <div class="{{ROOT_CLASS}}__battle-animation-time-scale-caption">
       バトル アニメ速度
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__battle-animation-time-scale-description">
       バトル中のアニメーション速度を変更します。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__battle-animation-time-scale-selector"
-      data-id="battleAnimationTimeScaleSelector"
-    >
+    <div class="{{ROOT_CLASS}}__battle-animation-time-scale-selector"
+         data-id="battleAnimationTimeScaleSelector">
       {{{battleAnimationTimeScales}}}
     </div>
   </div>
@@ -34,28 +32,26 @@
     <div class="{{ROOT_CLASS}}__webgl-pixel-ratio-caption">
       バトル ピクセルレート
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__webgl-pixel-ratio-description">
       バトル中の画面解像度を変更します。
       値が大きくなるほど画面が綺麗になりますが、負荷が高くなります。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__webgl-pixel-ratio-selector"
-      data-id="webGLPixelRatioSelector"
-    >
+    <div class="{{ROOT_CLASS}}__webgl-pixel-ratio-selector"
+         data-id="webGLPixelRatioSelector">
       {{{webGLPixelRatios}}}
     </div>
   </div>
   <div class="{{ROOT_CLASS}}__image-resolution">
     <div class="{{ROOT_CLASS}}__image-resolution-caption">画像の解像度</div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__image-resolution-description">
       画像の解像度を変更します。 この設定は、次回ゲーム起動時に反映されます。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__image-resolution-selector"
-      data-id="imageResolutionSelector"
-    >
+    <div class="{{ROOT_CLASS}}__image-resolution-selector"
+         data-id="imageResolutionSelector">
       {{{imageResolutions}}}
     </div>
   </div>
@@ -63,14 +59,13 @@
     <div class="{{ROOT_CLASS}}__battle-controller-type-caption">
       バトル コントローラー
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__battle-controller-type-description">
       バトル中のコントローラーを変更します。本設定は「ストーリー」では無効です（「おおきいボタン」固定）。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__battle-controller-type-selector"
-      data-id="battleControllerTypeSelector"
-    >
+    <div class="{{ROOT_CLASS}}__battle-controller-type-selector"
+         data-id="battleControllerTypeSelector">
       {{{battleControllerTypes}}}
     </div>
   </div>
@@ -78,14 +73,13 @@
     <div class="{{ROOT_CLASS}}__player-pilot-visibility-caption">
       バトル プレイヤー側のパイロットを表示
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__player-pilot-visibility-description">
       バトル中のステータスダイアログで、スキル未発動時にプレイヤー側のパイロット情報を表示するかを変更します。本設定は「ストーリー」では無効です（「表示する」固定）。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__player-pilot-visibility-selector"
-      data-id="playerPilotVisibilitySelector"
-    >
+    <div class="{{ROOT_CLASS}}__player-pilot-visibility-selector"
+         data-id="playerPilotVisibilitySelector">
       {{{playerPilotVisibilities}}}
     </div>
   </div>
@@ -93,86 +87,76 @@
     <div class="{{ROOT_CLASS}}__battle-window-font-size-caption">
       バトル メッセージのフォントサイズ
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__battle-window-font-size-description">
       バトル中のメッセージウインドウのフォントサイズを変更します。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__battle-window-font-size-selector"
-      data-id="battleWindowFontSizeSelector"
-    >
+    <div class="{{ROOT_CLASS}}__battle-window-font-size-selector"
+         data-id="battleWindowFontSizeSelector">
       {{{battleWindowFontSizes}}}
     </div>
   </div>
   <div class="{{ROOT_CLASS}}__bgm-volume">
     <div class="{{ROOT_CLASS}}__bgm-volume-caption">音量 BGM</div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__bgm-volume-description">
       BGMの音量を変更します。本設定は全画面で有効です。
     </div>
-    <input
-      class="{{ROOT_CLASS}}__bgm-volume-selector"
-      type="range"
-      min="0"
-      max="1"
-      step="0.1"
-      value="{{config.bgmVolume}}"
-      data-id="bgmVolumeSelector"
-    />
+    <input class="{{ROOT_CLASS}}__bgm-volume-selector"
+           type="range"
+           min="0"
+           max="1"
+           step="0.1"
+           value="{{config.bgmVolume}}"
+           data-id="bgmVolumeSelector" />
     <span class="{{ROOT_CLASS}}__bgm-volume-value" data-id="bgmVolumeValue">
-      {{bgmVolumeLabel}}</span
-    >
+    {{bgmVolumeLabel}}</span>
   </div>
   <div class="{{ROOT_CLASS}}__se-volume">
     <div class="{{ROOT_CLASS}}__se-volume-caption">音量 SE</div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__se-volume-description">
       SEの音量を変更します。本設定は全画面で有効です。
     </div>
-    <input
-      class="{{ROOT_CLASS}}__se-volume-selector"
-      type="range"
-      min="0"
-      max="1"
-      step="0.1"
-      value="{{config.seVolume}}"
-      data-id="seVolumeSelector"
-    />
+    <input class="{{ROOT_CLASS}}__se-volume-selector"
+           type="range"
+           min="0"
+           max="1"
+           step="0.1"
+           value="{{config.seVolume}}"
+           data-id="seVolumeSelector" />
     <span class="{{ROOT_CLASS}}__se-volume-value" data-id="seVolumeValue">
-      {{seVolumeLabel}}</span
-    >
+    {{seVolumeLabel}}</span>
   </div>
   <div class="{{ROOT_CLASS}}__performance-stats-visibility">
     <div class="{{ROOT_CLASS}}__performance-stats-visibility-caption">
       パフォーマンス統計
     </div>
-    <div class="{{ROOT_CLASS}}__config-separation"></div>
+    <div class="{{ROOT_CLASS}}__config-separation">
+    </div>
     <div class="{{ROOT_CLASS}}__performance-stats-visibility-description">
       FPSなどのパフォーマンス統計を画面に表示するかどうかを変更します。
       パフォーマンス統計を表示することで、一部画面では操作が困難になる場合があります。
     </div>
-    <div
-      class="{{ROOT_CLASS}}__performance-stats-visibility-selector"
-      data-id="performanceStatsVisibilitySelector"
-    >
+    <div class="{{ROOT_CLASS}}__performance-stats-visibility-selector"
+         data-id="performanceStatsVisibilitySelector">
       <label class="{{ROOT_CLASS}}__performance-stats-visibility-label">
-        <input
-          class="{{ROOT_CLASS}}__performance-stats-visibility-radio"
-          type="radio"
-          name="performance-stats-visibility"
-          value="visible"
-          {{checkedOfStatsVisible}}
-        />
+        <input class="{{ROOT_CLASS}}__performance-stats-visibility-radio"
+               type="radio"
+               name="performance-stats-visibility"
+               value="visible"
+               {{checkedOfStatsVisible}} />
         表示する
       </label>
       <label class="{{ROOT_CLASS}}__performance-stats-visibility-label">
-        <input
-          class="{{ROOT_CLASS}}__performance-stats-visibility-radio"
-          type="radio"
-          name="performance-stats-visibility"
-          value="hidden"
-          {{checkedOfStatsHidden}}
-        />
+        <input class="{{ROOT_CLASS}}__performance-stats-visibility-radio"
+               type="radio"
+               name="performance-stats-visibility"
+               value="hidden"
+               {{checkedOfStatsHidden}} />
         表示しない
       </label>
     </div>

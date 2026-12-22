@@ -1,26 +1,19 @@
-<div
-  class="{{ROOT_CLASS}}__dummy-qr-code-reader"
-  data-id="dummy-qr-code-reader"
-></div>
+<div class="{{ROOT_CLASS}}__dummy-qr-code-reader"
+     data-id="dummy-qr-code-reader">
+</div>
 <div class="{{ROOT_CLASS}}__dialog">
-  <img
-    class="{{ROOT_CLASS}}__closer"
-    alt="閉じる"
-    src="{{closerPath}}"
-    data-id="closer"
-  />
+  <img class="{{ROOT_CLASS}}__closer"
+       alt="閉じる"
+       src="{{closerPath}}"
+       data-id="closer" />
   <div class="{{ROOT_CLASS}}__matching-failed" data-id="matching-failed">
     マッチング失敗
   </div>
-  <button
-    class="{{ROOT_CLASS}}__start-qr-code-reader"
-    data-id="start-qr-code-reader"
-  >
-    <img
-      class="{{ROOT_CLASS}}__camera-icon"
-      src="{{cameraIconPath}}"
-      alt="カメラアイコン"
-    />
+  <button class="{{ROOT_CLASS}}__start-qr-code-reader"
+          data-id="start-qr-code-reader">
+    <img class="{{ROOT_CLASS}}__camera-icon"
+         src="{{cameraIconPath}}"
+         alt="カメラアイコン" />
     QRコードでバトルスタート
   </button>
   <div class="{{ROOT_CLASS}}__separator">または</div>
@@ -29,13 +22,11 @@
       あいことばを入れてね
       <span class="{{ROOT_CLASS}}__room-id-arrow">⬇</span>
     </div>
-    <input
-      class="{{ROOT_CLASS}}__room-id"
-      type="text"
-      enterkeyhint="go"
-      data-id="room-id"
-      value="{{initialRoomID}}"
-    />
+    <input class="{{ROOT_CLASS}}__room-id"
+           type="text"
+           enterkeyhint="go"
+           data-id="room-id"
+           value="{{initialRoomID}}" />
     <button class="{{ROOT_CLASS}}__enter" type="submit" data-id="enter-button">
       バトルスタート
     </button>
