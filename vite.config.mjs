@@ -1,11 +1,12 @@
-import path from "node:path";
 import { randomUUID } from "node:crypto";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { loadEnv } from "vite";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 import { appDescription } from "./app-description.mjs";
 import { createCriticalCSS } from "./create-critical-css.mjs";
-import { loadEnv } from "vite";
-import { viteStaticCopy } from "vite-plugin-static-copy";
 
 const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
@@ -57,12 +58,10 @@ const getAppIconFilename = (iconType) => {
   }
 };
 
-export default async ({ command, mode }) => {
+export default async ({ mode }) => {
   const env = loadEnv(mode, PROJECT_ROOT, "");
-  const desktopResourceRoot =
-    command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/desktop`;
-  const mobileResourceRoot =
-    command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/mobile`;
+  const desktopResourceRoot = `resources/${RESOURCE_HASH}/desktop`;
+  const mobileResourceRoot = `resources/${RESOURCE_HASH}/mobile`;
   const define = Object.fromEntries(
     Object.entries(ENVIRONMENT_VARIABLES).map(([defineName, envName]) => [
       defineName,
@@ -80,21 +79,20 @@ export default async ({ command, mode }) => {
     base: "./",
     define,
     plugins: [
-      command === "build" &&
-        viteStaticCopy({
-          targets: [
-            ...[desktopResourceRoot, mobileResourceRoot].map((dest) => ({
-              src: "resources/**/*",
-              dest,
-              rename: { stripBase: 1 },
-            })),
-            {
-              src: getAppIconFilename(env.APP_ICON_TYPE),
-              dest: ".",
-              rename: "app-icon-512x512.png",
-            },
-          ],
-        }),
+      viteStaticCopy({
+        targets: [
+          ...[desktopResourceRoot, mobileResourceRoot].map((dest) => ({
+            src: "resources/**/*",
+            dest,
+            rename: { stripBase: 1 },
+          })),
+          {
+            src: getAppIconFilename(env.APP_ICON_TYPE),
+            dest: ".",
+            rename: "app-icon-512x512.png",
+          },
+        ],
+      }),
       {
         name: "index-html-template",
         enforce: "pre",
