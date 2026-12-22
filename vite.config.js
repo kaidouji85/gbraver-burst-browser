@@ -57,49 +57,16 @@ const escapeHTML = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 
-const getAppIconPath = (iconType) => {
+const getAppIconFilename = (iconType) => {
   switch (iconType) {
     case "PROD":
-      return path.join(SOURCE_ROOT, "app-icon-512x512.png");
+      return "app-icon-512x512.png";
     case "OFFLINE":
-      return path.join(SOURCE_ROOT, "app-icon-offline-512x512.png");
+      return "app-icon-offline-512x512.png";
     case "DEV":
     default:
-      return path.join(SOURCE_ROOT, "app-icon-dev-512x512.png");
+      return "app-icon-dev-512x512.png";
   }
-};
-
-const copyStaticResourcesPlugin = (
-  env,
-  desktopResourceRoot,
-  mobileResourceRoot,
-) => {
-  let outputRoot;
-  return {
-    name: "copy-static-resources",
-    apply: "build",
-    configResolved(config) {
-      outputRoot = path.resolve(config.root, config.build.outDir);
-    },
-    async writeBundle() {
-      await Promise.all([
-        fs.cp(
-          path.join(SOURCE_ROOT, "resources"),
-          path.join(outputRoot, desktopResourceRoot),
-          { recursive: true },
-        ),
-        fs.cp(
-          path.join(SOURCE_ROOT, "resources"),
-          path.join(outputRoot, mobileResourceRoot),
-          { recursive: true },
-        ),
-        fs.copyFile(
-          getAppIconPath(env.APP_ICON_TYPE),
-          path.join(outputRoot, "app-icon-512x512.png"),
-        ),
-      ]);
-    },
-  };
 };
 
 const createResourceDevMiddleware = () => ({
@@ -144,6 +111,7 @@ const createResourceDevMiddleware = () => ({
 
 module.exports = async ({ command, mode }) => {
   const { loadEnv } = await import("vite");
+  const { viteStaticCopy } = await import("vite-plugin-static-copy");
   const env = loadEnv(mode, PROJECT_ROOT, "");
   const desktopResourceRoot =
     command === "serve" ? "resources" : `resources/${RESOURCE_HASH}/desktop`;
@@ -167,7 +135,21 @@ module.exports = async ({ command, mode }) => {
     define,
     plugins: [
       createResourceDevMiddleware(),
-      copyStaticResourcesPlugin(env, desktopResourceRoot, mobileResourceRoot),
+      command === "build" &&
+        viteStaticCopy({
+          targets: [
+            ...[desktopResourceRoot, mobileResourceRoot].map((dest) => ({
+              src: "resources/**/*",
+              dest,
+              rename: { stripBase: 1 },
+            })),
+            {
+              src: getAppIconFilename(env.APP_ICON_TYPE),
+              dest: ".",
+              rename: "app-icon-512x512.png",
+            },
+          ],
+        }),
       {
         name: "index-html-template",
         enforce: "pre",
