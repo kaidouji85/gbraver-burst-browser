@@ -5,7 +5,7 @@ import { ResourcesContainer } from "../../../../../resource";
 import { EpisodeNumber } from "../../../../story-mode/episode";
 import { createArmdozerPictureConfig } from "./armdozer-picture-config";
 import { ROOT_CLASS } from "./class-name";
-import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /** ルート要素innerHTMLのパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {
@@ -27,7 +27,7 @@ export function rootInnerHtml(params: RootInnerHTMLParams): string {
   const { resources, armdozerId } = params;
   const pictureConfig = createArmdozerPictureConfig(resources, armdozerId);
   const { bustShot, stand } = pictureConfig;
-  return Mustache.render(rootInnerHTMLTemplateSource, {
+  return Mustache.render(template, {
     params,
     ROOT_CLASS,
     bustShot,

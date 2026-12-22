@@ -11,7 +11,7 @@ import { ROOT_CLASS } from "./class-name";
 import { imageResolutionOptions } from "./image-resolution-options";
 import { playerPilotVisibilityOptions } from "./player-pilot-visibility-options";
 import { playerSelectorTypeItems } from "./player-selector-types";
-import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 import { soundVolumeLabel } from "./sound-volume-label";
 import { webGLPixelRatioOptions } from "./webgl-pixel-ratio-options";
 
@@ -44,7 +44,7 @@ export function rootInnerHTML(config: GBraverBurstBrowserConfig): string {
   ).join("");
   const bgmVolumeLabel = soundVolumeLabel(config.bgmVolume);
   const seVolumeLabel = soundVolumeLabel(config.seVolume);
-  return Mustache.render(rootInnerHTMLTemplateSource, {
+  return Mustache.render(template, {
     ROOT_CLASS,
     config,
     playerSelectorTypes,

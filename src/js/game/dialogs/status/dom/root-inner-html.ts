@@ -12,7 +12,7 @@ import {
   ARMDOZER_POWER_VALUE,
   ARMDOZER_POWER_VALUE_BUFFED,
 } from "./class-name";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /** オプション */
 export type RootInnerHTMLOptions = ResourcesContainer & {
@@ -69,7 +69,7 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
   const batteryIconPath =
     resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
 
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     isEnemy,
     isPilotHidden,
 

@@ -1,6 +1,6 @@
 import Mustache from "mustache";
 
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /** ルート要素innerHTML生成オプション */
 export type RootInnerHTMLOptions = {
@@ -18,5 +18,5 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
     ? "player-select__battle-mode"
     : "player-select__battle-mode--invisible";
   const battleModeValue = options?.battleMode ?? "";
-  return Mustache.render(templateSource, { battleModeClass, battleModeValue });
+  return Mustache.render(template, { battleModeClass, battleModeValue });
 }

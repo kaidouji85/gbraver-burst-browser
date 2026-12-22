@@ -2,7 +2,7 @@ import Mustache from "mustache";
 
 import { ROOT } from "./class-name";
 import { DataIDs } from "./data-ids";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する
@@ -10,5 +10,5 @@ import templateSource from "./root-inner-html.mustache";
  * @returns 生成結果
  */
 export function rootInnerHTML(ids: DataIDs): string {
-  return Mustache.render(templateSource, { ids, ROOT });
+  return Mustache.render(template, { ids, ROOT });
 }

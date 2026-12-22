@@ -15,7 +15,7 @@ import {
   getEnemyArmdozerClassName,
   getPlayerArmdozerClassName,
 } from "./get-armdozer-class-name";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /** 生成パラメータ */
 type RootInnerHtmlParams = ResourcesContainer & {
@@ -65,7 +65,7 @@ export function rootInnerHTML(params: RootInnerHtmlParams) {
 
   const batteryIconPath =
     resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     player,
     playerPower,
     enemy,

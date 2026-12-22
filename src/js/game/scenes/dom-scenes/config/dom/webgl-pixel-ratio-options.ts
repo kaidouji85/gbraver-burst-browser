@@ -5,7 +5,7 @@ import {
   WebGLPixelRatios,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import webglPixelRatioTemplateSource from "./webgl-pixel-ratio.mustache";
+import template from "./webgl-pixel-ratio.mustache";
 
 /**
  * 戦闘画面ピクセルレートのラジオボタン要素HTMLを生成する
@@ -16,7 +16,7 @@ export const webGLPixelRatioOptions = (selected: WebGLPixelRatio) =>
   WebGLPixelRatios.map((value) => {
     const checked = value === selected ? "checked" : "";
     const pixelRatio = Number(value).toFixed(2);
-    return Mustache.render(webglPixelRatioTemplateSource, {
+    return Mustache.render(template, {
       ROOT_CLASS,
       value,
       checked,

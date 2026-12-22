@@ -6,14 +6,14 @@ import {
   PILOT_UNSELECTED,
   ROOT,
 } from "./class-name";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する
  * @returns 生成結果
  */
 export function rootInnerHTML(): string {
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     ROOT,
     ARMDOZER_UNSELECTED,
     PILOT_UNSELECTED,

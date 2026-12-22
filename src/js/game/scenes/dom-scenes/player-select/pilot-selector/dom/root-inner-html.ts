@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { BLOCK } from "./class-name";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルート要素のinnerHTML
@@ -9,7 +9,7 @@ import templateSource from "./root-inner-html.mustache";
  * @returns 生成結果
  */
 export function rootInnerHTML() {
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     BLOCK,
   });
 }

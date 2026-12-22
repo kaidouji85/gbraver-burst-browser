@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { BattleWindowFontSize } from "../../../../config/browser-config";
-import templateSource from "./battle-window-font-size-item.mustache";
+import template from "./battle-window-font-size-item.mustache";
 import { ROOT_CLASS } from "./class-name";
 
 /** 戦闘ウインドウのフォントサイズ値に対応するラベル */
@@ -25,7 +25,7 @@ type Params = {
  * @returns 生成結果
  */
 export function battleWindowFontSizeItem(params: Params) {
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     ...params,
     ROOT_CLASS,
     checked: params.isChecked ? "checked" : "",

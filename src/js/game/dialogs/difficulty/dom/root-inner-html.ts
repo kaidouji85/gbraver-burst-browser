@@ -5,7 +5,7 @@ import { PathIds } from "../../../../resource/path/ids";
 import { PathId } from "../../../../resource/path/resource";
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /**
  * リソースからパスを取得するヘルパー関数
@@ -35,7 +35,7 @@ export function rootInnerHTML(resources: Resources, ids: DataIDs): string {
     resources,
     PathIds.NPC_COURSE_VERY_HARD_ICON,
   );
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     ROOT_CLASS,
     closerPath,
     easyIconPath,

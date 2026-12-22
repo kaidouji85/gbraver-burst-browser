@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { ROOT } from "./class-name";
-import templateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /** ルートHTML要素のinner HTML生成オプション */
 export type RootInnerHTMLOptions = {
@@ -18,7 +18,7 @@ export type RootInnerHTMLOptions = {
  */
 export const rootInnerHTML = (options: RootInnerHTMLOptions) => {
   const { confirmLabel, closeLabel } = options;
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     ROOT,
     confirmLabel,
     closeLabel,

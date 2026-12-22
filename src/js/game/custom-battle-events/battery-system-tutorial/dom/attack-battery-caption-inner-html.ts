@@ -3,7 +3,7 @@ import Mustache from "mustache";
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../../../game-dom/message-window/dom/class-name";
-import templateSource from "./attack-battery-caption-inner-html.mustache";
+import template from "./attack-battery-caption-inner-html.mustache";
 
 /**
  * 攻撃バッテリー注釈の innerHTML を生成する
@@ -20,7 +20,7 @@ export function attackBatteryCaptionInnerHtml(resources: Resources): string {
   const attackBatteryPath =
     resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_ATTACK_BATTERY)
       ?.path ?? "";
-  return Mustache.render(templateSource, {
+  return Mustache.render(template, {
     MESSAGE_WINDOW_ROOT,
     minusBatteryPath,
     plusBatteryPath,

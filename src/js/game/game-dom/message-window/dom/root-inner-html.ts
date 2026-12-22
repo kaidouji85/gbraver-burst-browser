@@ -2,7 +2,7 @@ import Mustache from "mustache";
 
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTML
@@ -10,7 +10,7 @@ import rootInnerHTMLTemplateSource from "./root-inner-html.mustache";
  * @returns innerHTML
  */
 export function rootInnerHTML(ids: DataIDs): string {
-  return Mustache.render(rootInnerHTMLTemplateSource, {
+  return Mustache.render(template, {
     ROOT_CLASS,
     ids,
   });

@@ -4,10 +4,10 @@ import {
   BattleControllerType,
   BattleControllerTypes,
 } from "../../../td-scenes/battle/controller-type";
-import battleControllerTemplateSource from "./battle-controller-type.mustache";
-import bigButtonDetailTemplateSource from "./big-button-detail.mustache";
+import battleControllerTemplate from "./battle-controller-type.mustache";
+import bigButtonDetailTemplate from "./big-button-detail.mustache";
 import { ROOT_CLASS } from "./class-name";
-import miniControllerDetailTemplateSource from "./mini-controller-detail.mustache";
+import miniControllerDetailTemplate from "./mini-controller-detail.mustache";
 
 /** accesskey参考文献URL */
 const accesskeyReference =
@@ -25,14 +25,14 @@ type ButtonConfig = {
 const configs: { [key in BattleControllerType]: ButtonConfig } = {
   MiniController: {
     label: "ミニコントローラー",
-    detail: Mustache.render(miniControllerDetailTemplateSource, {
+    detail: Mustache.render(miniControllerDetailTemplate, {
       ROOT_CLASS,
       accesskeyReference,
     }),
   },
   BigButton: {
     label: "おおきいボタン",
-    detail: Mustache.render(bigButtonDetailTemplateSource, { ROOT_CLASS }),
+    detail: Mustache.render(bigButtonDetailTemplate, { ROOT_CLASS }),
   },
 };
 
@@ -46,7 +46,7 @@ export const battleControllerTypeItems = (selected: BattleControllerType) =>
     const config = configs[value] ?? configs.BigButton;
     const { label, detail } = config;
     const checked = value === selected ? "checked" : "";
-    return Mustache.render(battleControllerTemplateSource, {
+    return Mustache.render(battleControllerTemplate, {
       ROOT_CLASS,
       value,
       label,
