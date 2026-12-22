@@ -13,13 +13,6 @@ const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
 const RESOURCE_HASH = randomUUID();
 
-/**
- * 環境変数から値を取得する
- * @param {string} envName
- * @returns {string} 取得結果、存在しない場合は空文字を返す
- */
-const getEnvVariable = (envName) => JSON.stringify(process.env[envName] ?? "");
-
 const escapeHTML = (value) =>
   value
     .replaceAll("&", "&amp;")
@@ -41,6 +34,7 @@ const getAppIconFilename = (iconType) => {
 
 export default async ({ mode }) => {
   const env = loadEnv(mode, PROJECT_ROOT, "");
+  const getEnvValue = (envName) => JSON.stringify(env[envName] ?? "");
   const desktopResourceRoot = `resources/${RESOURCE_HASH}/desktop`;
   const mobileResourceRoot = `resources/${RESOURCE_HASH}/mobile`;
 
@@ -49,46 +43,46 @@ export default async ({ mode }) => {
     envDir: PROJECT_ROOT,
     base: "./",
     define: {
-      GBRAVER_BURST_OWN_ROOT_URL: getEnvVariable("OWN_ROOT_URL"),
-      GBRAVER_BURST_HOW_TO_PLAY_URL: getEnvVariable("HOW_TO_PLAY_URL"),
-      GBRAVER_BURST_CHARACTER_DESCRIPTION_URL: getEnvVariable(
+      GBRAVER_BURST_OWN_ROOT_URL: getEnvValue("OWN_ROOT_URL"),
+      GBRAVER_BURST_HOW_TO_PLAY_URL: getEnvValue("HOW_TO_PLAY_URL"),
+      GBRAVER_BURST_CHARACTER_DESCRIPTION_URL: getEnvValue(
         "CHARACTER_DESCRIPTION_URL",
       ),
-      GBRAVER_BURST_TERMS_OF_SERVICE_URL: getEnvVariable(
+      GBRAVER_BURST_TERMS_OF_SERVICE_URL: getEnvValue(
         "TERMS_OF_SERVICE_URL",
       ),
-      GBRAVER_BURST_PRIVACY_POLICY_URL: getEnvVariable("PRIVACY_POLICY_URL"),
-      GBRAVER_BURST_CONTACT_URL: getEnvVariable("CONTACT_URL"),
-      GBRAVER_BURST_IS_SERVICE_WORKER_USED: getEnvVariable(
+      GBRAVER_BURST_PRIVACY_POLICY_URL: getEnvValue("PRIVACY_POLICY_URL"),
+      GBRAVER_BURST_CONTACT_URL: getEnvValue("CONTACT_URL"),
+      GBRAVER_BURST_IS_SERVICE_WORKER_USED: getEnvValue(
         "IS_SERVICE_WORKER_USED",
       ),
-      GBRAVER_BURST_NETWORK_MODE: getEnvVariable("NETWORK_MODE"),
-      GBRAVER_BURST_API_URL: getEnvVariable("API_URL"),
-      GBRAVER_BURST_WEBSOCKET_API_URL: getEnvVariable("WEBSOCKET_API_URL"),
-      GBRAVER_BURST_COGNITO_USER_POOL_ID: getEnvVariable(
+      GBRAVER_BURST_NETWORK_MODE: getEnvValue("NETWORK_MODE"),
+      GBRAVER_BURST_API_URL: getEnvValue("API_URL"),
+      GBRAVER_BURST_WEBSOCKET_API_URL: getEnvValue("WEBSOCKET_API_URL"),
+      GBRAVER_BURST_COGNITO_USER_POOL_ID: getEnvValue(
         "COGNITO_USER_POOL_ID",
       ),
-      GBRAVER_BURST_COGNITO_CLIENT_ID: getEnvVariable("COGNITO_CLIENT_ID"),
-      GBRAVER_BURST_COGNITO_HOSTED_UI_DOMAIN: getEnvVariable(
+      GBRAVER_BURST_COGNITO_CLIENT_ID: getEnvValue("COGNITO_CLIENT_ID"),
+      GBRAVER_BURST_COGNITO_HOSTED_UI_DOMAIN: getEnvValue(
         "COGNITO_HOSTED_UI_DOMAIN",
       ),
-      GBRAVER_BURST_OFFLINE_API_URL: getEnvVariable("OFFLINE_API_URL"),
-      GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT: getEnvVariable(
+      GBRAVER_BURST_OFFLINE_API_URL: getEnvValue("OFFLINE_API_URL"),
+      GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT: getEnvValue(
         "CAN_PLAY_EPISODE_IN_DEVELOPMENT",
       ),
-      GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER: getEnvVariable(
+      GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER: getEnvValue(
         "CAN_PLAY_DEVELOPING_ARMDOZER",
       ),
-      GBRAVER_BURST_CAN_PLAY_DEVELOPING_PILOT: getEnvVariable(
+      GBRAVER_BURST_CAN_PLAY_DEVELOPING_PILOT: getEnvValue(
         "CAN_PLAY_DEVELOPING_PILOT",
       ),
-      GBRAVER_BURST_IS_TITLE_HELP_ICON_ENABLE: getEnvVariable(
+      GBRAVER_BURST_IS_TITLE_HELP_ICON_ENABLE: getEnvValue(
         "IS_TITLE_HELP_ICON_ENABLE",
       ),
-      GBRAVER_BURST_SIGNAL_SERVER_URL: getEnvVariable("SIGNAL_SERVER_URL"),
-      GBRAVER_BURST_CAN_ONLINE_BETA: getEnvVariable("CAN_ONLINE_BETA"),
-      GBRAVER_BURST_ANONYMOUS_API_URL: getEnvVariable("ANONYMOUS_API_URL"),
-      GBRAVER_BURST_COTURN_DOMAIN_NAME: getEnvVariable("COTURN_DOMAIN_NAME"),
+      GBRAVER_BURST_SIGNAL_SERVER_URL: getEnvValue("SIGNAL_SERVER_URL"),
+      GBRAVER_BURST_CAN_ONLINE_BETA: getEnvValue("CAN_ONLINE_BETA"),
+      GBRAVER_BURST_ANONYMOUS_API_URL: getEnvValue("ANONYMOUS_API_URL"),
+      GBRAVER_BURST_COTURN_DOMAIN_NAME: getEnvValue("COTURN_DOMAIN_NAME"),
       GBRAVER_BURST_DESKTOP_RESOURCE_ROOT: JSON.stringify(desktopResourceRoot),
       GBRAVER_BURST_MOBILE_RESOURCE_ROOT: JSON.stringify(mobileResourceRoot),
     },
