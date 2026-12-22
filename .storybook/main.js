@@ -1,31 +1,16 @@
+const mustacheRawPlugin = require("../vite-plugins/mustache-raw");
+
 module.exports = {
   stories: ["../stories/**/*.stories.ts"],
   staticDirs: ["../src/resources"],
-  webpackFinal: (config) => {
+  viteFinal: async (config) => {
     return {
       ...config,
-      module: {
-        ...config.module,
-        rules: [
-          {
-            test: /\.ts$/,
-            exclude: /node_modules/,
-            use: "ts-loader",
-          },
-          {
-            test: /\.css$/i,
-            use: ["style-loader", "css-loader", "postcss-loader"],
-          },
-          {
-            test: /\.mustache$/i,
-            type: "asset/source",
-          },
-        ],
-      },
+      plugins: [...(config.plugins ?? []), mustacheRawPlugin()],
     };
   },
   framework: {
-    name: "@storybook/react-webpack5",
+    name: "@storybook/react-vite",
     options: {},
   },
   addons: [],

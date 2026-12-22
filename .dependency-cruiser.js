@@ -19,7 +19,7 @@ module.exports = {
         "remove it. If it's logical this module is an orphan (i.e. it's a config file), " +
         "add an exception for it in your dependency-cruiser configuration. By default " +
         "this rule does not scrutinize dot-files (e.g. .eslintrc.js), TypeScript declaration " +
-        "files (.d.ts), tsconfig.json and some of the babel and webpack configs.",
+        "files (.d.ts), tsconfig.json and some of the babel and build configs.",
       severity: "error",
       from: {
         orphan: true,
@@ -27,7 +27,7 @@ module.exports = {
           "(^|/)[.][^/]+[.](?:js|cjs|mjs|ts|cts|mts|json)$", // dot files
           "[.]d[.]ts$", // TypeScript declaration files
           "(^|/)tsconfig[.]json$", // TypeScript config
-          "(^|/)(?:babel|webpack)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$", // other configs
+          "(^|/)(?:babel|vite|vite[.]sw|vite[.]clear)[.]config[.](?:js|cjs|mjs|ts|cts|mts|json)$", // other configs
           "^src/first-view.js$",
           "^src/gtag.js$",
         ],
@@ -271,22 +271,6 @@ module.exports = {
       fileName: "tsconfig.json",
     },
 
-    /* Webpack configuration to use to get resolve options from.
-
-       The (optional) fileName attribute specifies which file to take (relative
-       to dependency-cruiser's current working directory. When not provided defaults
-       to './webpack.conf.js'.
-
-       The (optional) `env` and `arguments` attributes contain the parameters to be passed if
-       your webpack config is a function and takes them (see webpack documentation
-       for details)
-     */
-    // webpackConfig: {
-    //  fileName: 'webpack.config.js',
-    //  env: {},
-    //  arguments: {}
-    // },
-
     /* Babel config ('.babelrc', '.babelrc.json', '.babelrc.json5', ...) to use
       for compilation (and whatever other naughty things babel plugins do to
       source code).
@@ -306,8 +290,7 @@ module.exports = {
        uses to resolve module references to disk. The values below should be
        suitable for most situations
 
-       If you use webpack: you can also set these in webpack.conf.js. The set
-       there will override the ones specified here.
+       Add project-specific module resolution settings here when needed.
      */
     enhancedResolveOptions: {
       /* What to consider as an 'exports' field in package.jsons */
@@ -333,9 +316,7 @@ module.exports = {
       mainFields: ["main", "types", "typings"],
       /*
          A list of alias fields in package.jsons
-         See [this specification](https://github.com/defunctzombie/package-browser-field-spec) and
-         the [resolve.alias](https://webpack.js.org/configuration/resolve/#resolvealiasfields)
-         documentation in the webpack docs. 
+         See [this specification](https://github.com/defunctzombie/package-browser-field-spec).
          
          Defaults to an empty array (don't use any alias fields).
        */

@@ -3,33 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <title>機動倶楽部 Gブレイバー バースト (GブレB)</title>
-    <meta name="description" content="<%= APP_DESCRIPTION %>" />
+    <meta name="description" content="__APP_DESCRIPTION__" />
     <meta content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
           name="viewport" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="<%= OWN_ROOT_URL %>" />
+    <meta property="og:url" content="__OWN_ROOT_URL__" />
     <meta property="og:title" content="機動倶楽部 Gブレイバー バースト (GブレB)" />
-    <meta property="og:description" content="<%= APP_DESCRIPTION %>" />
+    <meta property="og:description" content="__APP_DESCRIPTION__" />
     <meta property="og:site_name" content="機動倶楽部 Gブレイバー バースト (GブレB)" />
-    <meta property="og:image" content="<%= OWN_ROOT_URL %>/ogp-thumbnail.png" />
+    <meta property="og:image" content="__OWN_ROOT_URL__/ogp-thumbnail.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="<%= TWITTER_SITE %>" />
+    <meta name="twitter:site" content="__TWITTER_SITE__" />
     <meta name="theme-color" content="#474a4d" />
-    <% if (IS_SEARCH_ENGINE_NO_INDEX) { %>
-    <meta name="robots" content="noindex" />
-    <% } %>
-    <link rel="manifest" href="manifest.json" />
+    <!-- SEARCH_ENGINE_NO_INDEX -->
+    <link rel="manifest" href="__MANIFEST_PATH__" />
     <link rel="apple-touch-icon" href="app-icon-180x180.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <style>
-      <%= FIRST_VIEW_CSS %>
+      __FIRST_VIEW_CSS__
     </style>
   </head>
   <body>
+    <script type="module" src="/js/index.ts"></script>
+    <!-- FIRST_VIEW_SCRIPT -->
     <div id="first-view" class="first-view">
       <div id="first-view__initializing" class="first-view__initializing">
-        <img class="first-view__pegass85" src="pegass85.webp" alt="pegass85" />
+        <img class="first-view__pegass85"
+             src="__PEGASS85_PATH__"
+             alt="pegass85" />
       </div>
       <div id="first-view__initialize-is-slow"
            class="first-view__initialize-is-slow--invisible">

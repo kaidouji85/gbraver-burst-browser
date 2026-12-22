@@ -12,7 +12,7 @@ import { createOfflineLanContext } from "./game/network-context/offline-lan";
 import { createOnlineContext } from "./game/network-context/online";
 import { createStandAloneContext } from "./game/network-context/stand-alone";
 
-/** webpack.config.js Webpack Define Pluginで定義したグローバル変数 */
+/** vite.config.jsで定義するビルド時定数 */
 declare let GBRAVER_BURST_DESKTOP_RESOURCE_ROOT: string;
 declare let GBRAVER_BURST_MOBILE_RESOURCE_ROOT: string;
 declare let GBRAVER_BURST_OWN_ROOT_URL: string;

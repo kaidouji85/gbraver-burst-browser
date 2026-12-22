@@ -1,6 +1,6 @@
 import "../../src/css/style.css";
 
-import { StoryFn } from "@storybook/react";
+import { StoryFn } from "@storybook/react-vite";
 import React from "react";
 
 import { AbortManager } from "../../src/js/event/abort-controller/abort-manager";
