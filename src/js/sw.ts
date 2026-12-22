@@ -3,7 +3,7 @@ import * as PreCaching from "workbox-precaching";
 import * as Routing from "workbox-routing";
 import * as Strategies from "workbox-strategies";
 
-/** vite.sw.config.jsで定義するビルド時定数 */
+/** vite.sw.config.mjsで定義するビルド時定数 */
 declare let GBRAVER_BURST_SW_BUILD_HASH: string;
 
 PreCaching.precacheAndRoute([

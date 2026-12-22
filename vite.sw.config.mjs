@@ -1,9 +1,10 @@
-const path = require("node:path");
-const { randomUUID } = require("node:crypto");
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const PROJECT_ROOT = __dirname;
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 
-module.exports = {
+export default {
   root: PROJECT_ROOT,
   base: "./",
   define: {

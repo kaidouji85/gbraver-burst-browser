@@ -93,7 +93,7 @@
     "build:electron": "electron-builder --win --publish=never",
     "build:production": "vite build",
     "build:storybook": "storybook build -o build/storybook",
-    "build:sw": "vite build --config vite.sw.config.js",
+    "build:sw": "vite build --config vite.sw.config.mjs",
     "clean": "rimraf build",
     "code-format": "run-s code-format:*",
     "code-format-check": "run-s code-format-check:*",
