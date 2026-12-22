@@ -71,6 +71,10 @@ module.exports = async () => ({
         test: /\.hbs$/i,
         type: "asset/source",
       },
+      {
+        test: /\.mustache$/i,
+        type: "asset/source",
+      },
     ],
   },
   resolve: {

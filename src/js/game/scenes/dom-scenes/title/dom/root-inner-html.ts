@@ -1,4 +1,4 @@
-import Handlebars from "handlebars";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../../resource";
 import { PathIds } from "../../../../../resource/path/ids";
@@ -22,10 +22,7 @@ import {
   PASSWORD_MATCH_CLASS,
   ROOT_CLASS,
 } from "./class-name";
-import handlebars from "./root-inner-html.hbs";
-
-/** handlebarsテンプレート */
-const template = Handlebars.compile(handlebars);
+import template from "./root-inner-html.mustache";
 
 /** data-id以外のinnerHTMLジェネレータパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {
@@ -120,7 +117,7 @@ export function rootInnerHTML(params: RootInnerHTMLParams): string {
     ? HELP_ICON_CLASS
     : INVISIBLE_HELP_ICON_CLASS;
 
-  return template({
+  return Mustache.render(template, {
     ROOT_CLASS,
     INVISIBLE__HELP_MENU_CLASS,
     INVISIBLE_ACCOUNT_MENU_CLASS,
