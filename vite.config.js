@@ -1,4 +1,3 @@
-const fs = require("node:fs/promises");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 
@@ -9,20 +8,6 @@ const PROJECT_ROOT = __dirname;
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
 const RESOURCE_HASH = randomUUID();
-const DEV_BUILD_FILES = new Set([
-  "app-icon-180x180.png",
-  "app-icon-192x192.png",
-  "app-icon-512x512.png",
-  "favicon-16x16.png",
-  "favicon-32x32.png",
-  "favicon.ico",
-  "sw.js",
-]);
-const CONTENT_TYPES = {
-  ".ico": "image/x-icon",
-  ".js": "text/javascript; charset=utf-8",
-  ".png": "image/png",
-};
 
 const ENVIRONMENT_VARIABLES = {
   GBRAVER_BURST_OWN_ROOT_URL: "OWN_ROOT_URL",
@@ -69,46 +54,6 @@ const getAppIconFilename = (iconType) => {
   }
 };
 
-const createResourceDevMiddleware = () => ({
-  name: "resource-dev-middleware",
-  configureServer(server) {
-    server.middlewares.use((request, response, next) => {
-      let pathname;
-      try {
-        pathname = decodeURIComponent(
-          new URL(request.url, "http://localhost").pathname,
-        );
-      } catch (error) {
-        next(error);
-        return;
-      }
-
-      const generatedFile = pathname.slice(1);
-      if (DEV_BUILD_FILES.has(generatedFile)) {
-        fs.readFile(path.join(OUTPUT_ROOT, generatedFile))
-          .then((contents) => {
-            response.setHeader(
-              "Content-Type",
-              CONTENT_TYPES[path.extname(generatedFile)] ??
-                "application/octet-stream",
-            );
-            response.end(contents);
-          })
-          .catch((error) => {
-            if (error.code === "ENOENT") {
-              next();
-              return;
-            }
-            next(error);
-          });
-        return;
-      }
-
-      next();
-    });
-  },
-});
-
 module.exports = async ({ command, mode }) => {
   const { loadEnv } = await import("vite");
   const { viteStaticCopy } = await import("vite-plugin-static-copy");
@@ -134,7 +79,6 @@ module.exports = async ({ command, mode }) => {
     base: "./",
     define,
     plugins: [
-      createResourceDevMiddleware(),
       command === "build" &&
         viteStaticCopy({
           targets: [
