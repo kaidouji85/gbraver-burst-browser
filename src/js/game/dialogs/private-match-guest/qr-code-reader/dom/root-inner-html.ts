@@ -1,7 +1,9 @@
+import Mustache from "mustache";
+
 import { Resources } from "../../../../../resource";
 import { PathIds } from "../../../../../resource/path/ids";
 import { ROOT } from "./class-name";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルート要素のinnerHTMLを生成する
@@ -11,7 +13,7 @@ import template from "./root-inner-html.hbs";
 export function rootInnerHTML(resources: Resources): string {
   const closerPath =
     resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
-  return template({
+  return Mustache.render(template, {
     ROOT,
     closerPath,
   });

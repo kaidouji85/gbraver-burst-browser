@@ -1,5 +1,7 @@
+import Mustache from "mustache";
+
 import { DataIDs } from "./data-ids";
-import rootInnerHTMLTemplate from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する
@@ -7,5 +9,5 @@ import rootInnerHTMLTemplate from "./root-inner-html.hbs";
  * @returns 生成結果
  */
 export function rootInnerHTML(ids: DataIDs): string {
-  return rootInnerHTMLTemplate({ ids });
+  return Mustache.render(template, { ids });
 }

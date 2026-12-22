@@ -1,9 +1,11 @@
+import Mustache from "mustache";
+
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { PathId } from "../../../../resource/path/resource";
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /**
  * リソースからパスを取得するヘルパー関数
@@ -33,7 +35,7 @@ export function rootInnerHTML(resources: Resources, ids: DataIDs): string {
     resources,
     PathIds.NPC_COURSE_VERY_HARD_ICON,
   );
-  return template({
+  return Mustache.render(template, {
     ROOT_CLASS,
     closerPath,
     easyIconPath,

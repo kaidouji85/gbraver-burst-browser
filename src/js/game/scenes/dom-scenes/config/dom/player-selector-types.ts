@@ -1,11 +1,13 @@
+import Mustache from "mustache";
+
 import {
   PlayerSelectorType,
   PlayerSelectorTypes,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.hbs";
-import PlayerSelectorTypeTemplate from "./player-selector-type.hbs";
-import SecretPlayerSelectorDetailTemplate from "./secret-player-selector-detail.hbs";
+import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.mustache";
+import PlayerSelectorTypeTemplate from "./player-selector-type.mustache";
+import SecretPlayerSelectorDetailTemplate from "./secret-player-selector-detail.mustache";
 
 /** ボタン設定 */
 type ButtonConfig = {
@@ -19,11 +21,15 @@ type ButtonConfig = {
 export const configs: { [key in PlayerSelectorType]: ButtonConfig } = {
   open: {
     label: "オープン",
-    detail: OpenPlayerSelectorDetailTemplate({ ROOT_CLASS }),
+    detail: Mustache.render(OpenPlayerSelectorDetailTemplate, {
+      ROOT_CLASS,
+    }),
   },
   secret: {
     label: "シークレット",
-    detail: SecretPlayerSelectorDetailTemplate({ ROOT_CLASS }),
+    detail: Mustache.render(SecretPlayerSelectorDetailTemplate, {
+      ROOT_CLASS,
+    }),
   },
 };
 
@@ -37,7 +43,7 @@ export const playerSelectorTypeItems = (selected: PlayerSelectorType) =>
     const config = configs[value] ?? configs.open;
     const { label, detail } = config;
     const checked = selected === value ? "checked" : "";
-    return PlayerSelectorTypeTemplate({
+    return Mustache.render(PlayerSelectorTypeTemplate, {
       ROOT_CLASS,
       label,
       detail,

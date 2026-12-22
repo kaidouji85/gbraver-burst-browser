@@ -1,3 +1,5 @@
+import Mustache from "mustache";
+
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import {
@@ -10,7 +12,7 @@ import {
   RETRY_DISABLED,
   ROOT,
 } from "./class-name";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /** innerHTML生成パラメーター */
 export type RootInnerHTMLParams = ResourcesContainer & {
@@ -30,7 +32,7 @@ export function rootInnerHTML(params: RootInnerHTMLParams): string {
   const closerPath =
     resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
   const retryClass = canRetry ? RETRY : RETRY_DISABLED;
-  return template({
+  return Mustache.render(template, {
     ROOT,
     BACKGROUND_HIDDEN,
     MENU_HIDDEN,

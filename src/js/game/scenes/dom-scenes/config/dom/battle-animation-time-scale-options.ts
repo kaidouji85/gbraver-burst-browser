@@ -1,8 +1,10 @@
+import Mustache from "mustache";
+
 import {
   BattleAnimationTimeScale,
   BattleAnimationTimeScales,
 } from "../../../../config/browser-config";
-import battleAnimationTimeScaleTemplate from "./battle-animation-time-scale.hbs";
+import template from "./battle-animation-time-scale.mustache";
 import { ROOT_CLASS } from "./class-name";
 
 /**
@@ -16,7 +18,7 @@ export const battleAnimationTimeScaleOptions = (
   BattleAnimationTimeScales.map((value) => {
     const checked = value === selected ? "checked" : "";
     const magnification = Math.floor(1 / value);
-    return battleAnimationTimeScaleTemplate({
+    return Mustache.render(template, {
       ROOT_CLASS,
       value,
       checked,

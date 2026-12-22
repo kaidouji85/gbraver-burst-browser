@@ -1,0 +1,7 @@
+profile = "handlebars"
+extension = "mustache"
+indent = 2
+max_line_length = 80
+preserve_leading_space = true
+preserve_blank_lines = true
+ignore = ["H023", "H043", "H049"]

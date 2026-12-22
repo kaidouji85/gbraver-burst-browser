@@ -1,7 +1,9 @@
+import Mustache from "mustache";
+
 import { PostNetworkError } from "../../../post-network-error";
 import { ROOT_CLASS } from "./class-name";
 import { postNetworkErrorLabels } from "./post-network-error-labels";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /** ルートinnerHTML要素のオプション */
 export type RootInnerHtmlOptions = {
@@ -21,7 +23,7 @@ export const rootInnerHtml = (options: RootInnerHtmlOptions) => {
   const message = options.message ?? "通信エラーが発生しました";
   const postNetworkErrorLabel =
     postNetworkErrorLabels[postNetworkError.type] ?? "";
-  return template({
+  return Mustache.render(template, {
     ROOT_CLASS,
     message,
     postNetworkErrorLabel,

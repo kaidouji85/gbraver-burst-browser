@@ -1,6 +1,8 @@
+import Mustache from "mustache";
+
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache";
 
 /**
  * ルート要素のinnerHTML
@@ -8,7 +10,7 @@ import template from "./root-inner-html.hbs";
  * @returns innerHTML
  */
 export function rootInnerHTML(ids: DataIDs) {
-  return template({
+  return Mustache.render(template, {
     ids,
     ROOT_CLASS,
   });
