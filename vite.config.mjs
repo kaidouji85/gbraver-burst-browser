@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import Mustache from "mustache";
 import { loadEnv } from "vite";
@@ -10,7 +9,7 @@ import { appDescription } from "./app-description.mjs";
 import { createCriticalCSS } from "./create-critical-css.mjs";
 
 /** プロジェクトルートの絶対パス */
-const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = import.meta.dirname;
 /** srcフォルダの絶対パス */
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 /** 出力先フォルダの絶対パス */
