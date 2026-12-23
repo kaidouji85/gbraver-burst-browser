@@ -1,7 +1,8 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+/** プロジェクトルートの絶対パス */
+const PROJECT_ROOT = import.meta.dirname;
+/** srcの絶対パス */
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 
 export default {
