@@ -32,11 +32,7 @@ export async function onCasualMatchStart(options: Options): Promise<void> {
   await props.fader.fadeOut();
   const config = loadBrowserConfig();
   await Promise.race([
-    bindPlayerSelectAccordingToConfig(
-      props,
-      config.playerSelectorType,
-      "🎮カジュアルマッチ",
-    ),
+    bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "🎮カジュアルマッチ"),
     waitTime(MAX_LOADING_TIME),
   ]);
   await props.fader.fadeIn();

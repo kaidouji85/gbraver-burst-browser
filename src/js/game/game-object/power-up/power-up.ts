@@ -5,10 +5,7 @@ import { Animate } from "../../../animation/animate";
 import { PreRender } from "../../game-loop/pre-render";
 import { GameObjectActionContainer } from "../action/game-object-action-container";
 import { popUp } from "./animation/pop-up";
-import {
-  createPowerUpProps,
-  PropsCreatorParams,
-} from "./props/create-power-up-props";
+import { createPowerUpProps, PropsCreatorParams } from "./props/create-power-up-props";
 import { PowerUpProps } from "./props/power-up-props";
 
 /** コンストラクタのパラメータ */

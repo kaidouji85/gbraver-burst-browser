@@ -37,14 +37,9 @@ export class GenesisBraverHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerGenesisBraverHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function playerGenesisBraverHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { player } = params;
-  return new GenesisBraverHUD(
-    player.playerId,
-    playerGenesisBraverCutIn(params),
-  );
+  return new GenesisBraverHUD(player.playerId, playerGenesisBraverCutIn(params));
 }
 
 /**
@@ -52,9 +47,7 @@ export function playerGenesisBraverHUD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyGenesisBraverHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function enemyGenesisBraverHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { enemy } = params;
   return new GenesisBraverHUD(enemy.playerId, enemyGenesisBraverCutIn(params));
 }

@@ -1,7 +1,8 @@
 import { Subject } from "rxjs";
 
-import { Exclusive } from "../../../../../event/exclusive/exclusive";
 import type { ResourcesContainer } from "../../../../../resource";
+
+import { Exclusive } from "../../../../../event/exclusive/exclusive";
 import { createEmptySoundResource } from "../../../../../resource/sound/empty-sound-resource";
 import { SOUND_IDS } from "../../../../../resource/sound/ids";
 import { SoundResource } from "../../../../../resource/sound/resource";
@@ -67,11 +68,9 @@ export function createConfigChangedDialogProps(
   const discard = elements.discard;
   const accept = elements.accept;
   const pushButton =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   const changeValue =
-    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
   const exclusive = new Exclusive();
   const closeStream = new Subject<void>();
   const acceptStream = new Subject<void>();

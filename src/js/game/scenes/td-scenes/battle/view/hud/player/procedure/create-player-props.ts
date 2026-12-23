@@ -12,9 +12,7 @@ import { LOCAL_PREDICATED_DAMAGE_Z } from "./local-coordinate";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createPlayerProps(
-  params: HUDLayerObjectCreatorParams,
-): HUDPlayerProps {
+export function createPlayerProps(params: HUDLayerObjectCreatorParams): HUDPlayerProps {
   const { resources, player, gameObjectAction } = params;
 
   const gauge = playerGauge({
@@ -27,9 +25,7 @@ export function createPlayerProps(
     ...params,
     battleSimulatorIconPosition: "left",
   });
-  predicatedDamage
-    .getObject3D()
-    .position.set(-400, 80, LOCAL_PREDICATED_DAMAGE_Z);
+  predicatedDamage.getObject3D().position.set(-400, 80, LOCAL_PREDICATED_DAMAGE_Z);
   gauge.getObject3D().add(predicatedDamage.getObject3D());
 
   const statusIcon = new StatusIcon(params);

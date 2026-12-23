@@ -36,11 +36,7 @@ export async function onArcadeStart(options: Options): Promise<void> {
   const config = loadBrowserConfig();
   await Promise.race([
     Promise.all([
-      bindPlayerSelectAccordingToConfig(
-        props,
-        config.playerSelectorType,
-        "🕹️アーケード",
-      ),
+      bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "🕹️アーケード"),
       preloadImages(props.resources, [
         PathIds.NPC_COURSE_EASY_ICON,
         PathIds.NPC_COURSE_NORMAL_ICON,

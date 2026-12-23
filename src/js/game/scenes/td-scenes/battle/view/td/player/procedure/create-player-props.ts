@@ -18,9 +18,7 @@ import { TDPlayerProps } from "../props";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createPlayerProps(
-  params: TDLayerObjectCreatorParams,
-): TDPlayerProps {
+export function createPlayerProps(params: TDLayerObjectCreatorParams): TDPlayerProps {
   const { resources, player, gameObjectAction } = params;
   return {
     playerId: player.playerId,

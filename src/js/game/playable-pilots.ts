@@ -20,7 +20,5 @@ export const DevelopingPlayablePilots: PilotId[] = [...PlayablePilots];
  * @returns 取得結果
  */
 export function getPlayablePilots(props: Readonly<GameProps>): PilotId[] {
-  return props.canPlayDevelopingPilot
-    ? DevelopingPlayablePilots
-    : PlayablePilots;
+  return props.canPlayDevelopingPilot ? DevelopingPlayablePilots : PlayablePilots;
 }

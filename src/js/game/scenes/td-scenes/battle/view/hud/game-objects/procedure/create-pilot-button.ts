@@ -15,9 +15,7 @@ import { HUDLayerObjectCreatorParams } from "../../creator-params";
  * @param params 生成パラメータ
  * @returns パイロットボタン
  */
-export function createPilotButton(
-  params: HUDLayerObjectCreatorParams,
-): PilotButton {
+export function createPilotButton(params: HUDLayerObjectCreatorParams): PilotButton {
   const { player } = params;
   switch (player.pilot.id) {
     case PilotIds.SHINYA:

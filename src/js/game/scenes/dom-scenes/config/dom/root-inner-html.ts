@@ -22,20 +22,14 @@ import { webGLPixelRatioOptions } from "./webgl-pixel-ratio-options";
  * @returns ルート要素のHTML要素
  */
 export function rootInnerHTML(config: GBraverBurstBrowserConfig): string {
-  const playerSelectorTypes = playerSelectorTypeItems(
-    config.playerSelectorType,
-  );
+  const playerSelectorTypes = playerSelectorTypeItems(config.playerSelectorType);
   const webGLPixelRatios = webGLPixelRatioOptions(config.webGLPixelRatio);
   const imageResolutions = imageResolutionOptions(config.imageResolution);
   const battleAnimationTimeScales = battleAnimationTimeScaleOptions(
     config.battleAnimationTimeScale,
   );
-  const battleControllerTypes = battleControllerTypeItems(
-    config.battleControllerType,
-  );
-  const playerPilotVisibilities = playerPilotVisibilityOptions(
-    config.playerPilotVisibility,
-  );
+  const battleControllerTypes = battleControllerTypeItems(config.battleControllerType);
+  const playerPilotVisibilities = playerPilotVisibilityOptions(config.playerPilotVisibility);
   const battleWindowFontSizes = BattleWindowFontSizes.map((value) =>
     battleWindowFontSizeItem({
       value,
@@ -56,9 +50,7 @@ export function rootInnerHTML(config: GBraverBurstBrowserConfig): string {
     battleWindowFontSizes,
     bgmVolumeLabel,
     seVolumeLabel,
-    checkedOfStatsVisible:
-      config.performanceStatsVisibility === "visible" ? "checked" : "",
-    checkedOfStatsHidden:
-      config.performanceStatsVisibility === "hidden" ? "checked" : "",
+    checkedOfStatsVisible: config.performanceStatsVisibility === "visible" ? "checked" : "",
+    checkedOfStatsHidden: config.performanceStatsVisibility === "hidden" ? "checked" : "",
   });
 }

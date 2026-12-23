@@ -42,8 +42,6 @@ export function hmToStand(props: LightningDozerAnimationProps): Animate {
         },
         400,
       ),
-    ).chain(
-      tween(model.position, (t) => t.to({ z: ARMDOZER_SPRITE_STANDARD_Z }, 0)),
-    ),
+    ).chain(tween(model.position, (t) => t.to({ z: ARMDOZER_SPRITE_STANDARD_Z }, 0))),
   );
 }

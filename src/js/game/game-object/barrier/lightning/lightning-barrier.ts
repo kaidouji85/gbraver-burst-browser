@@ -1,11 +1,12 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../../animation/animate";
 import type { PreRender } from "../../../game-loop/pre-render";
 import type { Update } from "../../../game-loop/update";
-import { firstUpdate } from "../../action/first-update";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { Animate } from "../../../../animation/animate";
+import { firstUpdate } from "../../action/first-update";
 import { electrification } from "./animation/electrification";
 import { hidden } from "./animation/hidden";
 import { show } from "./animation/show";

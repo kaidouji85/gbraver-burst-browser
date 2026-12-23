@@ -1,17 +1,18 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
-import { HUDCoordinate } from "../../../web-gl/tracking/coordinate";
 import type { HUDTracking } from "../../../web-gl/tracking/hud-tracking";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { GameObjectAction } from "../action/game-object-action";
+import type { GaugeModel } from "./model/gauge-model";
+import type { GaugeView } from "./view/gauge-view";
+
+import { Animate } from "../../../animation/animate";
+import { HUDCoordinate } from "../../../web-gl/tracking/coordinate";
 import { battery } from "./animation/battery";
 import { hp } from "./animation/hp";
 import { maxBattery } from "./animation/max-battery";
-import type { GaugeModel } from "./model/gauge-model";
 import { initialValue } from "./model/initial-value";
-import type { GaugeView } from "./view/gauge-view";
 
 /** コンストラクタのパラメータ */
 type Param = {

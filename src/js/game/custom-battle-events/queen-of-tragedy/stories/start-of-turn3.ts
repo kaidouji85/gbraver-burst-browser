@@ -12,9 +12,7 @@ import { QueenOfTragedyProps } from "../props";
  * 3ターン目開始
  * @param props イベントプロパティ
  */
-export async function startOfTurn3(
-  props: CustomBattleEventProps & QueenOfTragedyProps,
-) {
+export async function startOfTurn3(props: CustomBattleEventProps & QueenOfTragedyProps) {
   activeRightMessageWindowWithFace(props, "Raito");
   await scrollRightMessages(props, [
     ["ライト", `「去年の決勝戦`],

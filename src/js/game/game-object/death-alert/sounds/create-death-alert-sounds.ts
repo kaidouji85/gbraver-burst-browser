@@ -8,12 +8,9 @@ import { DeathAlertSounds } from "./death-alert-sounds";
  * @param resources リソース管理オブジェクト
  * @returns デスアラートサウンド
  */
-export const createDeathAlertSounds = (
-  resources: Resources,
-): DeathAlertSounds => {
+export const createDeathAlertSounds = (resources: Resources): DeathAlertSounds => {
   const deathAlert =
-    resources.sounds.find((v) => v.id === SOUND_IDS.DEATH_ALERT) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.DEATH_ALERT) ?? createEmptySoundResource();
   const chance =
     resources.sounds.find((v) => v.id === SOUND_IDS.ENEMY_DEATH_ALERT) ??
     createEmptySoundResource();

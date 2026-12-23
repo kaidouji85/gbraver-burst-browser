@@ -15,8 +15,7 @@ import {
 import { StatusIconProps } from "./props/status-icon-props";
 
 /** コンストラクタのオプション */
-export type StatusIconOptions = StatusIconPropsCreatorOptions &
-  GameObjectActionContainer;
+export type StatusIconOptions = StatusIconPropsCreatorOptions & GameObjectActionContainer;
 
 /** ステータスアイコン */
 export class StatusIcon {
@@ -31,10 +30,7 @@ export class StatusIcon {
    */
   constructor(options: StatusIconOptions) {
     this.#props = createStatusIconProps(options);
-    this.#unsubscribables = bindEventListeners(
-      this.#props,
-      options.gameObjectAction,
-    );
+    this.#unsubscribables = bindEventListeners(this.#props, options.gameObjectAction);
   }
 
   /**

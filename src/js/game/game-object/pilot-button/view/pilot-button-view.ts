@@ -2,15 +2,16 @@ import { Observable, Subject, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
-import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
-import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
 import type { PreRender } from "../../../game-loop/pre-render";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { PushDetector } from "../../push-detector";
-import { circlePushDetector } from "../../push-detector/circle-push-detector";
-import { hudUIScale } from "../../scale";
 import type { PilotButtonModel } from "../model/pilot-button-model";
 import type { PilotIcon } from "./pilot-icon";
+
+import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
+import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
+import { circlePushDetector } from "../../push-detector/circle-push-detector";
+import { hudUIScale } from "../../scale";
 
 /**
  * パイロットボタン ビュー
@@ -40,9 +41,8 @@ export class PilotButtonView {
     this.#pushButton = new Subject();
     this.#group = new THREE.Group();
     const buttonDisabled =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BIG_BUTTON_DISABLED,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BIG_BUTTON_DISABLED)?.image ??
+      new Image();
     this.#buttonDisabled = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -52,8 +52,8 @@ export class PilotButtonView {
     this.#buttonDisabled.getObject3D().position.z = 2;
     this.#group.add(this.#buttonDisabled.getObject3D());
     const pilotButton =
-      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.PILOT_BUTTON)
-        ?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.PILOT_BUTTON)?.image ??
+      new Image();
     this.#button = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -62,9 +62,8 @@ export class PilotButtonView {
     });
     this.#group.add(this.#button.getObject3D());
     const label =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.PILOT_BUTTON_LABEL,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.PILOT_BUTTON_LABEL)?.image ??
+      new Image();
     this.#label = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -117,10 +116,7 @@ export class PilotButtonView {
     this.#pilotIcon.setOpacity(labelOpacity);
     const disabledOpacity = model.canActivatePilotSkill ? 0 : model.opacity;
     this.#buttonDisabled.setOpacity(disabledOpacity);
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     const frontScale = 0.3 * devicePerScale * model.scale;
     this.#group.scale.set(frontScale, frontScale, 0.3);
     const paddingLeft = 65;

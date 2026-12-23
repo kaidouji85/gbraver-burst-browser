@@ -25,10 +25,7 @@ function activeMessageWindow(messageWindow: MessageWindow): void {
  * @param messageWindow 設定対象のメッセージウインドウ
  * @param faceType 顔画像タイプ
  */
-function activeMessageWindowWithFace(
-  messageWindow: MessageWindow,
-  faceType: FaceType,
-): void {
+function activeMessageWindowWithFace(messageWindow: MessageWindow, faceType: FaceType): void {
   messageWindow.visible(true);
   messageWindow.face(faceType);
   messageWindow.faceVisible(true);
@@ -55,9 +52,7 @@ export function activeRightMessageWindow(props: CustomBattleEventProps): void {
  * バッテリーセレクタ隣メッセージウインドウをアクティブ表示する
  * @param props イベントプロパティ
  */
-export function activeNearBatterySelectorMessageWindow(
-  props: CustomBattleEventProps,
-): void {
+export function activeNearBatterySelectorMessageWindow(props: CustomBattleEventProps): void {
   activeMessageWindow(props.view.dom.nearBatterySelectorMessageWindow);
 }
 
@@ -65,9 +60,7 @@ export function activeNearBatterySelectorMessageWindow(
  * バーストボタン隣メッセージウインドウをアクティブ表示する
  * @param props イベントプロパティ
  */
-export function activeNearBurstButtonMessageWindow(
-  props: CustomBattleEventProps,
-): void {
+export function activeNearBurstButtonMessageWindow(props: CustomBattleEventProps): void {
   activeMessageWindow(props.view.dom.nearBurstButtonMessageWindow);
 }
 
@@ -75,9 +68,7 @@ export function activeNearBurstButtonMessageWindow(
  * パイロットボタン隣メッセージウインドウをアクティブ表示する
  * @param props イベントプロパティ
  */
-export function activeNearPilotButtonMessageWindow(
-  props: CustomBattleEventProps,
-): void {
+export function activeNearPilotButtonMessageWindow(props: CustomBattleEventProps): void {
   activeMessageWindow(props.view.dom.nearPilotButtonMessageWindow);
 }
 
@@ -88,9 +79,7 @@ export function activeNearPilotButtonMessageWindow(
 export function activeNearPlayerBattleSimulatorButtonMessageWindow(
   props: CustomBattleEventProps,
 ): void {
-  activeMessageWindow(
-    props.view.dom.nearPlayerBattleSimulatorButtonMessageWindow,
-  );
+  activeMessageWindow(props.view.dom.nearPlayerBattleSimulatorButtonMessageWindow);
 }
 
 /**

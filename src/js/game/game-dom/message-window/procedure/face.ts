@@ -7,10 +7,7 @@ import { getTargetFaceGraphic } from "./get-target-face-graphic";
  * @param props メッセージウインドウのプロパティ
  * @param faceType 変更する顔画像
  */
-export function face(
-  props: Readonly<MessageWindowProps>,
-  faceType: FaceType,
-): void {
+export function face(props: Readonly<MessageWindowProps>, faceType: FaceType): void {
   const target = getTargetFaceGraphic(props);
   target.face(faceType, props.faceOrientation);
 }

@@ -12,9 +12,5 @@ export const tsubasaAttackShout1WhenSheHasDisadvantage = (
   props: Readonly<CustomBattleEventProps>,
 ) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `まだ${wbr}リードを${wbr}保つ${wbr}とは`,
-    );
+    enemyPilotOnlyShout(props, "Tsubasa", `まだ${wbr}リードを${wbr}保つ${wbr}とは`);
   });

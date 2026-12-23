@@ -1,9 +1,6 @@
 import Mustache from "mustache";
 
-import {
-  WebGLPixelRatio,
-  WebGLPixelRatios,
-} from "../../../../config/browser-config";
+import { WebGLPixelRatio, WebGLPixelRatios } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
 import template from "./webgl-pixel-ratio.mustache?raw";
 

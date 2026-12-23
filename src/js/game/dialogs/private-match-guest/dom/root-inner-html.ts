@@ -19,10 +19,8 @@ export type RootHTMLOptions = ResourcesContainer & {
 export function rootInnerHtml(options: RootHTMLOptions): string {
   const { resources } = options;
   const initialRoomID = options.initialRoomID ?? "";
-  const closerPath =
-    resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
-  const cameraIconPath =
-    resources.paths.find((v) => v.id === PathIds.CAMERA_ICON)?.path ?? "";
+  const closerPath = resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
+  const cameraIconPath = resources.paths.find((v) => v.id === PathIds.CAMERA_ICON)?.path ?? "";
   return Mustache.render(template, {
     ROOT_CLASS,
     closerPath,

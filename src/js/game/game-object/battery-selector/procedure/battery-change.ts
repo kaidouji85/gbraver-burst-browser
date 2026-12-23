@@ -17,9 +17,7 @@ import { BatterySelectorProps } from "../props/battery-selector-props";
 export function batteryChange(
   props: BatterySelectorProps,
   battery: number,
-  options?: Partial<
-    SignalContainer & { timeScale: number; shouldPlaySound: boolean }
-  >,
+  options?: Partial<SignalContainer & { timeScale: number; shouldPlaySound: boolean }>,
 ): Promise<void> {
   const { batteryChangeTween, model, se, sounds } = props;
   const signal = options?.signal;

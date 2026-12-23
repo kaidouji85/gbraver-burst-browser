@@ -13,17 +13,9 @@ export const tsubasaAttackWhenContinuousAttack: ConditionalAnimation<
   const { effect } = props.currentState;
   const battleCount = getPlayerBattleCount(stateHistory, enemyId);
 
-  if (
-    battleCount === 3 &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId
-  ) {
+  if (battleCount === 3 && effect.name === "BatteryDeclaration" && effect.attacker === enemyId) {
     return tsubasaAttackShoutWhenContinuousAttack(props);
-  } else if (
-    battleCount === 3 &&
-    effect.name === "Battle" &&
-    effect.attacker === enemyId
-  ) {
+  } else if (battleCount === 3 && effect.name === "Battle" && effect.attacker === enemyId) {
     return empty();
   }
 

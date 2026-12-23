@@ -7,10 +7,7 @@ import { HorizontalAnimationMesh } from "../../../../../web-gl/mesh/horizontal-a
 import { PreRender } from "../../../../game-loop/pre-render";
 import { HUD_CUT_IN_Z } from "../../../hud-position";
 import { hudScale } from "../../../scale";
-import {
-  AnimationType,
-  ShinBraverCutInModel,
-} from "../model/shin-braver-cutin-model";
+import { AnimationType, ShinBraverCutInModel } from "../model/shin-braver-cutin-model";
 import { ShinBraverCutInView } from "./shin-braver-cutin-view";
 
 /** メッシュの大きさ */
@@ -29,20 +26,14 @@ export class PlayerShinBraverCutInView implements ShinBraverCutInView {
 
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const cutInUp = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.SHIN_BRAVER_CUTIN_UP,
-    ).texture;
+    const cutInUp = findTextureOrThrow(resources, TEXTURE_IDS.SHIN_BRAVER_CUTIN_UP).texture;
     this.#cutInUp = new HorizontalAnimationMesh({
       texture: cutInUp,
       width: MESH_SIZE,
       height: MESH_SIZE,
       maxAnimation: 4,
     });
-    const cutInDown = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.SHIN_BRAVER_CUTIN_DOWN,
-    ).texture;
+    const cutInDown = findTextureOrThrow(resources, TEXTURE_IDS.SHIN_BRAVER_CUTIN_DOWN).texture;
     this.#cutInDown = new HorizontalAnimationMesh({
       texture: cutInDown,
       width: MESH_SIZE,
@@ -78,8 +69,7 @@ export class PlayerShinBraverCutInView implements ShinBraverCutInView {
     disActiveMeshes.forEach((v) => {
       v.opacity(0);
     });
-    const scale =
-      hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
+    const scale = hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
     this.#group.position.x = model.tracking.x;
     this.#group.position.y = model.tracking.y - BASE_PADDING_TOP * scale;
     this.#group.position.z = HUD_CUT_IN_Z;

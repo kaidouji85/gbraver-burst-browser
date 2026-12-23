@@ -21,7 +21,5 @@ export const DevelopingPlayableArmdozers: ArmdozerId[] = [...PlayableArmdozers];
  * @returns 取得結果
  */
 export function getPlayableArmdozers(props: Readonly<GameProps>): ArmdozerId[] {
-  return props.canPlayDevelopingArmdozer
-    ? DevelopingPlayableArmdozers
-    : PlayableArmdozers;
+  return props.canPlayDevelopingArmdozer ? DevelopingPlayableArmdozers : PlayableArmdozers;
 }

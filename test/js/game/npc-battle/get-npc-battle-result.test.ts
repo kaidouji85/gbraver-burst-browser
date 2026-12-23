@@ -21,9 +21,7 @@ test("プレイヤーが勝利した場合はステージクリアである", ()
 
 test("プレイヤーが敗北した場合はステージミスである", () => {
   const state = { player, stages, stageIndex: 0 };
-  expect(
-    getNPCBattleResult(state, { type: "GameOver", winner: "enemy" }),
-  ).toEqual("StageMiss");
+  expect(getNPCBattleResult(state, { type: "GameOver", winner: "enemy" })).toEqual("StageMiss");
 });
 
 test("引き分けの場合はステージミスである", () => {

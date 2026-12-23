@@ -8,9 +8,7 @@ import { willPlayerDieWithCurrentBattery } from "../will-player-die-with-current
  * @returns 判定結果、trueで再生
  */
 export function shouldPlayUseBattleSimulator(
-  props: Readonly<
-    BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps
-  >,
+  props: Readonly<BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps>,
 ): boolean {
   const { mainTurnCount, isRetry } = props;
   return (

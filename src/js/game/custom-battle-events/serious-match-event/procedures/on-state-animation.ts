@@ -12,17 +12,13 @@ import { getPilotSkillShout } from "./get-pilot-skill-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export function onStateAnimation(
-  props: Readonly<CustomStateAnimationProps>,
-): Animate {
+export function onStateAnimation(props: Readonly<CustomStateAnimationProps>): Animate {
   if (props.currentState.effect.name !== "PilotSkillEffect") {
     return empty();
   }
 
   const pilotSkill: PilotSkillEffect = props.currentState.effect;
-  const invokerPlayer = props.currentState.players.find(
-    (p) => p.playerId === pilotSkill.invokerId,
-  );
+  const invokerPlayer = props.currentState.players.find((p) => p.playerId === pilotSkill.invokerId);
   if (!invokerPlayer) {
     return empty();
   }
@@ -35,9 +31,7 @@ export function onStateAnimation(
   }
 
   const isPlayerPilotSkillInvoker = pilotSkill.invokerId === props.playerId;
-  const pilotShout = isPlayerPilotSkillInvoker
-    ? playerPilotShout
-    : enemyPilotShout;
+  const pilotShout = isPlayerPilotSkillInvoker ? playerPilotShout : enemyPilotShout;
   const { face, message } = shout;
   return onStart(() => {
     pilotShout(props, face, message);

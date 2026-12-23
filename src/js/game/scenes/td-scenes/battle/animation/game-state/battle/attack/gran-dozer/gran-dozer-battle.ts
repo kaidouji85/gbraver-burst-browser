@@ -7,5 +7,4 @@ import { BattleAnimationParamX } from "../../animation-param";
  * グランドーザ 戦闘アニメーション パラメータ
  * @template RESULT 戦闘結果
  */
-export type GranDozerBattle<RESULT extends BattleResult> =
-  BattleAnimationParamX<GranDozer, RESULT>;
+export type GranDozerBattle<RESULT extends BattleResult> = BattleAnimationParamX<GranDozer, RESULT>;

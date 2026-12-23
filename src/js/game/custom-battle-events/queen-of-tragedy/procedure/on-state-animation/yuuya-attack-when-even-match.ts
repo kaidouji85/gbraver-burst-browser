@@ -13,21 +13,11 @@ export const yuuyaAttackWhenEvenMatch: ConditionalAnimation<
   const { playerId } = props;
   const { effect } = props.currentState;
   const separatedPlayers = separatePlayersFromCurrentState(props);
-  const isEvenMatchGame = separatedPlayers
-    ? isEvenMatch(separatedPlayers)
-    : false;
+  const isEvenMatchGame = separatedPlayers ? isEvenMatch(separatedPlayers) : false;
 
-  if (
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId &&
-    isEvenMatchGame
-  ) {
+  if (effect.name === "BatteryDeclaration" && effect.attacker === playerId && isEvenMatchGame) {
     return yuuyaAttackShout1WhenEvenMatch(props);
-  } else if (
-    effect.name === "Battle" &&
-    effect.attacker === playerId &&
-    isEvenMatchGame
-  ) {
+  } else if (effect.name === "Battle" && effect.attacker === playerId && isEvenMatchGame) {
     return yuuyaAttackShout2WhenEvenMatch(props);
   }
 

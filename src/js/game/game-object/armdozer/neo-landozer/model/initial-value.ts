@@ -1,9 +1,10 @@
+import type { NeoLandozerModel } from "./neo-landozer-model";
+
 import {
   ARMDOZER_SPRITE_STANDARD_X,
   ARMDOZER_SPRITE_STANDARD_Y,
   ARMDOZER_SPRITE_STANDARD_Z,
 } from "../../../td-position";
-import type { NeoLandozerModel } from "./neo-landozer-model";
 
 /**
  * モデルの初期値を生成する

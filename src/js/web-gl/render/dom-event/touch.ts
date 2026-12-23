@@ -24,9 +24,7 @@ export type TouchEnd = {
  * @param renderDom レンダラーDOM
  * @returns ストリーム
  */
-export function createTouchStartStream(
-  renderDom: HTMLElement,
-): Observable<TouchStart> {
+export function createTouchStartStream(renderDom: HTMLElement): Observable<TouchStart> {
   return fromEvent<TouchEvent>(renderDom, "touchstart").pipe(
     map((v) => {
       v.preventDefault();
@@ -44,9 +42,7 @@ export function createTouchStartStream(
  * @param renderDom レンダラーDOM
  * @returns ストリーム
  */
-export function createTouchMoveStream(
-  renderDom: HTMLElement,
-): Observable<TouchMove> {
+export function createTouchMoveStream(renderDom: HTMLElement): Observable<TouchMove> {
   return fromEvent<TouchEvent>(renderDom, "touchmove").pipe(
     map((v) => {
       v.preventDefault();
@@ -64,9 +60,7 @@ export function createTouchMoveStream(
  * @param renderDom レンダラーDOM
  * @returns ストリーム
  */
-export function createTouchEndStream(
-  renderDom: HTMLElement,
-): Observable<TouchEnd> {
+export function createTouchEndStream(renderDom: HTMLElement): Observable<TouchEnd> {
   return fromEvent<TouchEvent>(renderDom, "touchend").pipe(
     map((v) => {
       v.preventDefault();

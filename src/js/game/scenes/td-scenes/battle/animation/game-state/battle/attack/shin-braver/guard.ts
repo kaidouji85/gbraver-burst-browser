@@ -17,9 +17,7 @@ export function guard(param: ShinBraverBattle<Guard>): Animate {
     .chain(param.attackerSprite.straightPunch())
     .chain(
       all(
-        delay(1000)
-          .chain(param.attackerSprite.punchToStand())
-          .chain(delay(500)),
+        delay(1000).chain(param.attackerSprite.punchToStand()).chain(delay(500)),
         param.defenderTD.damageIndicator.popUp(param.result.damage),
         param.defenderSprite.guard(),
         param.defenderTD.hitMark.shockWave.popUp(),

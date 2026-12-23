@@ -1,9 +1,4 @@
-import {
-  GameStateX,
-  PilotSkill,
-  PilotSkillEffect,
-  PlayerState,
-} from "gbraver-burst-core";
+import { GameStateX, PilotSkill, PilotSkillEffect, PlayerState } from "gbraver-burst-core";
 
 import { ArmdozerSprite } from "../../../../../../game-object/armdozer/armdozer-sprite";
 import { TDCamera } from "../../../../../../game-object/camera/td";
@@ -20,10 +15,7 @@ import { StateAnimationProps } from "../state-animation-props";
  * @template SKILL パイロットスキル
  * @template PILOT HUDパイロット
  */
-export type PilotSkillAnimationParamX<
-  SKILL extends PilotSkill,
-  PILOT extends HUDPilotObjects,
-> = {
+export type PilotSkillAnimationParamX<SKILL extends PilotSkill, PILOT extends HUDPilotObjects> = {
   /** スキル情報 */
   skill: SKILL;
   /** スキル発動側パイロットHUD */
@@ -49,10 +41,7 @@ export type PilotSkillAnimationParamX<
 };
 
 /** パイロットスキル アニメーション パラメータ */
-export type PilotSkillAnimationParam = PilotSkillAnimationParamX<
-  PilotSkill,
-  HUDPilotObjects
->;
+export type PilotSkillAnimationParam = PilotSkillAnimationParamX<PilotSkill, HUDPilotObjects>;
 
 /**
  * パイロットスキル アニメーション スキル発動者パラメータを抽出する
@@ -60,24 +49,13 @@ export type PilotSkillAnimationParam = PilotSkillAnimationParamX<
  * @param gameState ゲームステート
  * @returns 抽出結果、抽出できない場合はnullを返す
  */
-function extractInvoker(
-  props: StateAnimationProps,
-  gameState: GameStateX<PilotSkillEffect>,
-) {
+function extractInvoker(props: StateAnimationProps, gameState: GameStateX<PilotSkillEffect>) {
   const { effect, players } = gameState;
-  const pilot = props.view.hud.pilots.find(
-    (p) => p.playerId === effect.invokerId,
-  );
+  const pilot = props.view.hud.pilots.find((p) => p.playerId === effect.invokerId);
   const invokerState = players.find((p) => p.playerId === effect.invokerId);
-  const invokerArmdozer = props.view.td.armdozers.find(
-    (a) => a.playerId === effect.invokerId,
-  );
-  const invokerTD = props.view.td.players.find(
-    (p) => p.playerId === effect.invokerId,
-  );
-  const invokerHUD = props.view.hud.players.find(
-    (h) => h.playerId === effect.invokerId,
-  );
+  const invokerArmdozer = props.view.td.armdozers.find((a) => a.playerId === effect.invokerId);
+  const invokerTD = props.view.td.players.find((p) => p.playerId === effect.invokerId);
+  const invokerHUD = props.view.hud.players.find((h) => h.playerId === effect.invokerId);
   return pilot && invokerState && invokerArmdozer && invokerTD && invokerHUD
     ? {
         skill: effect.skill,
@@ -96,14 +74,9 @@ function extractInvoker(
  * @param gameState ゲームステート
  * @returns 抽出結果、抽出できない場合はnullを返す
  */
-function extractAttacker(
-  props: StateAnimationProps,
-  gameState: GameStateX<PilotSkillEffect>,
-) {
+function extractAttacker(props: StateAnimationProps, gameState: GameStateX<PilotSkillEffect>) {
   const { activePlayerId } = gameState;
-  const attackerTDArmdozer = props.view.td.armdozers.find(
-    (a) => a.playerId === activePlayerId,
-  );
+  const attackerTDArmdozer = props.view.td.armdozers.find((a) => a.playerId === activePlayerId);
   return attackerTDArmdozer ? { attackerTDArmdozer } : null;
 }
 

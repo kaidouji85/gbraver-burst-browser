@@ -1,17 +1,15 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { GameObjectAction } from "../action/game-object-action";
+
+import { Animate } from "../../../animation/animate";
 import { change } from "./animation/change";
 import { hidden } from "./animation/hidden";
 import { show } from "./animation/show";
 import { BatteryNumberProps } from "./props/battery-number-props";
-import {
-  createBatteryNumberProps,
-  PropsCreatorParams,
-} from "./props/create-battery-number-props";
+import { createBatteryNumberProps, PropsCreatorParams } from "./props/create-battery-number-props";
 
 /** コンストラクタのパラメータ */
 type BatteryNumberParams = PropsCreatorParams & {

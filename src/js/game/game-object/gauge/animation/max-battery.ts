@@ -1,8 +1,9 @@
+import type { GaugeModel } from "../model/gauge-model";
+
 import { all } from "../../../../animation/all";
 import { Animate } from "../../../../animation/animate";
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
-import type { GaugeModel } from "../model/gauge-model";
 import { getBatteryGaugeUnitOpacity } from "../model/get-battery-gauge-unit-opacity";
 
 /**
@@ -18,10 +19,7 @@ export function maxBattery(model: GaugeModel, value: number): Animate {
     }),
     ...model.batteryList.map((gaugeUnit) =>
       tween(gaugeUnit, (t) =>
-        t.to(
-          { opacity: getBatteryGaugeUnitOpacity(gaugeUnit.value, value) },
-          0,
-        ),
+        t.to({ opacity: getBatteryGaugeUnitOpacity(gaugeUnit.value, value) }, 0),
       ),
     ),
   );

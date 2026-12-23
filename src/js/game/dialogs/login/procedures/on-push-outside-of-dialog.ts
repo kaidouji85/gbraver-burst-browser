@@ -6,10 +6,7 @@ import { LoginDialogProps } from "../props";
  * @param props ログインダイアログのプロパティ
  * @param action アクション
  */
-export function onPushOutsideOfDialog(
-  props: LoginDialogProps,
-  action: PushDOM,
-): void {
+export function onPushOutsideOfDialog(props: LoginDialogProps, action: PushDOM): void {
   props.exclusive.execute(async (): Promise<void> => {
     action.event.preventDefault();
     props.se.play(props.changeValue);

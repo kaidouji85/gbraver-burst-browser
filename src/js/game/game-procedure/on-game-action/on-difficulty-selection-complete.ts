@@ -23,13 +23,10 @@ type Options = {
  * @param options オプション
  * @returns 処理が完了したら発火するPromise
  */
-export async function onDifficultySelectionComplete(
-  options: Options,
-): Promise<void> {
+export async function onDifficultySelectionComplete(options: Options): Promise<void> {
   const { props, action } = options;
   if (!(
-    props.inProgress.type === "NPCBattle" &&
-    props.inProgress.npcBattle.type === "DifficultySelect"
+    props.inProgress.type === "NPCBattle" && props.inProgress.npcBattle.type === "DifficultySelect"
   )) {
     return;
   }
@@ -38,15 +35,9 @@ export async function onDifficultySelectionComplete(
   const difficultySelect: DifficultySelect = props.inProgress.npcBattle;
   const { armdozerId, pilotId } = difficultySelect;
   const stages =
-    NPCBattleCourses.find(
-      (v) => v.armdozerId === armdozerId && v.difficulty === action.difficulty,
-    )?.stages ?? DefaultStages;
-  const npcBattleState = createNPCBattleState(
-    playerUuid(),
-    armdozerId,
-    pilotId,
-    stages,
-  );
+    NPCBattleCourses.find((v) => v.armdozerId === armdozerId && v.difficulty === action.difficulty)
+      ?.stages ?? DefaultStages;
+  const npcBattleState = createNPCBattleState(playerUuid(), armdozerId, pilotId, stages);
   props.inProgress = {
     ...npcBattle,
     npcBattle: {

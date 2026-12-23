@@ -13,21 +13,11 @@ export const tsubasaAttackWhenSheHadAdvantage: ConditionalAnimation<
   const { enemyId } = props;
   const { effect } = props.currentState;
   const separatedPlayers = separatePlayersFromCurrentState(props);
-  const isTsubasaAdvantage = separatedPlayers
-    ? isEnemyAdvantage(separatedPlayers)
-    : false;
+  const isTsubasaAdvantage = separatedPlayers ? isEnemyAdvantage(separatedPlayers) : false;
 
-  if (
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId &&
-    isTsubasaAdvantage
-  ) {
+  if (effect.name === "BatteryDeclaration" && effect.attacker === enemyId && isTsubasaAdvantage) {
     return tsubasaAttackShoutWhenSheHasAdvantage(props);
-  } else if (
-    effect.name === "Battle" &&
-    effect.attacker === enemyId &&
-    isTsubasaAdvantage
-  ) {
+  } else if (effect.name === "Battle" && effect.attacker === enemyId && isTsubasaAdvantage) {
     return empty();
   }
 

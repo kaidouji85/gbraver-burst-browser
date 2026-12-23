@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createWingDozerProps(
-  params: PropsCreatorParams,
-): WingDozerProps {
+export function createWingDozerProps(params: PropsCreatorParams): WingDozerProps {
   return {
     ...params,
     model: createInitialValue(),

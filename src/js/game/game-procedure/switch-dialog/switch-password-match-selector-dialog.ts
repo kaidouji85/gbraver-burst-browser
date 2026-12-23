@@ -15,12 +15,8 @@ export const switchPasswordMatchSelectorDialog = (
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
-      dialog
-        .notifyHostSelection()
-        .pipe(map(() => ({ type: "PasswordMatchHostStart" }))),
-      dialog
-        .notifyGuestSelection()
-        .pipe(map(() => ({ type: "PasswordMatchGuestStart" }))),
+      dialog.notifyHostSelection().pipe(map(() => ({ type: "PasswordMatchHostStart" }))),
+      dialog.notifyGuestSelection().pipe(map(() => ({ type: "PasswordMatchGuestStart" }))),
       dialog.notifyClosed().pipe(map(() => ({ type: "PasswordMatchCancel" }))),
     ]),
   );

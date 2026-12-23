@@ -2,9 +2,10 @@ import type {
   BurstSelectedEventProps,
   CommandCanceled,
 } from "../../../scenes/td-scenes/battle/custom-battle-event";
+import type { ZeroDefenseTutorialState } from "../state";
+
 import { focusOutBurstButton, isBurstButtonFocused } from "../../focus";
 import { ZeroDefenseTutorialProps } from "../props";
-import type { ZeroDefenseTutorialState } from "../state";
 import { shouldNotBurst } from "../stories/should-not-burst";
 
 /** イベント終了情報 */
@@ -33,8 +34,7 @@ export async function onBurstCommandSelected(
     };
   }
 
-  const isPlayerFullBattery =
-    props.player.armdozer.battery === props.player.armdozer.maxBattery;
+  const isPlayerFullBattery = props.player.armdozer.battery === props.player.armdozer.maxBattery;
   if (isPlayerFullBattery) {
     await shouldNotBurst(props);
     return {

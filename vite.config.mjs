@@ -1,7 +1,6 @@
+import Mustache from "mustache";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-
-import Mustache from "mustache";
 import { loadEnv } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
@@ -48,36 +47,22 @@ export default async ({ mode }) => {
     define: {
       GBRAVER_BURST_OWN_ROOT_URL: getEnvValue("OWN_ROOT_URL"),
       GBRAVER_BURST_HOW_TO_PLAY_URL: getEnvValue("HOW_TO_PLAY_URL"),
-      GBRAVER_BURST_CHARACTER_DESCRIPTION_URL: getEnvValue(
-        "CHARACTER_DESCRIPTION_URL",
-      ),
+      GBRAVER_BURST_CHARACTER_DESCRIPTION_URL: getEnvValue("CHARACTER_DESCRIPTION_URL"),
       GBRAVER_BURST_TERMS_OF_SERVICE_URL: getEnvValue("TERMS_OF_SERVICE_URL"),
       GBRAVER_BURST_PRIVACY_POLICY_URL: getEnvValue("PRIVACY_POLICY_URL"),
       GBRAVER_BURST_CONTACT_URL: getEnvValue("CONTACT_URL"),
-      GBRAVER_BURST_IS_SERVICE_WORKER_USED: getEnvValue(
-        "IS_SERVICE_WORKER_USED",
-      ),
+      GBRAVER_BURST_IS_SERVICE_WORKER_USED: getEnvValue("IS_SERVICE_WORKER_USED"),
       GBRAVER_BURST_NETWORK_MODE: getEnvValue("NETWORK_MODE"),
       GBRAVER_BURST_API_URL: getEnvValue("API_URL"),
       GBRAVER_BURST_WEBSOCKET_API_URL: getEnvValue("WEBSOCKET_API_URL"),
       GBRAVER_BURST_COGNITO_USER_POOL_ID: getEnvValue("COGNITO_USER_POOL_ID"),
       GBRAVER_BURST_COGNITO_CLIENT_ID: getEnvValue("COGNITO_CLIENT_ID"),
-      GBRAVER_BURST_COGNITO_HOSTED_UI_DOMAIN: getEnvValue(
-        "COGNITO_HOSTED_UI_DOMAIN",
-      ),
+      GBRAVER_BURST_COGNITO_HOSTED_UI_DOMAIN: getEnvValue("COGNITO_HOSTED_UI_DOMAIN"),
       GBRAVER_BURST_OFFLINE_API_URL: getEnvValue("OFFLINE_API_URL"),
-      GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT: getEnvValue(
-        "CAN_PLAY_EPISODE_IN_DEVELOPMENT",
-      ),
-      GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER: getEnvValue(
-        "CAN_PLAY_DEVELOPING_ARMDOZER",
-      ),
-      GBRAVER_BURST_CAN_PLAY_DEVELOPING_PILOT: getEnvValue(
-        "CAN_PLAY_DEVELOPING_PILOT",
-      ),
-      GBRAVER_BURST_IS_TITLE_HELP_ICON_ENABLE: getEnvValue(
-        "IS_TITLE_HELP_ICON_ENABLE",
-      ),
+      GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT: getEnvValue("CAN_PLAY_EPISODE_IN_DEVELOPMENT"),
+      GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER: getEnvValue("CAN_PLAY_DEVELOPING_ARMDOZER"),
+      GBRAVER_BURST_CAN_PLAY_DEVELOPING_PILOT: getEnvValue("CAN_PLAY_DEVELOPING_PILOT"),
+      GBRAVER_BURST_IS_TITLE_HELP_ICON_ENABLE: getEnvValue("IS_TITLE_HELP_ICON_ENABLE"),
       GBRAVER_BURST_SIGNAL_SERVER_URL: getEnvValue("SIGNAL_SERVER_URL"),
       GBRAVER_BURST_CAN_ONLINE_BETA: getEnvValue("CAN_ONLINE_BETA"),
       GBRAVER_BURST_ANONYMOUS_API_URL: getEnvValue("ANONYMOUS_API_URL"),
@@ -108,16 +93,13 @@ export default async ({ mode }) => {
           async handler(html) {
             const ownRootUrl = env.OWN_ROOT_URL ?? "";
             const twitterSite = env.TWITTER_SITE ?? "";
-            const firstViewCSS = await createCriticalCSS(
-              path.join(SOURCE_ROOT, "first-view.css"),
-            );
+            const firstViewCSS = await createCriticalCSS(path.join(SOURCE_ROOT, "first-view.css"));
             return Mustache.render(html, {
               APP_DESCRIPTION: appDescription,
               OWN_ROOT_URL: ownRootUrl,
               TWITTER_SITE: twitterSite,
               FIRST_VIEW_CSS: firstViewCSS,
-              IS_SEARCH_ENGINE_NO_INDEX:
-                env.IS_SEARCH_ENGINE_NO_INDEX === "true",
+              IS_SEARCH_ENGINE_NO_INDEX: env.IS_SEARCH_ENGINE_NO_INDEX === "true",
             });
           },
         },

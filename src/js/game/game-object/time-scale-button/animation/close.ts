@@ -1,4 +1,5 @@
 import type { Animate } from "../../../../animation/animate";
+
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
 import { TimeScaleAnimationProps } from "./animation-props";

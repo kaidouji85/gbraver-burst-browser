@@ -6,17 +6,14 @@ import { CustomBattleEventProps } from "../scenes/td-scenes/battle/custom-battle
  * @param props イベントプロパティ
  */
 export function attentionBatterySelector(props: CustomBattleEventProps): void {
-  props.view.hud.gameObjects.batterySelector.getObject3D().position.z =
-    HUD_ATTENTION_Z;
+  props.view.hud.gameObjects.batterySelector.getObject3D().position.z = HUD_ATTENTION_Z;
 }
 
 /**
  * バッテリーセレクタの注目を解除する
  * @param props イベントプロパティ
  */
-export function unattentionBatterySelector(
-  props: CustomBattleEventProps,
-): void {
+export function unattentionBatterySelector(props: CustomBattleEventProps): void {
   props.view.hud.gameObjects.batterySelector.getObject3D().position.z = 0;
 }
 
@@ -25,8 +22,7 @@ export function unattentionBatterySelector(
  * @param props イベントプロパティ
  */
 export function attentionBurstButton(props: CustomBattleEventProps): void {
-  props.view.hud.gameObjects.burstButton.getObject3D().position.z =
-    HUD_ATTENTION_Z;
+  props.view.hud.gameObjects.burstButton.getObject3D().position.z = HUD_ATTENTION_Z;
 }
 
 /**
@@ -42,8 +38,7 @@ export function unattentionBurstButton(props: CustomBattleEventProps): void {
  * @param props イベントプロパティ
  */
 export function attentionPilotButton(props: CustomBattleEventProps): void {
-  props.view.hud.gameObjects.pilotButton.getObject3D().position.z =
-    HUD_ATTENTION_Z;
+  props.view.hud.gameObjects.pilotButton.getObject3D().position.z = HUD_ATTENTION_Z;
 }
 
 /**

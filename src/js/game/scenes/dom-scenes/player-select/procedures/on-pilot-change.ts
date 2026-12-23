@@ -7,10 +7,7 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @param pilotId 変更したパイロットID
  */
-export function onPilotChange(
-  props: PlayerSelectProps,
-  pilotId: PilotId,
-): void {
+export function onPilotChange(props: PlayerSelectProps, pilotId: PilotId): void {
   props.pilotId = pilotId;
   props.pilotBustShot.switch(pilotId);
 }

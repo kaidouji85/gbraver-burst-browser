@@ -15,11 +15,7 @@ export default {
  * @param cutIn カットイン
  */
 const story = (cutIn: GranDozerCutIn) => {
-  delay(1000)
-    .chain(cutIn.show())
-    .chain(delay(1000))
-    .chain(cutIn.hidden())
-    .loop();
+  delay(1000).chain(cutIn.show()).chain(delay(1000)).chain(cutIn.hidden()).loop();
 };
 
 /** プレイヤーカットイン */

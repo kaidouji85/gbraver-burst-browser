@@ -22,8 +22,7 @@ export const batterySystemTutorial: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_BATTERY_SYSTEM,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0],
   },
   npc: batterySystemTutorialNPC(),

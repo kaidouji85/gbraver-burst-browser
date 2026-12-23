@@ -1,6 +1,7 @@
+import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
 import { wbr } from "../../../../dom/wbr";
 import { highlight } from "../../../game-dom/message-window/dom/highlight";
-import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
 import { activeRightMessageWindowWithFace } from "../../active-message-window";
 import {
   invisibleAllMessageWindows,
@@ -13,15 +14,10 @@ import { scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const doBurstToRecoverBattery = async (
-  props: CustomBattleEventProps,
-) => {
+export const doBurstToRecoverBattery = async (props: CustomBattleEventProps) => {
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}5も${wbr}ないッスよ」`,
-    ],
+    ["シンヤ", `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}5も${wbr}ないッスよ」`],
   ]);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");

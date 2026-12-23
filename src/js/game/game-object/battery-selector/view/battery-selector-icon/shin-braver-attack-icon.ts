@@ -18,15 +18,10 @@ const OUTLINE_SIZE = MESH_SIZE + 80;
  * @param options オプション
  * @returns 生成結果
  */
-export const shinBraverAttackIcon = (
-  resources: Resources,
-): BatterySelectorIcon => {
+export const shinBraverAttackIcon = (resources: Resources): BatterySelectorIcon => {
   const group = new THREE.Group();
 
-  const texture = findTextureOrThrow(
-    resources,
-    TEXTURE_IDS.SHIN_BRAVER_SP_ATTACK,
-  ).texture;
+  const texture = findTextureOrThrow(resources, TEXTURE_IDS.SHIN_BRAVER_SP_ATTACK).texture;
   const mesh = new HorizontalAnimationMesh({
     texture,
     maxAnimation: 4,

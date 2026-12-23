@@ -25,9 +25,7 @@ export class ArmdozerBustShot {
 
     this.#image = document.createElement("img");
     this.#image.src =
-      resources.paths.find(
-        (p) => p.id === getArmdozerBustShotPathId(armdozerId),
-      )?.path ?? "";
+      resources.paths.find((p) => p.id === getArmdozerBustShotPathId(armdozerId))?.path ?? "";
     this.#image.className = getArmdozerBustShotClassName(armdozerId);
 
     this.#isLoaded = waitElementLoaded(this.#image);

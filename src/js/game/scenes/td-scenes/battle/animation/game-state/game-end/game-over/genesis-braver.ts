@@ -14,10 +14,7 @@ function focusToGenesisBraver(param: GameOverParamX<GenesisBraverTD>): Animate {
   const duration = 800;
   const x = param.winnerTdArmdozer.genesisBraver.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -25,9 +22,7 @@ function focusToGenesisBraver(param: GameOverParamX<GenesisBraverTD>): Animate {
  * @param param パラメータ
  * @returns アニメーション
  */
-export function genesisBraverWin(
-  param: GameOverParamX<GenesisBraverTD>,
-): Animate {
+export function genesisBraverWin(param: GameOverParamX<GenesisBraverTD>): Animate {
   return all(
     param.winnerTdArmdozer.genesisBraver.burst(),
     focusToGenesisBraver(param),

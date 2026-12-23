@@ -1,6 +1,7 @@
 import type { PilotId } from "gbraver-burst-core";
 
 import type { Resources } from "../../../../../resource";
+
 import { PilotBustShot } from "./pilot-bust-shot";
 
 /** パイロット バストショット */
@@ -18,11 +19,7 @@ export class PilotBustShotContainer {
    * @param pilotIds パイロットIDリスト
    * @param initialPilotId パイロットID初期値
    */
-  constructor(
-    resources: Resources,
-    pilotIds: PilotId[],
-    initialPilotId: PilotId,
-  ) {
+  constructor(resources: Resources, pilotIds: PilotId[], initialPilotId: PilotId) {
     this.#pilotId = initialPilotId;
 
     this.#root = document.createElement("div");
@@ -51,9 +48,7 @@ export class PilotBustShotContainer {
    * @param pilotId 切り替えるパイロットID
    */
   switch(pilotId: PilotId): void {
-    const target = this.#bustShots.find(
-      (bustShot) => bustShot.pilotId === pilotId,
-    );
+    const target = this.#bustShots.find((bustShot) => bustShot.pilotId === pilotId);
     if (!target) {
       return;
     }
@@ -72,9 +67,7 @@ export class PilotBustShotContainer {
    * @returns アニメーション
    */
   async exit(): Promise<void> {
-    const target = this.#bustShots.find(
-      (bustShot) => bustShot.pilotId === this.#pilotId,
-    );
+    const target = this.#bustShots.find((bustShot) => bustShot.pilotId === this.#pilotId);
     if (!target) {
       return;
     }
@@ -96,8 +89,6 @@ export class PilotBustShotContainer {
    * @returns 待機結果
    */
   async waitUntilLoaded(): Promise<void> {
-    await Promise.all(
-      this.#bustShots.map((bustShot) => bustShot.waitUntilLoaded()),
-    );
+    await Promise.all(this.#bustShots.map((bustShot) => bustShot.waitUntilLoaded()));
   }
 }

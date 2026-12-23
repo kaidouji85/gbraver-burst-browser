@@ -38,8 +38,7 @@ export type Rematch = {
 };
 
 /** あいことば対戦（ゲスト）のサブフロー */
-export type PasswordMatchGuestSubFlow =
-  PlayerSelect | Entry | Waiting | Battle | Rematch;
+export type PasswordMatchGuestSubFlow = PlayerSelect | Entry | Waiting | Battle | Rematch;
 
 /** あいことば対戦（ゲスト） */
 export type PasswordMatchGuest = {

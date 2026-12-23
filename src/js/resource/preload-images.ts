@@ -1,8 +1,8 @@
 import { Player } from "gbraver-burst-core";
 
+import { Resources } from ".";
 import { getArmdozerStandPathId } from "../game/path/armdozer-stand-path";
 import { getPilotSkillCutinPathId } from "../game/path/pilot-skill-cutin-path";
-import { Resources } from ".";
 import { PathIds } from "./path/ids";
 import { PathId } from "./path/resource";
 
@@ -53,10 +53,7 @@ export const preloadImages = (resources: Resources, pathIds: PathId[]) => {
  * @param players ゲームに参加するプレイヤーの情報
  * @returns
  */
-export const preloadBattleSceneImages = (
-  resources: Resources,
-  players: [Player, Player],
-) =>
+export const preloadBattleSceneImages = (resources: Resources, players: [Player, Player]) =>
   preloadImages(resources, [
     ...players.flatMap((player) => [
       getArmdozerStandPathId(player.armdozer.id),

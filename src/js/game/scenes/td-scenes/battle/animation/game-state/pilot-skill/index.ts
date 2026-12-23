@@ -1,5 +1,8 @@
 import type { GameStateX, PilotSkillEffect } from "gbraver-burst-core";
 
+import type { StateAnimationProps } from "../state-animation-props";
+import type { PilotSkillAnimationParam } from "./animation-param";
+
 import { Animate } from "../../../../../../../animation/animate";
 import { empty } from "../../../../../../../animation/delay";
 import { GaiHUD } from "../../../view/hud/pilot-objects/gai";
@@ -7,8 +10,6 @@ import { RaitoHUD } from "../../../view/hud/pilot-objects/raito";
 import { ShinyaHUD } from "../../../view/hud/pilot-objects/shinya";
 import { TsubasaHUD } from "../../../view/hud/pilot-objects/tsubasa";
 import { YuuyaHUD } from "../../../view/hud/pilot-objects/yuuya";
-import type { StateAnimationProps } from "../state-animation-props";
-import type { PilotSkillAnimationParam } from "./animation-param";
 import { toPilotSkillAnimationParam } from "./animation-param";
 import { gaiAnimation } from "./gai";
 import { raitoAnimation } from "./raito";

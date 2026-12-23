@@ -16,9 +16,7 @@ import { RAITO_AKANYARO } from "./raito-akanyaro";
  * 2ターン目で回避して生き残った
  * @param props イベントプロパティ
  */
-export async function surviveSecondTurnWithEvade(
-  props: CustomBattleEventProps,
-) {
+export async function surviveSecondTurnWithEvade(props: CustomBattleEventProps) {
   props.view.dom.easterEgg.show();
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [
@@ -29,10 +27,7 @@ export async function surviveSecondTurnWithEvade(
 
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
-    [
-      "ツバサ",
-      `「なるほど ならば${wbr}回避か${wbr}ガードで${wbr}凌ぐ${wbr}までだ`,
-    ],
+    ["ツバサ", `「なるほど ならば${wbr}回避か${wbr}ガードで${wbr}凌ぐ${wbr}までだ`],
     [
       highlight(`攻撃と防御が同じ`) +
         `ならガードで${wbr}` +

@@ -1,4 +1,5 @@
 import type { Animate } from "../../../../animation/animate";
+
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
 import { TimeScaleAnimationProps } from "./animation-props";
@@ -9,10 +10,7 @@ import { TimeScaleAnimationProps } from "./animation-props";
  * @param timeScale タイムスケール
  * @returns アニメーション
  */
-export function toggle(
-  props: TimeScaleAnimationProps,
-  timeScale: number,
-): Animate {
+export function toggle(props: TimeScaleAnimationProps, timeScale: number): Animate {
   const { model, sounds, se } = props;
   return onStart(() => {
     model.timeScale = timeScale;

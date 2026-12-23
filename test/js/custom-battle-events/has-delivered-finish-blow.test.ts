@@ -1,10 +1,4 @@
-import {
-  Battle,
-  EMPTY_GAME_STATE,
-  GameState,
-  GameStateX,
-  PlayerId,
-} from "gbraver-burst-core";
+import { Battle, EMPTY_GAME_STATE, GameState, GameStateX, PlayerId } from "gbraver-burst-core";
 
 import { hasDeliveredFinishBlow } from "../../../src/js/game/custom-battle-events/has-delivered-finish-blow";
 
@@ -14,10 +8,7 @@ import { hasDeliveredFinishBlow } from "../../../src/js/game/custom-battle-event
  * @param isDeath 防御側が死亡したかどうか、trueで死亡
  * @returns Battleのゲームステート
  */
-const createBattle = (
-  attacker: PlayerId,
-  isDeath: boolean,
-): GameStateX<Battle> => ({
+const createBattle = (attacker: PlayerId, isDeath: boolean): GameStateX<Battle> => ({
   ...EMPTY_GAME_STATE,
   effect: {
     name: "Battle",
@@ -106,21 +97,14 @@ test("相手を倒した戦闘が含まれていても、指定したプレイ�
 
 test("相手を倒していない戦闘だけステートヒストリーにある場合、falseを返す", () => {
   expect(
-    hasDeliveredFinishBlow(
-      [other, player01Battle, other, other, player02Battle, other],
-      player01,
-    ),
+    hasDeliveredFinishBlow([other, player01Battle, other, other, player02Battle, other], player01),
   ).toBe(false);
 });
 
 test("戦闘がないステートヒストリーなら、falseを返す", () => {
-  expect(hasDeliveredFinishBlow([other, other, other, other], player01)).toBe(
-    false,
-  );
+  expect(hasDeliveredFinishBlow([other, other, other, other], player01)).toBe(false);
 });
 
 test("空のステートヒストリーなら、falseを返す", () => {
-  expect(hasDeliveredFinishBlow([other, other, other, other], player01)).toBe(
-    false,
-  );
+  expect(hasDeliveredFinishBlow([other, other, other, other], player01)).toBe(false);
 });

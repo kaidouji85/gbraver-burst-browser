@@ -31,11 +31,7 @@ export const onPasswordMatchGuestStart = async (options: {
   const config = loadBrowserConfig();
   await Promise.race([
     Promise.all([
-      bindPlayerSelectAccordingToConfig(
-        props,
-        config.playerSelectorType,
-        "🔓あいことばで入る",
-      ),
+      bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "🔓あいことばで入る"),
       preloadImages(props.resources, [PathIds.CAMERA_ICON]),
     ]),
     waitTime(MAX_LOADING_TIME),

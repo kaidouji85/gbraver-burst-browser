@@ -7,9 +7,7 @@ import { GameState } from "gbraver-burst-core";
  * @returns 連続行動中のターンであればtrue、そうでなければfalse
  */
 export const isContinuousActiveTurn = (stateHistory: GameState[]): boolean => {
-  const lastTurnChange = stateHistory.findLast(
-    (s) => s.effect.name === "TurnChange",
-  );
+  const lastTurnChange = stateHistory.findLast((s) => s.effect.name === "TurnChange");
   return (
     lastTurnChange?.effect.name === "TurnChange" &&
     lastTurnChange.effect.reason === "ContinuousActive"

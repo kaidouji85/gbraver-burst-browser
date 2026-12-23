@@ -28,8 +28,7 @@ type DataIDs = {
  * @returns innerHTML
  */
 function rootInnerHTML(ids: DataIDs, resources: Resources): string {
-  const batteryIconPath =
-    resources.paths.find((v) => v.id === PathIds.BATTERY_ICON)?.path ?? "";
+  const batteryIconPath = resources.paths.find((v) => v.id === PathIds.BATTERY_ICON)?.path ?? "";
   return `
     <div class="${ROOT_CLASS_NAME}__basic-status">
       <div class="${ROOT_CLASS_NAME}__name" data-id="${ids.name}"></div>
@@ -77,26 +76,19 @@ type Elements = {
  */
 function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const name: HTMLElement =
-    root.querySelector(`[data-id="${ids.name}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.name}"]`) ?? document.createElement("div");
   const battery: HTMLElement =
-    root.querySelector(`[data-id="${ids.battery}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.battery}"]`) ?? document.createElement("div");
   const hp: HTMLElement =
-    root.querySelector(`[data-id="${ids.hp}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.hp}"]`) ?? document.createElement("div");
   const power: HTMLElement =
-    root.querySelector(`[data-id="${ids.power}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.power}"]`) ?? document.createElement("div");
   const speed: HTMLElement =
-    root.querySelector(`[data-id="${ids.speed}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.speed}"]`) ?? document.createElement("div");
   const burstOverview: HTMLElement =
-    root.querySelector(`[data-id="${ids.burstOverview}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.burstOverview}"]`) ?? document.createElement("div");
   const burstDetail: HTMLElement =
-    root.querySelector(`[data-id="${ids.burstDetail}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.burstDetail}"]`) ?? document.createElement("div");
   return {
     name,
     battery,
@@ -174,10 +166,7 @@ export class ArmdozerStatus {
     this.#speed.innerText = `${target.speed}`;
     this.#burstOverview.innerText = burstOverview(target.burst);
     this.#burstDetail.innerHTML = burstDetail(target.burst)
-      .map(
-        (v) =>
-          `<span class="${ROOT_CLASS_NAME}__burst__content__line">${v}</span>`,
-      )
+      .map((v) => `<span class="${ROOT_CLASS_NAME}__burst__content__line">${v}</span>`)
       .reduce((a, b) => a + b, "");
   }
 }

@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../resource";
 import type { BatteryEnhancementModel } from "../model/battery-enhancement-model";
+
 import { PlayerBatteryEnhancementView } from "./player-battery-enhancement-view";
 
 /**

@@ -22,9 +22,7 @@ export type CreatePropsParams = RootInnerHTMLParams;
  * @param params パラメータ
  * @returns 生成した画面プロパティ
  */
-export function createEpisodeTitleProps(
-  params: CreatePropsParams,
-): EpisodeTitleProps {
+export function createEpisodeTitleProps(params: CreatePropsParams): EpisodeTitleProps {
   const root = document.createElement("div");
   root.className = ROOT_CLASS;
   root.innerHTML = rootInnerHtml(params);

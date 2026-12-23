@@ -10,8 +10,5 @@ import { DeathAlertModel } from "../model/death-alert-model";
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-export const changeColor = (
-  model: DeathAlertModel,
-  color: Color,
-  duration: number,
-): Animate => tween(model, (t) => t.to({ color }, duration));
+export const changeColor = (model: DeathAlertModel, color: Color, duration: number): Animate =>
+  tween(model, (t) => t.to({ color }, duration));

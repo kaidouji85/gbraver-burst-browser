@@ -26,13 +26,9 @@ type BattleResultNameUpdaterParams = {
  * 戦闘結果名を更新する
  * @param params パラメータ
  */
-export const updateBattleResultName = (
-  params: BattleResultNameUpdaterParams,
-) => {
+export const updateBattleResultName = (params: BattleResultNameUpdaterParams) => {
   const { elements, result, isDeath } = params;
   const { battleResultName } = elements;
   battleResultName.innerText = battleResultNames[result.name] ?? "";
-  battleResultName.className = isDeath
-    ? BATTLE_RESULT_NAME_IS_DEATH
-    : BATTLE_RESULT_NAME;
+  battleResultName.className = isDeath ? BATTLE_RESULT_NAME_IS_DEATH : BATTLE_RESULT_NAME;
 };

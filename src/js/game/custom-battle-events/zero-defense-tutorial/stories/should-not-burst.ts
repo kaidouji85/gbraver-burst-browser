@@ -12,9 +12,7 @@ import { scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function shouldNotBurst(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function shouldNotBurst(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
     ["ツバサ", `「待てシンヤ`],

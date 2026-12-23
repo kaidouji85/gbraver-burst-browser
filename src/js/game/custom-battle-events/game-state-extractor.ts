@@ -14,9 +14,7 @@ import type {
  * @param state キャスト元
  * @returns キャスト結果
  */
-export function castInputCommand(
-  state: GameState,
-): GameStateX<InputCommand> | null | undefined {
+export function castInputCommand(state: GameState): GameStateX<InputCommand> | null | undefined {
   if (state.effect.name === "InputCommand") {
     const effect: InputCommand = state.effect;
     return { ...state, effect };
@@ -70,9 +68,7 @@ export function castBatteryDeclaration(
 export function extractBatteryDeclaration(
   stateHistory: GameState[],
 ): GameStateX<BatteryDeclaration> | null | undefined {
-  const foundState = stateHistory.find(
-    (v) => v.effect.name === "BatteryDeclaration",
-  );
+  const foundState = stateHistory.find((v) => v.effect.name === "BatteryDeclaration");
   return foundState ? castBatteryDeclaration(foundState) : null;
 }
 
@@ -84,9 +80,7 @@ export function extractBatteryDeclaration(
  * @param state キャスト元
  * @returns キャスト結果
  */
-export function castGameEnd(
-  state: GameState,
-): GameStateX<GameEnd> | null | undefined {
+export function castGameEnd(state: GameState): GameStateX<GameEnd> | null | undefined {
   if (state.effect.name === "GameEnd") {
     const effect: GameEnd = state.effect;
     return { ...state, effect };
@@ -103,9 +97,7 @@ export function castGameEnd(
  * @param stateHistory ステートヒストリー
  * @returns 抽出結果
  */
-export function extractGameEnd(
-  stateHistory: GameState[],
-): GameStateX<GameEnd> | null | undefined {
+export function extractGameEnd(stateHistory: GameState[]): GameStateX<GameEnd> | null | undefined {
   const foundState = stateHistory.find((v) => v.effect.name === "GameEnd");
   return foundState ? castGameEnd(foundState) : null;
 }

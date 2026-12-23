@@ -23,9 +23,7 @@ export type PropsCreatorParams = ResourcesContainer & SEPlayerContainer;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createProps(
-  params: PropsCreatorParams,
-): DeleteAccountConsentDialogProps {
+export function createProps(params: PropsCreatorParams): DeleteAccountConsentDialogProps {
   const { resources } = params;
   const root = document.createElement("div");
   root.innerHTML = rootInnerHTML(resources);
@@ -37,11 +35,9 @@ export function createProps(
   const deleteAccount = new Subject<void>();
   const closeDialog = new Subject<void>();
   const changeValue =
-    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
   const pushButton =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   const exclusive = new Exclusive();
   return {
     ...params,

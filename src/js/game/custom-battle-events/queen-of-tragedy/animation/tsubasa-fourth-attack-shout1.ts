@@ -8,13 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const tsubasaFourthAttackShout1 = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const tsubasaFourthAttackShout1 = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `ウィングドーザは${wbr}短期決戦${wbr}タイプ`,
-    );
+    enemyPilotOnlyShout(props, "Tsubasa", `ウィングドーザは${wbr}短期決戦${wbr}タイプ`);
   });

@@ -22,10 +22,7 @@
   left: 50vw;
   left: 50dvw;
   width: min(
-    calc(
-      100vw - var(--safe-area-right) - var(--safe-area-left) -
-        var(--closer-width)
-    ),
+    calc(100vw - var(--safe-area-right) - var(--safe-area-left) - var(--closer-width)),
     80vw
   );
   transform: translateX(-50%);

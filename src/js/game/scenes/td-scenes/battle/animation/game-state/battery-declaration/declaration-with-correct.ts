@@ -18,16 +18,12 @@ export type DeclarationWithCorrectParams = DeclarationParams & {
  * @param params パラメータ
  * @returns アニメーション
  */
-export function declarationWithCorrect(
-  params: DeclarationWithCorrectParams,
-): Animate {
+export function declarationWithCorrect(params: DeclarationWithCorrectParams): Animate {
   const { td, value, origin, correct } = params;
   return td.batteryNumber
     .show(origin)
     .chain(delay(300))
-    .chain(
-      all(td.batteryNumber.change(value), td.batteryCorrect.popUp(correct)),
-    )
+    .chain(all(td.batteryNumber.change(value), td.batteryCorrect.popUp(correct)))
     .chain(delay(200));
 }
 
@@ -37,9 +33,7 @@ export function declarationWithCorrect(
  * @param props 戦闘シーンプロパティ
  * @returns アニメーション
  */
-export function declarationSoundWithCorrect(
-  props: StateAnimationProps,
-): Animate {
+export function declarationSoundWithCorrect(props: StateAnimationProps): Animate {
   const { sounds, se } = props;
   return onStart(() => {
     se.play(sounds.batteryDeclaration);

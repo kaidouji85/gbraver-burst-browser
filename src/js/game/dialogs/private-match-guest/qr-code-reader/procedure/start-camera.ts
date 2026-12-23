@@ -38,9 +38,7 @@ function selectCameraProfile(): CameraProfile {
  * @param profile カメラプロファイル
  * @returns カメラ制約
  */
-function createCameraConstraints(
-  profile: CameraProfile,
-): MediaTrackConstraints {
+function createCameraConstraints(profile: CameraProfile): MediaTrackConstraints {
   const supported = navigator.mediaDevices.getSupportedConstraints();
   return {
     ...(supported.facingMode && { facingMode: { ideal: "environment" } }),
@@ -73,10 +71,7 @@ function isOverconstrainedError(error: unknown): error is Error {
  * @param profile カメラプロファイル
  * @returns 処理が完了したら発火するPromise
  */
-async function tuneTrackConstraints(
-  track: MediaStreamTrack,
-  profile: CameraProfile,
-) {
+async function tuneTrackConstraints(track: MediaStreamTrack, profile: CameraProfile) {
   if (typeof track.getCapabilities !== "function") {
     return;
   }

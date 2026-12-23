@@ -30,19 +30,14 @@ export class BatteryNumber {
    * @param options 生成オプション
    * @param options.value 数字の値
    */
-  constructor(
-    options: ResourcesContainer & GameObjectActionContainer & { value: number },
-  ) {
+  constructor(options: ResourcesContainer & GameObjectActionContainer & { value: number }) {
     const { resources, gameObjectAction, value } = options;
 
     this.value = value;
 
     this.#group = new THREE.Group();
 
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_SELECTOR_NUMBER,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_SELECTOR_NUMBER);
     this.#numberMesh = createBatteryNumberMesh(value, texture);
     this.#group.add(this.#numberMesh.getObject3D());
 

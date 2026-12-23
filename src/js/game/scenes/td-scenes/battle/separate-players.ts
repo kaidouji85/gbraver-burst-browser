@@ -35,9 +35,8 @@ export function separatePlayers(
  * @param props カスタムバトルイベントプロパティ
  * @returns 分割されたプレイヤー、分割できない場合null
  */
-export const separatePlayersFromLastState = (
-  props: CustomBattleEventProps & LastStateContainer,
-) => separatePlayers(props, props.lastState);
+export const separatePlayersFromLastState = (props: CustomBattleEventProps & LastStateContainer) =>
+  separatePlayers(props, props.lastState);
 
 /**
  * @deprecated
@@ -45,6 +44,5 @@ export const separatePlayersFromLastState = (
  * @param props カスタムバトルイベントプロパティ
  * @returns 分割されたプレイヤー、分割できない場合null
  */
-export const separatePlayersFromCurrentState = (
-  props: Readonly<CustomStateAnimationProps>,
-) => separatePlayers(props, props.currentState);
+export const separatePlayersFromCurrentState = (props: Readonly<CustomStateAnimationProps>) =>
+  separatePlayers(props, props.currentState);

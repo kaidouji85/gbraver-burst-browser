@@ -15,8 +15,6 @@ export const switchConfig = (props: GameProps, scene: Config) =>
     scene,
     unsubscribers: props.gameAction.connect([
       scene.notifyPrev().pipe(map(() => ({ type: "ConfigChangeCancel" }))),
-      scene
-        .notifyConfigChanges()
-        .pipe(map((config) => ({ type: "ConfigChangeComplete", config }))),
+      scene.notifyConfigChanges().pipe(map((config) => ({ type: "ConfigChangeComplete", config }))),
     ]),
   });

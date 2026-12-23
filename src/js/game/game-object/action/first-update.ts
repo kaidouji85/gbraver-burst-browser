@@ -9,9 +9,7 @@ import type { GameObjectAction } from "./game-object-action";
  * @param gameObjectAction ストリーム生成元
  * @returns 生成結果
  */
-export function firstUpdate(
-  gameObjectAction: Observable<GameObjectAction>,
-): Observable<Update> {
+export function firstUpdate(gameObjectAction: Observable<GameObjectAction>): Observable<Update> {
   return gameObjectAction.pipe(
     filter((v) => v.type === "Update"),
     map((v) => v as Update),

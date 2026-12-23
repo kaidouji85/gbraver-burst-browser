@@ -43,9 +43,7 @@ export class ShinBraverTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerShinBraverTD(
-  params: TDLayerObjectCreatorParams,
-): ShinBraverTD {
+export function playerShinBraverTD(params: TDLayerObjectCreatorParams): ShinBraverTD {
   const { player } = params;
   return new ShinBraverTD(player.playerId, PlayerShinBraver(params));
 }
@@ -55,9 +53,7 @@ export function playerShinBraverTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyShinBraverTD(
-  params: TDLayerObjectCreatorParams,
-): ShinBraverTD {
+export function enemyShinBraverTD(params: TDLayerObjectCreatorParams): ShinBraverTD {
   const { enemy } = params;
   return new ShinBraverTD(enemy.playerId, EnemyShinBraver(params));
 }

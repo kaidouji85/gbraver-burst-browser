@@ -8,13 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const yuuyaAttackShoutWhenHeHasDisadvantage = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const yuuyaAttackShoutWhenHeHasDisadvantage = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Yuuya",
-      `バカな この俺が${wbr}押されて${wbr}いるだと`,
-    );
+    playerPilotOnlyShout(props, "Yuuya", `バカな この俺が${wbr}押されて${wbr}いるだと`);
   });

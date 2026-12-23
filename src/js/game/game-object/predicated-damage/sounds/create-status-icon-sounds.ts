@@ -8,12 +8,9 @@ import { PredicatedDamageSounds } from "./predicated-damage-sounds";
  * @param resources リソース管理オブジェクト
  * @returns 生成結果
  */
-export function createPredicatedDamageSounds(
-  resources: Resources,
-): PredicatedDamageSounds {
+export function createPredicatedDamageSounds(resources: Resources): PredicatedDamageSounds {
   return {
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
   };
 }

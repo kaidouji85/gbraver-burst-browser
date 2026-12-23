@@ -24,8 +24,7 @@ export const extractQRCode = (root: HTMLElement): HTMLImageElement => {
  * @returns 抽出結果
  */
 export const extractCopyRoomID = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="copy-room-id"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="copy-room-id"]`) ?? document.createElement("div");
 
 /**
  * ルームIDコピー成功フラッシュメッセージを抽出する
@@ -33,5 +32,4 @@ export const extractCopyRoomID = (root: HTMLElement): HTMLElement =>
  * @returns 抽出結果
  */
 export const extractSuccessCopyRoomID = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="success-copy-room-id"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="success-copy-room-id"]`) ?? document.createElement("div");

@@ -1,7 +1,4 @@
-import {
-  BattleSimulatorIconPosition,
-  PredicatedDamageModel,
-} from "./predicated-damage-model";
+import { BattleSimulatorIconPosition, PredicatedDamageModel } from "./predicated-damage-model";
 
 /**
  * モデルの初期値を生成する

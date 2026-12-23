@@ -22,10 +22,7 @@ export class LightningBarrierView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BARRIER_LIGHTNING,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.BARRIER_LIGHTNING);
     this.#mesh = new HorizontalAnimationMesh({
       texture: texture,
       maxAnimation: MAX_ANIMATION,

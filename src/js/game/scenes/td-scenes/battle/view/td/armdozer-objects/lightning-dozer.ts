@@ -49,9 +49,7 @@ export class LightningDozerTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerLightningDozerTD(
-  params: TDLayerObjectCreatorParams,
-): LightningDozerTD {
+export function playerLightningDozerTD(params: TDLayerObjectCreatorParams): LightningDozerTD {
   const { player } = params;
   return new LightningDozerTD(
     player.playerId,
@@ -65,9 +63,7 @@ export function playerLightningDozerTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyLightningDozerTD(
-  params: TDLayerObjectCreatorParams,
-): LightningDozerTD {
+export function enemyLightningDozerTD(params: TDLayerObjectCreatorParams): LightningDozerTD {
   const { enemy } = params;
   return new LightningDozerTD(
     enemy.playerId,

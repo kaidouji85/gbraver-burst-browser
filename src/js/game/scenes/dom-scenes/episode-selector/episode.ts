@@ -1,8 +1,4 @@
-import {
-  EpisodeID,
-  EpisodeNumber,
-  EpisodeType,
-} from "../../../story-mode/episode";
+import { EpisodeID, EpisodeNumber, EpisodeType } from "../../../story-mode/episode";
 
 /** 本画面で利用するエピソード情報 */
 export type Episode = {

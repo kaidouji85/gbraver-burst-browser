@@ -8,13 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const tsubasaFirstAttackShoutForRetry = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const tsubasaFirstAttackShoutForRetry = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `……と思ったが 攻撃こそ${wbr}最大の${wbr}防御だ`,
-    );
+    playerPilotOnlyShout(props, "Tsubasa", `……と思ったが 攻撃こそ${wbr}最大の${wbr}防御だ`);
   });

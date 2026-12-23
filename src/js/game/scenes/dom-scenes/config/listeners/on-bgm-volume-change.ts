@@ -1,8 +1,9 @@
 import type { InputDOM } from "../../../../../dom/input-dom";
+import type { ConfigProps } from "../props";
+
 import { changeMasterVolume } from "../../../../../sounds/bgm/bgm-operators";
 import { parseSoundVolume } from "../../../../config/parser/sound-volume";
 import { soundVolumeLabel } from "../dom/sound-volume-label";
-import type { ConfigProps } from "../props";
 
 /**
  * BGM音量を変更した際の処理
@@ -10,10 +11,7 @@ import type { ConfigProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onBGMVolumeChange(
-  props: ConfigProps,
-  action: Readonly<InputDOM>,
-): void {
+export function onBGMVolumeChange(props: ConfigProps, action: Readonly<InputDOM>): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

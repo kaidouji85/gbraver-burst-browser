@@ -11,9 +11,7 @@ export async function executeSelfInitiatedBurstIfNeeded(
   props: Readonly<LastStateEventProps & BurstTutorialProps>,
 ): Promise<void> {
   const hasPlayerBurst = props.update.some(
-    (state) =>
-      state.effect.name === "BurstEffect" &&
-      state.effect.burstPlayer === props.playerId,
+    (state) => state.effect.name === "BurstEffect" && state.effect.burstPlayer === props.playerId,
   );
   if (hasPlayerBurst && !props.eventState.isLoseIfNoDefense5Complete) {
     await selfInitiatedBurst(props);

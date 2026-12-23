@@ -16,10 +16,7 @@ export const shouldPlaySurviveSecondTurnWithGuard = (
     .filter((e) => e.name === "Battle")
     .at(-1);
   const isEnemyAttackGuard =
-    lastBattle?.result.name === "Guard" &&
-    lastBattle.attacker === enemy.playerId;
+    lastBattle?.result.name === "Guard" && lastBattle.attacker === enemy.playerId;
   // このイベントは3ターン目冒頭に実行される想定なので、mainTurnCount===3で判定する
-  return (
-    !isSecondTurnEventComplete && mainTurnCount === 3 && isEnemyAttackGuard
-  );
+  return !isSecondTurnEventComplete && mainTurnCount === 3 && isEnemyAttackGuard;
 };

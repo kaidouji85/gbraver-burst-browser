@@ -1,5 +1,6 @@
-import { INVISIBLE_ACCOUNT_MENU_CLASS } from "../dom/class-name";
 import type { TitleProps } from "../props";
+
+import { INVISIBLE_ACCOUNT_MENU_CLASS } from "../dom/class-name";
 
 /**
  * アカウントメニューを閉じるヘルパー関数

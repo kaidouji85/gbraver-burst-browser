@@ -24,11 +24,7 @@ export class LeadLineView {
    * @param width 線の太さ
    * @param opacityCoefficient 不透明度係数
    */
-  constructor(
-    color: THREE.ColorRepresentation,
-    width: number,
-    opacityCoefficient: number,
-  ) {
+  constructor(color: THREE.ColorRepresentation, width: number, opacityCoefficient: number) {
     this.#group = new THREE.Group();
     this.#line = createLine(color, width);
     this.#line.position.z = -0.1;
@@ -69,16 +65,10 @@ export class LeadLineView {
       (model.end.x - model.start.x) ** 2 + (model.end.y - model.start.y) ** 2,
     );
     this.#group.scale.x = length / BaseLineLength;
-    this.#group.scale.y = hudScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    this.#group.scale.y = hudScale(preRender.rendererDOM, preRender.safeAreaInset);
     this.#group.position.x = model.start.x;
     this.#group.position.y = model.start.y;
-    this.#group.rotation.z = Math.atan2(
-      model.end.y - model.start.y,
-      model.end.x - model.start.x,
-    );
+    this.#group.rotation.z = Math.atan2(model.end.y - model.start.y, model.end.x - model.start.x);
     this.#line.material.opacity = model.opacity * this.#opacityCoefficient;
     this.#edges.forEach((edge) => {
       edge.material.opacity = model.opacity;

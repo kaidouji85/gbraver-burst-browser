@@ -7,10 +7,7 @@ import { LightningShotProps } from "../props/lightning-shot-props";
  * @param options.props 電撃ショットプロパティ
  * @param options.action アクション
  */
-export function onPreRender(options: {
-  props: LightningShotProps;
-  action: PreRender;
-}) {
+export function onPreRender(options: { props: LightningShotProps; action: PreRender }) {
   const { view } = options.props;
   const { camera } = options.action;
   view.lookAt(camera);

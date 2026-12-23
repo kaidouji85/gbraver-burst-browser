@@ -10,10 +10,7 @@ import {
   invisibleAllMessageWindows,
   refreshConversation,
 } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";

@@ -11,7 +11,6 @@ import { StatusIconSounds } from "./status-icon-sounds";
 export function createStatusIconSounds(resources: Resources): StatusIconSounds {
   return {
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
   };
 }

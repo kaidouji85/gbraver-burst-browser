@@ -42,9 +42,7 @@ export type PropsCreatorParams = ResourcesContainer & SEPlayerContainer;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createMiniControllerProps(
-  params: PropsCreatorParams,
-): MiniControllerProps {
+export function createMiniControllerProps(params: PropsCreatorParams): MiniControllerProps {
   const { resources, se } = params;
   const root = document.createElement("div");
   root.className = ROOT_INVISIBLE;
@@ -57,16 +55,13 @@ export function createMiniControllerProps(
   batteryButtons.forEach((batteryButton) => {
     elements.batteries.appendChild(batteryButton.getRootHTMLElement());
   });
-  const batteryPush = merge(
-    ...batteryButtons.map((batteryButton) => batteryButton.pushNotifier()),
-  );
+  const batteryPush = merge(...batteryButtons.map((batteryButton) => batteryButton.pushNotifier()));
   const burst = new BurstButton();
   root.appendChild(burst.getRootHTMLElement());
   const pilot = new PilotButton();
   root.appendChild(pilot.getRootHTMLElement());
   const pushButtonSound =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   return {
     ...elements,
     root,

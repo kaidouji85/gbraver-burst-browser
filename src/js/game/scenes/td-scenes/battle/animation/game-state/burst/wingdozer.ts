@@ -27,10 +27,7 @@ function focusToBurstPlayer(param: WingDozerBurst<Burst>): Animate {
   const duration = 500;
   const x = param.burstArmdozerTD.wingDozer.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -38,9 +35,7 @@ function focusToBurstPlayer(param: WingDozerBurst<Burst>): Animate {
  * @param param パラメータ
  * @returns アニメーション
  */
-export function wingDozerContinuousAttack(
-  param: WingDozerBurst<ContinuousAttack>,
-): Animate {
+export function wingDozerContinuousAttack(param: WingDozerBurst<ContinuousAttack>): Animate {
   return all(
     param.burstArmdozerTD.wingDozer.dash(),
     param.burstArmdozerHUD.cutIn.show(),
@@ -52,19 +47,14 @@ export function wingDozerContinuousAttack(
   )
     .chain(delay(800))
     .chain(
-      all(
-        param.burstArmdozerHUD.cutIn.hidden(),
-        param.hudObjects.rearmostFader.opacity(0, 300),
-      ),
+      all(param.burstArmdozerHUD.cutIn.hidden(), param.hudObjects.rearmostFader.opacity(0, 300)),
     )
     .chain(delay(300))
     .chain(param.burstPlayerTD.armdozerEffects.continuousAttack.popUp())
     .chain(delay(200))
     .chain(
       all(
-        param.burstPlayerHUD.gauge.battery(
-          param.burstPlayerState.armdozer.battery,
-        ),
+        param.burstPlayerHUD.gauge.battery(param.burstPlayerState.armdozer.battery),
         param.burstPlayerTD.recoverBattery.popUp(param.burst.recoverBattery),
       ),
     )

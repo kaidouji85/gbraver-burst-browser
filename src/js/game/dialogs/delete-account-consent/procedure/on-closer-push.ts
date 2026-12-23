@@ -7,10 +7,7 @@ import { DeleteAccountConsentDialogProps } from "../props";
  * @param props ダイアログのプロパティ
  * @param action アクション
  */
-export function onCloserPush(
-  props: DeleteAccountConsentDialogProps,
-  action: PushDOM,
-): void {
+export function onCloserPush(props: DeleteAccountConsentDialogProps, action: PushDOM): void {
   props.exclusive.execute(async (): Promise<void> => {
     action.event.preventDefault();
     action.event.stopPropagation();

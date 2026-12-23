@@ -24,10 +24,7 @@ export class LeadLine {
    * @param view ビュー
    * @param gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    view: LeadLineView,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) {
+  constructor(view: LeadLineView, gameObjectAction: Observable<GameObjectAction>) {
     this.#model = initialValue();
     this.#view = view;
     this.#unsubscribers = [

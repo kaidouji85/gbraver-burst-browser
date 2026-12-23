@@ -1,8 +1,9 @@
 import * as THREE from "three";
 
-import { FADE_RENDER_ORDER } from "../../render-order";
 import type { FaderModel } from "../model/fader-model";
 import type { FaderView } from "./fader-view";
+
+import { FADE_RENDER_ORDER } from "../../render-order";
 
 /** メッシュの幅 */
 export const MESH_WIDTH = 1;

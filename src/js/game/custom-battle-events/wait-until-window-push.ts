@@ -7,9 +7,7 @@ import { CustomBattleEventProps } from "../scenes/td-scenes/battle/custom-battle
  * @param props イベントプロパティ
  * @returns 画面押下したら発火するPromise
  */
-export async function waitUntilWindowPush(
-  props: CustomBattleEventProps,
-): Promise<void> {
+export async function waitUntilWindowPush(props: CustomBattleEventProps): Promise<void> {
   const signal = props.abort.getAbortController().signal;
   await waitUntilWindowPushWithStream(props.pushWindow, { signal });
 }

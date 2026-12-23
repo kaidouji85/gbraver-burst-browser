@@ -1,10 +1,4 @@
-import {
-  Battle,
-  EMPTY_GAME_STATE,
-  GameState,
-  GameStateX,
-  PlayerId,
-} from "gbraver-burst-core";
+import { Battle, EMPTY_GAME_STATE, GameState, GameStateX, PlayerId } from "gbraver-burst-core";
 
 import { getPlayerBattleCount } from "../../../src/js/game/custom-battle-events/get-battle-count";
 
@@ -71,26 +65,14 @@ test("指定したプレイヤーの戦闘回数を正しくカウントする�
 test("ステートに戦闘があっても指定したプレイヤーのものでなければカウントされない", () => {
   expect(
     getPlayerBattleCount(
-      [
-        other,
-        other,
-        other,
-        player02Battle,
-        other,
-        other,
-        player02Battle,
-        other,
-        other,
-      ],
+      [other, other, other, player02Battle, other, other, player02Battle, other, other],
       player01,
     ),
   ).toBe(0);
 });
 
 test("ステートヒストリーにバトルがない場合は0回とみなす", () => {
-  expect(
-    getPlayerBattleCount([other, other, other, other, other], player01),
-  ).toBe(0);
+  expect(getPlayerBattleCount([other, other, other, other, other], player01)).toBe(0);
 });
 
 test("ステートヒストリーが空配列の場合は0回とみなす", () => {

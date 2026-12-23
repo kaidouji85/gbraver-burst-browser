@@ -15,8 +15,7 @@ import { rootInnerHTML, RootInnerHTMLOptions } from "../dom/root-inner-html";
 import { TutorialDescriptionDialogProps } from "../props";
 
 /** プロパティ生成オプション */
-export type TutorialDescriptionDialogPropsOptions = RootInnerHTMLOptions &
-  SEPlayerContainer;
+export type TutorialDescriptionDialogPropsOptions = RootInnerHTMLOptions & SEPlayerContainer;
 
 /**
  * チュートリアル説明ダイアログのプロパティを生成する
@@ -36,11 +35,9 @@ export const createTutorialDescriptionProps = (
   const backGround = extractBackGround(root);
 
   const pushButtonSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   const changeValueSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
 
   const exclusive = new Exclusive();
 

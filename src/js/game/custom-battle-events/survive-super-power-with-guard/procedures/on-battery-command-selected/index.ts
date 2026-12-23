@@ -15,9 +15,7 @@ import { shouldPlayUseBattleSimulator } from "./should-play-use-battle-simulator
  * @returns コマンドキャンセル情報
  */
 export async function onBatteryCommandSelected(
-  props: Readonly<
-    BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps
-  >,
+  props: Readonly<BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps>,
 ): Promise<{
   commandCanceled: CommandCanceled;
   state: SurviveSuperPowerWithGuardState;

@@ -26,10 +26,7 @@ export class ResultIndicator {
    * @param view ビュー
    * @param gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    view: ResultIndicatorView,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) {
+  constructor(view: ResultIndicatorView, gameObjectAction: Observable<GameObjectAction>) {
     this.#view = view;
     this.#model = createInitialValue();
     this.#unsubscriber = gameObjectAction.subscribe((action) => {

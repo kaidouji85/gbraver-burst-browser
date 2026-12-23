@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import { activeLeftMessageWindowWithFace } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
 import { scrollLeftMessages } from "../../scroll-messages";
@@ -27,10 +28,7 @@ const damageRaceAdvantage = async (props: CustomBattleEventProps) => {
   props.view.dom.easterEgg.show();
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [
-    [
-      "ガイ",
-      `「何？${wbr} 俺が${wbr}ダメージレースで${wbr}負けて${wbr}いるだと`,
-    ],
+    ["ガイ", `「何？${wbr} 俺が${wbr}ダメージレースで${wbr}負けて${wbr}いるだと`],
     [`少しは${wbr}本気を${wbr}出さんとな」`],
   ]);
   props.view.dom.easterEgg.hidden();

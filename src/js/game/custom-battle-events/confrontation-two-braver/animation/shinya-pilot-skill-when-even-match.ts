@@ -8,9 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const shinyaPilotSkillWhenEvenMatch = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const shinyaPilotSkillWhenEvenMatch = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
     playerPilotOnlyShout(props, "Shinya", `ここで${wbr}勝負を${wbr}かけるッス`);
   });

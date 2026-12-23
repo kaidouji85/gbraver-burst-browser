@@ -1,8 +1,5 @@
 import { parseBrowserConfig } from "../../../config/parser/browser-config";
-import {
-  loadBrowserConfig,
-  saveBrowserConfig,
-} from "../../../config/repository/local-storage";
+import { loadBrowserConfig, saveBrowserConfig } from "../../../config/repository/local-storage";
 import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { endCasualMatch } from "./end-casual-match";

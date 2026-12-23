@@ -11,9 +11,7 @@ import { onPrevButtonPush } from "./on-prev-button-push";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: PilotSelectorProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: PilotSelectorProps): Unsubscribable[] {
   return [
     ...props.pilotIcons.map((icon) =>
       icon.notifySelection().subscribe(() => {

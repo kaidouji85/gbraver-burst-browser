@@ -13,9 +13,7 @@ export type PropsCreatorOptions = {
  * @param options 生成オプション
  * @returns 生成結果
  */
-export function createGranDozerCutInProps(
-  options: PropsCreatorOptions,
-): GranDozerCutInProps {
+export function createGranDozerCutInProps(options: PropsCreatorOptions): GranDozerCutInProps {
   const { view } = options;
   return {
     model: createInitialValue(),

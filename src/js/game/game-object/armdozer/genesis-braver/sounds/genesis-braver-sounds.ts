@@ -17,13 +17,10 @@ type CreatorParams = ResourcesContainer;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createGenesisBraverSounds(
-  params: CreatorParams,
-): GenesisBraverSounds {
+export function createGenesisBraverSounds(params: CreatorParams): GenesisBraverSounds {
   const { resources } = params;
   const motor =
-    resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ?? createEmptySoundResource();
   return {
     motor,
   };

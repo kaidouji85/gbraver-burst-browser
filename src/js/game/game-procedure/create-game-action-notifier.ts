@@ -10,33 +10,23 @@ import { Online } from "../network-context/online";
  * @param props ゲームプロパティ
  * @returns バトル強制終了の通知ストリーム
  */
-const createSuddenlyBattleEnd = (
-  props: Readonly<GameProps>,
-): Observable<GameAction> =>
-  props.suddenlyBattleEnd
-    .stream()
-    .pipe(map(() => ({ type: "SuddenlyBattleEnd" })));
+const createSuddenlyBattleEnd = (props: Readonly<GameProps>): Observable<GameAction> =>
+  props.suddenlyBattleEnd.stream().pipe(map(() => ({ type: "SuddenlyBattleEnd" })));
 
 /**
  * 再戦キャンセルの通知ストリームを生成する
  * @param props ゲームプロパティ
  * @returns 再戦キャンセルの通知ストリーム
  */
-const createRematchCancelled = (
-  props: Readonly<GameProps>,
-): Observable<GameAction> =>
-  props.rematchCancelled
-    .stream()
-    .pipe(map(() => ({ type: "RematchCancelled" })));
+const createRematchCancelled = (props: Readonly<GameProps>): Observable<GameAction> =>
+  props.rematchCancelled.stream().pipe(map(() => ({ type: "RematchCancelled" })));
 
 /**
  * オンラインネットワークエラーの通知ストリームを生成する
  * @param networkContext ネットワークコンテキスト（オンライン）
  * @returns ネットワークエラーの通知ストリーム
  */
-const createOnlineNetworkError = (
-  networkContext: Online,
-): Observable<GameAction> =>
+const createOnlineNetworkError = (networkContext: Online): Observable<GameAction> =>
   networkContext.sdk
     .websocketErrorNotifier()
     .pipe(map((error) => ({ type: "NetworkError", error })));
@@ -46,21 +36,15 @@ const createOnlineNetworkError = (
  * @param networkContext ネットワークコンテキスト（オフラインLAN）
  * @returns ネットワークエラーの通知ストリーム
  */
-const createOfflineLANNetworkError = (
-  networkContext: OfflineLAN,
-): Observable<GameAction> =>
-  networkContext.sdk
-    .notifyError()
-    .pipe(map((error) => ({ type: "NetworkError", error })));
+const createOfflineLANNetworkError = (networkContext: OfflineLAN): Observable<GameAction> =>
+  networkContext.sdk.notifyError().pipe(map((error) => ({ type: "NetworkError", error })));
 
 /**
  * visibilitychangeイベントの通知ストリームを生成する
  * @returns visibilitychangeイベントの通知ストリーム
  */
 const createVisibilityChange = (): Observable<GameAction> =>
-  fromEvent(document, "visibilitychange").pipe(
-    map(() => ({ type: "VisibilityChange" })),
-  );
+  fromEvent(document, "visibilitychange").pipe(map(() => ({ type: "VisibilityChange" })));
 
 /**
  * unhandledrejectionイベント通知ストリームを生成する
@@ -76,9 +60,7 @@ const createUnhandledrejection = (): Observable<GameAction> =>
  * @param props ゲームプロパティ
  * @returns ポストバトルアクション通知ストリーム
  */
-const createPostBattleAction = (
-  props: Readonly<GameProps>,
-): Observable<GameAction> =>
+const createPostBattleAction = (props: Readonly<GameProps>): Observable<GameAction> =>
   props.postBattle.selectionCompleteNotifier().pipe(
     map((postAction) => ({
       type: "PostBattleAction",
@@ -91,17 +73,13 @@ const createPostBattleAction = (
  * @param props ゲームプロパティ
  * @returns ゲームアクション通知ストリーム
  */
-export const createGameActionNotifier = (
-  props: Readonly<GameProps>,
-): Observable<GameAction> =>
+export const createGameActionNotifier = (props: Readonly<GameProps>): Observable<GameAction> =>
   merge(
     props.gameAction.notify(),
     createPostBattleAction(props),
     createSuddenlyBattleEnd(props),
     createRematchCancelled(props),
-    props.networkContext.type === "online"
-      ? createOnlineNetworkError(props.networkContext)
-      : EMPTY,
+    props.networkContext.type === "online" ? createOnlineNetworkError(props.networkContext) : EMPTY,
     props.networkContext.type === "offline-lan"
       ? createOfflineLANNetworkError(props.networkContext)
       : EMPTY,

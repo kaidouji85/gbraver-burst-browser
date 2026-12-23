@@ -46,30 +46,19 @@ export class SimpleIndicatorView implements ResultIndicatorView {
   /** @override */
   engage(model: ResultIndicatorModel, preRender: PreRender): void {
     const target = this.#mesh.getObject3D();
-    const devicePerScale = hudScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudScale(preRender.rendererDOM, preRender.safeAreaInset);
     const safeAreaX =
-      0 < model.worldCoordinate.x
-        ? preRender.safeAreaInset.right
-        : preRender.safeAreaInset.left;
+      0 < model.worldCoordinate.x ? preRender.safeAreaInset.right : preRender.safeAreaInset.left;
     target.position.x =
       model.localCoordinate.x * devicePerScale +
       model.worldCoordinate.x *
-        (preRender.rendererDOM.clientWidth / 2 -
-          safeAreaX -
-          this.#paddingX * devicePerScale);
+        (preRender.rendererDOM.clientWidth / 2 - safeAreaX - this.#paddingX * devicePerScale);
     const safeAreaY =
-      0 < model.worldCoordinate.y
-        ? preRender.safeAreaInset.top
-        : preRender.safeAreaInset.bottom;
+      0 < model.worldCoordinate.y ? preRender.safeAreaInset.top : preRender.safeAreaInset.bottom;
     target.position.y =
       model.localCoordinate.y * devicePerScale +
       model.worldCoordinate.y *
-        (preRender.rendererDOM.clientHeight / 2 -
-          safeAreaY -
-          this.#paddingY * devicePerScale);
+        (preRender.rendererDOM.clientHeight / 2 - safeAreaY - this.#paddingY * devicePerScale);
     target.position.z = HUD_RESULT_INDICATOR_Z;
     target.scale.x = model.scale * devicePerScale;
     target.scale.y = model.scale * devicePerScale;

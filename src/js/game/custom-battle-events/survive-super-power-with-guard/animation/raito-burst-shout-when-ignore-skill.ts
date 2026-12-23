@@ -8,13 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const raitoBurstShoutWhenIgnoreSkill = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const raitoBurstShoutWhenIgnoreSkill = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Raito",
-      `あんさんの${wbr}スキルは${wbr}封じたで`,
-    );
+    enemyPilotOnlyShout(props, "Raito", `あんさんの${wbr}スキルは${wbr}封じたで`);
   });

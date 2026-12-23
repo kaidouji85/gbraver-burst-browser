@@ -52,8 +52,7 @@ export class PlayerNeoLandozerView implements NeoLandozerView {
     this.#group.position.z = model.position.z;
 
     const currentStandardMesh = this.#meshes.find(
-      (v) =>
-        v.meshType === "STANDARD" && v.animationType === model.animation.type,
+      (v) => v.meshType === "STANDARD" && v.animationType === model.animation.type,
     );
     if (currentStandardMesh) {
       currentStandardMesh.mesh.opacity(1);
@@ -66,8 +65,7 @@ export class PlayerNeoLandozerView implements NeoLandozerView {
     }
 
     const currentOutlineMesh = this.#meshes.find(
-      (v) =>
-        v.meshType === "OUTLINE" && v.animationType === model.animation.type,
+      (v) => v.meshType === "OUTLINE" && v.animationType === model.animation.type,
     );
     if (currentOutlineMesh) {
       currentOutlineMesh.mesh.opacity(model.outline.opacity);

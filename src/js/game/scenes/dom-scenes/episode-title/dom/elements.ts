@@ -15,7 +15,5 @@ export function extractStand(root: HTMLElement): HTMLImageElement {
  */
 export function extractBustShot(root: HTMLElement): HTMLImageElement {
   const foundBustShot = root.querySelector(`[data-id="bustShot"]`);
-  return foundBustShot instanceof HTMLImageElement
-    ? foundBustShot
-    : new Image();
+  return foundBustShot instanceof HTMLImageElement ? foundBustShot : new Image();
 }

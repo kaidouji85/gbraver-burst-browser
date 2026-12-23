@@ -16,15 +16,10 @@ export type Elements = {
  */
 export function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const selectedEnd = root.querySelector(`[data-id="${ids.end}"]`);
-  const end =
-    selectedEnd instanceof HTMLImageElement
-      ? selectedEnd
-      : document.createElement("img");
+  const end = selectedEnd instanceof HTMLImageElement ? selectedEnd : document.createElement("img");
   const selectedLogo = root.querySelector(`[data-id="${ids.logo}"]`);
   const logo =
-    selectedLogo instanceof HTMLImageElement
-      ? selectedLogo
-      : document.createElement("img");
+    selectedLogo instanceof HTMLImageElement ? selectedLogo : document.createElement("img");
   return {
     end,
     logo,

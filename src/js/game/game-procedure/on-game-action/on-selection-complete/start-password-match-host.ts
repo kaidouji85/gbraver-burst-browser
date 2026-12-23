@@ -13,9 +13,7 @@ import { waitUntilPasswordMatchingAsHost } from "../../wait-until-password-match
  * @returns inProgress更新結果
  */
 export const startPasswordMatchHost = async (
-  props: Readonly<
-    GameProps & { networkContext: Online; inProgress: PasswordMatchHost }
-  >,
+  props: Readonly<GameProps & { networkContext: Online; inProgress: PasswordMatchHost }>,
   action: Readonly<SelectionComplete>,
 ): Promise<InProgress> => {
   const battle = await waitUntilPasswordMatchingAsHost(props, action);

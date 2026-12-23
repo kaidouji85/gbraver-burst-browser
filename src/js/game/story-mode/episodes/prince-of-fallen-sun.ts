@@ -25,9 +25,7 @@ export const PrinceOfFallenSun: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_PRINCE_OF_FALLEN_SUN,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ??
-      Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.YUUYA) ?? Pilots[0],
   },
   npc: neoLandozerNPCForPrinceOfFallenSun(),

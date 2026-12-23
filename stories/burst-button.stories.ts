@@ -26,10 +26,7 @@ type BurstButtonGenerator = (params: BurstButtonCreatorParams) => BurstButton;
  * @param generator バーストボタン生成関数
  * @param fn バーストボタンに対する処理
  */
-const buttonStory = (
-  generator: BurstButtonGenerator,
-  fn: (burstButton: BurstButton) => void,
-) =>
+const buttonStory = (generator: BurstButtonGenerator, fn: (burstButton: BurstButton) => void) =>
   hudGameObjectStory((params) => {
     const burstButton = generator(params);
     fn(burstButton);
@@ -54,10 +51,7 @@ export const shinBraver = buttonStory(shinBraverBurstButton, operatable);
 export const neoLandozer = buttonStory(neoLandozerBurstButton, operatable);
 
 /** ライトニングドーザ */
-export const lightningDozer = buttonStory(
-  lightningDozerBurstButton,
-  operatable,
-);
+export const lightningDozer = buttonStory(lightningDozerBurstButton, operatable);
 
 /** ウィングドーザ */
 export const wingDozer = buttonStory(wingDozerBurstButton, operatable);
@@ -80,10 +74,7 @@ const canNotBurst = (burstButton: BurstButton) => {
 };
 
 /** シンブレイバー バースト不可能 */
-export const canNotBurstShinBraver = buttonStory(
-  shinBraverBurstButton,
-  canNotBurst,
-);
+export const canNotBurstShinBraver = buttonStory(shinBraverBurstButton, canNotBurst);
 
 /**
  * 操作不可能

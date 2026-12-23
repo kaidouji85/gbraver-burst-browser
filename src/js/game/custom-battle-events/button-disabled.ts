@@ -14,9 +14,7 @@ type OperableButton = {
  * @param props イベントプロパティ
  * @returns 設定対象ボタン
  */
-function getOperableButtons(
-  props: Readonly<CustomBattleEventProps>,
-): OperableButton[] {
+function getOperableButtons(props: Readonly<CustomBattleEventProps>): OperableButton[] {
   const { view } = props;
   return [
     view.hud.gameObjects.batterySelector,
@@ -32,9 +30,7 @@ function getOperableButtons(
  * 全てのボタンを操作不可能にする
  * @param props カスタムイベントプロパティ
  */
-export function disabledAllButtons(
-  props: Readonly<CustomBattleEventProps>,
-): void {
+export function disabledAllButtons(props: Readonly<CustomBattleEventProps>): void {
   getOperableButtons(props).forEach((button) => {
     button.disabled(true);
   });
@@ -44,9 +40,7 @@ export function disabledAllButtons(
  * 全てのボタンを操作可能にする
  * @param props カスタムイベントプロパティ
  */
-export function enabledAllButtons(
-  props: Readonly<CustomBattleEventProps>,
-): void {
+export function enabledAllButtons(props: Readonly<CustomBattleEventProps>): void {
   getOperableButtons(props).forEach((button) => {
     button.disabled(false);
   });

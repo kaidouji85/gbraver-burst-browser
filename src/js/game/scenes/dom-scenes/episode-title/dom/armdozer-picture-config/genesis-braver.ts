@@ -10,15 +10,11 @@ import { ArmdozerPictureConfig } from "./armdozer-picture-config";
  */
 export const genesisBraver = (resources: Resources): ArmdozerPictureConfig => ({
   stand: {
-    path:
-      resources.paths.find((v) => v.id === PathIds.GENESIS_BRAVER_STAND)
-        ?.path ?? "",
+    path: resources.paths.find((v) => v.id === PathIds.GENESIS_BRAVER_STAND)?.path ?? "",
     className: `${ROOT_CLASS}__genesis-braver-stand`,
   },
   bustShot: {
-    path:
-      resources.paths.find((v) => v.id === PathIds.GENESIS_BRAVER_BUST_SHOT)
-        ?.path ?? "",
+    path: resources.paths.find((v) => v.id === PathIds.GENESIS_BRAVER_BUST_SHOT)?.path ?? "",
     className: `${ROOT_CLASS}__genesis-braver-bust-shot`,
   },
 });

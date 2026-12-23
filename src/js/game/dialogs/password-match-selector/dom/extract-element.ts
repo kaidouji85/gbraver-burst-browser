@@ -32,9 +32,7 @@ export const extractHost = (root: HTMLElement): HTMLButtonElement => {
  * @returns 抽出結果
  */
 export const extractGuest = (root: HTMLElement): HTMLButtonElement => {
-  const foundGuestButton = root.querySelector(
-    `[data-id="password-match-guest"]`,
-  );
+  const foundGuestButton = root.querySelector(`[data-id="password-match-guest"]`);
   return foundGuestButton instanceof HTMLButtonElement
     ? foundGuestButton
     : document.createElement("button");

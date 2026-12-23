@@ -9,9 +9,7 @@ import { waitUntilSharedResourcesLoaded } from "../../wait-until-shared-resource
  * ネット対戦開始（オフラインLAN）
  * @param props ゲームプロパティ
  */
-export async function startOfflineLANNetBattle(
-  props: GameProps,
-): Promise<void> {
+export async function startOfflineLANNetBattle(props: GameProps): Promise<void> {
   props.domDialogBinder.hidden();
   await waitUntilSharedResourcesLoaded(props);
 
@@ -22,11 +20,7 @@ export async function startOfflineLANNetBattle(
   await props.fader.fadeOut();
   const config = loadBrowserConfig();
   await Promise.race([
-    bindPlayerSelectAccordingToConfig(
-      props,
-      config.playerSelectorType,
-      "ネット対戦",
-    ),
+    bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "ネット対戦"),
     waitTime(MAX_LOADING_TIME),
   ]);
   await props.fader.fadeIn();

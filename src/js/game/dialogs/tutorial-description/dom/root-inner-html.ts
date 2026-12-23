@@ -14,8 +14,7 @@ export type RootInnerHTMLOptions = ResourcesContainer;
  */
 export function rootInnerHTML(options: RootInnerHTMLOptions): string {
   const { resources } = options;
-  const closerPath =
-    resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
   return Mustache.render(template, {
     ROOT,
     closerPath,

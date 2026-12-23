@@ -61,9 +61,7 @@ function toCutInHUDPos(
 export function armdozerCutInTracking(params: TrackingParams): void {
   const { td, hud, rendererDOM } = params;
   td.armdozers.forEach((tdArmdozer) => {
-    const hudArmdozer = hud.armdozers.find(
-      (a) => a.playerId === tdArmdozer.playerId,
-    );
+    const hudArmdozer = hud.armdozers.find((a) => a.playerId === tdArmdozer.playerId);
     if (!hudArmdozer) {
       return;
     }
@@ -73,11 +71,7 @@ export function armdozerCutInTracking(params: TrackingParams): void {
       return;
     }
 
-    const hudCoordinate = toCutInHUDPos(
-      td.camera.getCamera(),
-      rendererDOM,
-      tdArmdozer.sprite(),
-    );
+    const hudCoordinate = toCutInHUDPos(td.camera.getCamera(), rendererDOM, tdArmdozer.sprite());
     cutIn.tracking(hudCoordinate);
   });
 }

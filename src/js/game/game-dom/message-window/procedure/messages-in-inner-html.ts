@@ -5,9 +5,6 @@ import { MessageWindowProps } from "../props";
  * @param props コンポネントプロパティ
  * @param innerHTML 指定するHTML
  */
-export function messagesInInnerHtml(
-  props: Readonly<MessageWindowProps>,
-  innerHTML: string,
-) {
+export function messagesInInnerHtml(props: Readonly<MessageWindowProps>, innerHTML: string) {
   props.messages.innerHTML = innerHTML;
 }

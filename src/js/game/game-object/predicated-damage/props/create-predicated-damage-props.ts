@@ -9,12 +9,11 @@ import {
 import { PredicatedDamageProps } from "./predicated-damage-props";
 
 /** 生成パラメータ */
-export type PredicatedDamagePropsCreatorParams =
-  PredicatedDamageViewConstructParams &
-    SEPlayerContainer & {
-      /** バトルシミュレーターアイコンの位置 */
-      battleSimulatorIconPosition: BattleSimulatorIconPosition;
-    };
+export type PredicatedDamagePropsCreatorParams = PredicatedDamageViewConstructParams &
+  SEPlayerContainer & {
+    /** バトルシミュレーターアイコンの位置 */
+    battleSimulatorIconPosition: BattleSimulatorIconPosition;
+  };
 
 /**
  * PredicatedDamagePropsを生成する

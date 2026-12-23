@@ -11,10 +11,7 @@ import { BattleHamburgerMenuProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onBackgroundPush(
-  props: BattleHamburgerMenuProps,
-  action: PushDOM,
-) {
+export function onBackgroundPush(props: BattleHamburgerMenuProps, action: PushDOM) {
   action.event.preventDefault();
   action.event.stopPropagation();
 

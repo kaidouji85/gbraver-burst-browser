@@ -47,11 +47,8 @@ export class PlayerYuuyaView implements YuuyaView {
 
   /** @override */
   engage(model: YuuyaModel, preRender: PreRender): void {
-    const scale =
-      hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
-    const x =
-      preRender.rendererDOM.clientWidth / 2 +
-      (model.position.x - PADDING_RIGHT) * scale;
+    const scale = hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
+    const x = preRender.rendererDOM.clientWidth / 2 + (model.position.x - PADDING_RIGHT) * scale;
     const y = -PADDING_TOP * scale;
     this.#mesh.getObject3D().scale.set(scale, scale, scale);
     this.#mesh.getObject3D().position.set(x, y, HUD_CUT_IN_Z);

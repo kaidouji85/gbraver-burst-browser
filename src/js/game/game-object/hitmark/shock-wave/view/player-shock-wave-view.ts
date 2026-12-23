@@ -2,13 +2,11 @@ import * as R from "ramda";
 import * as THREE from "three";
 
 import type { Resources } from "../../../../../resource";
-import type {
-  ShockWaveLineModel,
-  ShockWaveModel,
-} from "../model/shock-wave-model";
+import type { ShockWaveLineModel, ShockWaveModel } from "../model/shock-wave-model";
+import type { ShockWaveView } from "./shock-wave-view";
+
 import { ShockWaveLineView } from "./shock-wave-line-view";
 import { ShockWaveRingView } from "./shock-wave-ring-view";
-import type { ShockWaveView } from "./shock-wave-view";
 
 /**
  * プレイヤーの衝撃波ビュー
@@ -45,11 +43,7 @@ export class PlayerShockWaveView implements ShockWaveView {
    * @param model モデル
    */
   engage(model: ShockWaveModel): void {
-    this.#group.position.set(
-      model.position.x,
-      model.position.y,
-      model.position.z,
-    );
+    this.#group.position.set(model.position.x, model.position.y, model.position.z);
     this.#group.scale.set(1, 1, 1);
     this.#ring.engage(model.ring);
 

@@ -74,11 +74,9 @@ export function createNetBattleSelectrProps(
     privateMatchHostButton: elements.privateMatchHostButton,
     privateMatchGuestButton: elements.privateMatchGuestButton,
     pushButton:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
     valueChange:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
     casualMatchSelection: new Subject(),
     privateMatchHostSelection: new Subject(),
     privateMatchGuestSelection: new Subject(),

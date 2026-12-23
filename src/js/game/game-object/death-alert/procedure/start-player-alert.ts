@@ -10,10 +10,7 @@ import { DeathAlertProps } from "../props/death-alert-props";
  * @param props プロパティ
  * @param duration ビネット表示にかかる時間（ミリ秒）
  */
-export const startPlayerAlert = (
-  props: DeathAlertProps,
-  duration: number,
-): void => {
+export const startPlayerAlert = (props: DeathAlertProps, duration: number): void => {
   if (props.isPlaying) {
     return;
   }

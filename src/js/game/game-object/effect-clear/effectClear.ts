@@ -6,15 +6,11 @@ import { PreRender } from "../../game-loop/pre-render";
 import { GameObjectActionContainer } from "../action/game-object-action-container";
 import { hidden } from "./animation/hidden";
 import { show } from "./animation/show";
-import {
-  createEffectClearProps,
-  PropsCreatorOptions,
-} from "./props/create-effect-clear-props";
+import { createEffectClearProps, PropsCreatorOptions } from "./props/create-effect-clear-props";
 import { EffectClearProps } from "./props/effect-clear-props";
 
 /** コンストラクタのオプション */
-export type EffectClearOptions = PropsCreatorOptions &
-  GameObjectActionContainer;
+export type EffectClearOptions = PropsCreatorOptions & GameObjectActionContainer;
 
 /** 効果消去 */
 export class EffectClear {

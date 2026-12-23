@@ -4,9 +4,6 @@
  * @param battery 現在バッテリー値
  * @returns 輝度
  */
-export function getBatteryGaugeUnitBrightness(
-  gaugeUnitValue: number,
-  battery: number,
-): number {
+export function getBatteryGaugeUnitBrightness(gaugeUnitValue: number, battery: number): number {
   return gaugeUnitValue <= battery ? 1 : 0;
 }

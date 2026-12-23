@@ -8,9 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const raitoSecondAttackShout = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const raitoSecondAttackShout = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
     enemyPilotOnlyShout(props, "Raito", `ここで${wbr}賭けに${wbr}出るで`);
   });

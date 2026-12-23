@@ -37,10 +37,7 @@ export class PlayerGaugeView implements GaugeView {
     this.#group = new THREE.Group();
     this.#group.scale.set(BASE_SCALE, BASE_SCALE, BASE_SCALE);
 
-    const hpFrameTexture = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.PLAYER_HP_GAUGE,
-    ).texture;
+    const hpFrameTexture = findTextureOrThrow(resources, TEXTURE_IDS.PLAYER_HP_GAUGE).texture;
     this.#hpFrame = new HorizontalAnimationMesh({
       width: 1024,
       height: 1024,
@@ -94,10 +91,7 @@ export class PlayerGaugeView implements GaugeView {
 
   /** @override */
   engage(model: GaugeModel, preRender: PreRender): void {
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     this.#hpBar.setValue(model.hp / model.maxHp);
     this.#hpNumber.setValue(model.hp);
     this.#maxHpNumber.setValue(model.maxHp);
@@ -108,11 +102,9 @@ export class PlayerGaugeView implements GaugeView {
       BASE_SCALE * devicePerScale,
       BASE_SCALE * devicePerScale,
     );
-    const minY =
-      preRender.rendererDOM.clientHeight / 2 - MIN_PADDING_TOP * devicePerScale;
+    const minY = preRender.rendererDOM.clientHeight / 2 - MIN_PADDING_TOP * devicePerScale;
     const safeAreaY =
-      preRender.rendererDOM.clientHeight / 2 -
-      preRender.safeAreaInset.top * devicePerScale;
+      preRender.rendererDOM.clientHeight / 2 - preRender.safeAreaInset.top * devicePerScale;
     this.#group.position.x = model.tracking.x;
     this.#group.position.y = Math.min(minY, safeAreaY, model.tracking.y);
     this.#group.quaternion.copy(preRender.camera.quaternion);

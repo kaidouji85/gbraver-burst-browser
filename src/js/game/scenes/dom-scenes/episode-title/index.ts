@@ -1,5 +1,6 @@
 import type { DOMScene } from "../dom-scene";
 import type { CreatePropsParams, EpisodeTitleProps } from "./props";
+
 import { createEpisodeTitleProps } from "./props";
 
 /** エピソードタイトル画面パラメータ */
@@ -33,9 +34,6 @@ export class EpisodeTitle implements DOMScene {
    * @returns 待機結果
    */
   async waitUntilLoaded(): Promise<void> {
-    await Promise.all([
-      this.#props.isStandLoaded,
-      this.#props.isBustShotLoaded,
-    ]);
+    await Promise.all([this.#props.isStandLoaded, this.#props.isBustShotLoaded]);
   }
 }

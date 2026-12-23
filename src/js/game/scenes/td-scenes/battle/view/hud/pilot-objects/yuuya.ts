@@ -1,10 +1,7 @@
 import { PlayerId } from "gbraver-burst-core";
 import * as THREE from "three";
 
-import {
-  enemyYuuyaCutIn,
-  playerYuuyaCutIn,
-} from "../../../../../../game-object/cut-in/yuuya";
+import { enemyYuuyaCutIn, playerYuuyaCutIn } from "../../../../../../game-object/cut-in/yuuya";
 import { YuuyaCutIn } from "../../../../../../game-object/cut-in/yuuya/yuuya";
 import { HUDLayerObjectCreatorParams } from "../creator-params";
 import { HUDPilotObjects } from "./hud-pilot-objects";

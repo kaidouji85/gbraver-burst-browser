@@ -1,8 +1,4 @@
-import {
-  EMPTY_ARMDOZER_STATE,
-  EMPTY_PLAYER_STATE,
-  PlayerState,
-} from "gbraver-burst-core";
+import { EMPTY_ARMDOZER_STATE, EMPTY_PLAYER_STATE, PlayerState } from "gbraver-burst-core";
 
 import { canBeatDown } from "../../../src/js/game/npc/can-beat-down";
 

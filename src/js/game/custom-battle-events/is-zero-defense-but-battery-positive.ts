@@ -27,20 +27,12 @@ export function isZeroDefenseButBatteryPositive(
  * @param props イベントプロパティ
  * @returns 判定結果、trueでバッテリーが残っているのに0防御した
  */
-export function isZeroDefenseButBatteryPositiveFromLastState(
-  props: LastStateEventProps,
-): boolean {
+export function isZeroDefenseButBatteryPositiveFromLastState(props: LastStateEventProps): boolean {
   const isGameOver = props.update.some(
     (s) => s.effect.name === "GameEnd" && s.effect.result.type === "GameOver",
   );
-  const batteryDeclaration = props.update.find(
-    (s) => s.effect.name === "BatteryDeclaration",
-  );
-  if (
-    isGameOver &&
-    batteryDeclaration &&
-    batteryDeclaration.effect.name === "BatteryDeclaration"
-  ) {
+  const batteryDeclaration = props.update.find((s) => s.effect.name === "BatteryDeclaration");
+  if (isGameOver && batteryDeclaration && batteryDeclaration.effect.name === "BatteryDeclaration") {
     return isZeroDefenseButBatteryPositive({
       ...batteryDeclaration,
       effect: batteryDeclaration.effect,

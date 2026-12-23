@@ -1,5 +1,6 @@
-import { PushDOM } from "../../../../../../dom/push-dom";
 import type { ConfigChangedDialogProps } from "../props";
+
+import { PushDOM } from "../../../../../../dom/push-dom";
 
 /**
  * 背景を押した時の処理
@@ -7,10 +8,7 @@ import type { ConfigChangedDialogProps } from "../props";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onBackGroundPush(
-  props: ConfigChangedDialogProps,
-  action: Readonly<PushDOM>,
-): void {
+export function onBackGroundPush(props: ConfigChangedDialogProps, action: Readonly<PushDOM>): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

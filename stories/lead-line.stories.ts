@@ -55,11 +55,7 @@ const leadLineStory = (generator: Generator, fn: Fn) =>
 const blueLine: Generator = (gameObjectAction) => {
   const color = 0x0000ff;
   const view = new LeadLineView(color, 40, 1);
-  return [
-    new LeadLine(view, gameObjectAction),
-    circle(5, color),
-    circle(5, color),
-  ];
+  return [new LeadLine(view, gameObjectAction), circle(5, color), circle(5, color)];
 };
 
 /** 右上 */

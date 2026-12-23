@@ -21,10 +21,7 @@ export async function recommendZeroAttack(
   });
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
-    [
-      "ツバサ",
-      `「あの図体${wbr}での${wbr}攻撃 まともに${wbr}くらえば${wbr}即死だ`,
-    ],
+    ["ツバサ", `「あの図体${wbr}での${wbr}攻撃 まともに${wbr}くらえば${wbr}即死だ`],
     [
       `ここは${wbr}${highlight("0攻撃")}${wbr}して 次のターンの${wbr}${highlight(`防御バッテリーを${wbr}確保`)}${wbr}しよう」`,
     ],

@@ -32,11 +32,7 @@ export async function onPrivateMatchHostStart(options: Options): Promise<void> {
   await props.fader.fadeOut();
   const config = loadBrowserConfig();
   await Promise.race([
-    bindPlayerSelectAccordingToConfig(
-      props,
-      config.playerSelectorType,
-      "👑ルーム作成",
-    ),
+    bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "👑ルーム作成"),
     waitTime(MAX_LOADING_TIME),
   ]);
   await props.fader.fadeIn();

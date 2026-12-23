@@ -2,6 +2,7 @@ import { Observable, Unsubscribable } from "rxjs";
 
 import type { LoadingActions } from "../../../../resource/loading/loading-actions";
 import type { DOMScene } from "../dom-scene";
+
 import { bindEventListeners } from "./procedures/bind-event-listeners";
 import { createLoadingProps } from "./procedures/create-loading-props";
 import { engageCompletedRate } from "./procedures/engage-completed-rate";

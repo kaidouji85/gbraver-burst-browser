@@ -8,10 +8,7 @@ import { getEffectOverView } from "../../../game-description/effect-overview";
 import { pilotSkillDetail } from "../../../game-description/pilot-skill-detail";
 import { getArmdozerStandPathId } from "../../../path/armdozer-stand-path";
 import { getPilotSkillCutinPathId } from "../../../path/pilot-skill-cutin-path";
-import {
-  ARMDOZER_POWER_VALUE,
-  ARMDOZER_POWER_VALUE_BUFFED,
-} from "./class-name";
+import { ARMDOZER_POWER_VALUE, ARMDOZER_POWER_VALUE_BUFFED } from "./class-name";
 import template from "./root-inner-html.mustache?raw";
 
 /** オプション */
@@ -58,16 +55,12 @@ export function rootInnerHTML(options: RootInnerHTMLOptions): string {
       hasSeparator: index < effects.length - 1,
     }));
 
-  const closerPath =
-    resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
   const armdozerIconPathId = getArmdozerStandPathId(armdozer.id);
-  const armdozerIconPath =
-    resources.paths.find((p) => p.id === armdozerIconPathId)?.path ?? "";
+  const armdozerIconPath = resources.paths.find((p) => p.id === armdozerIconPathId)?.path ?? "";
   const pilotIconPathId = getPilotSkillCutinPathId(pilot.id);
-  const pilotIconPath =
-    resources.paths.find((p) => p.id === pilotIconPathId)?.path ?? "";
-  const batteryIconPath =
-    resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
+  const pilotIconPath = resources.paths.find((p) => p.id === pilotIconPathId)?.path ?? "";
+  const batteryIconPath = resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
 
   return Mustache.render(template, {
     isEnemy,

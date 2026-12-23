@@ -7,14 +7,8 @@ import { PilotButtonProps } from "../props";
  * @param props コンポネントプロパティ
  * @param config 反映させる設定
  */
-export function engage(
-  props: Readonly<PilotButtonProps>,
-  config: PilotButtonConfig,
-): void {
-  props.root.className = [
-    PILOT,
-    config.canPilotSkill ? PILOT_ENABLED : PILOT_DISABLED,
-  ].join(" ");
+export function engage(props: Readonly<PilotButtonProps>, config: PilotButtonConfig): void {
+  props.root.className = [PILOT, config.canPilotSkill ? PILOT_ENABLED : PILOT_DISABLED].join(" ");
   props.root.disabled = !config.canPilotSkill;
   props.root.innerText = config.canPilotSkill ? "パイロット(p)" : "";
 }

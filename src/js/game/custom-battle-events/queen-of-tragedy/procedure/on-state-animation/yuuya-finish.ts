@@ -7,17 +7,14 @@ import { yuuyaFinishShout } from "../../animation/yuuya-finish-shout";
 import { QueenOfTragedyProps } from "../../props";
 
 /** ユウヤ トドメの一撃 */
-export const yuuyaFinish: ConditionalAnimation<
-  CustomStateAnimationProps & QueenOfTragedyProps
-> = (props) => {
+export const yuuyaFinish: ConditionalAnimation<CustomStateAnimationProps & QueenOfTragedyProps> = (
+  props,
+) => {
   let result: Animate | null = null;
 
   const { stateHistory, currentState, playerId } = props;
   const { effect } = currentState;
-  const hasPlayerDeliveredFinishBlow = hasDeliveredFinishBlow(
-    stateHistory,
-    playerId,
-  );
+  const hasPlayerDeliveredFinishBlow = hasDeliveredFinishBlow(stateHistory, playerId);
 
   if (
     effect.name === "BatteryDeclaration" &&

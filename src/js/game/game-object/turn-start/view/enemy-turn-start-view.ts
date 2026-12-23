@@ -20,10 +20,7 @@ export class EnemyTurnStartView implements TurnStartView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const enemyTurn = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.ENEMY_TURN,
-    ).texture;
+    const enemyTurn = findTextureOrThrow(resources, TEXTURE_IDS.ENEMY_TURN).texture;
     this.#mesh = new HorizontalAnimationMesh({
       texture: enemyTurn,
       maxAnimation: 1,
@@ -54,10 +51,7 @@ export class EnemyTurnStartView implements TurnStartView {
    */
   engage(model: TurnStartModel, preRender: PreRender): void {
     const target = this.#mesh.getObject3D();
-    const devicePerScale = hudScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudScale(preRender.rendererDOM, preRender.safeAreaInset);
     target.position.x =
       -preRender.rendererDOM.clientWidth / 2 +
       preRender.safeAreaInset.left +

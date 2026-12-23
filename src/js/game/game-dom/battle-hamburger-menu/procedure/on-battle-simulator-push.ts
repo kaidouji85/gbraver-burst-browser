@@ -7,10 +7,7 @@ import { BattleHamburgerMenuProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onBattleSimulatorPush(
-  props: BattleHamburgerMenuProps,
-  action: PushDOM,
-): void {
+export function onBattleSimulatorPush(props: BattleHamburgerMenuProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

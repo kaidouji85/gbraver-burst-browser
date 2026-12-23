@@ -9,9 +9,7 @@ import { invisibleAllMessageWindows } from "../../invisible-all-message-windows"
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export function afterStateAnimation(
-  props: Readonly<CustomStateAnimationProps>,
-): Animate {
+export function afterStateAnimation(props: Readonly<CustomStateAnimationProps>): Animate {
   if (props.currentState.effect.name === "PilotSkillEffect") {
     return onStart(() => {
       invisibleAllMessageWindows(props);

@@ -8,10 +8,7 @@ import { Resources } from "..";
  * @param options.loaded 読みこまれたリソース
  * @returns マージ結果
  */
-export function mergeResources(options: {
-  resources: Resources;
-  loaded: Resources;
-}): Resources {
+export function mergeResources(options: { resources: Resources; loaded: Resources }): Resources {
   const { resources, loaded } = options;
   return {
     rootPath: resources.rootPath,

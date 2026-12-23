@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params パラメータ
  * @returns 生成結果
  */
-export function createYuuyaCutInProps(
-  params: PropsCreatorParams,
-): YuuyaCutInProps {
+export function createYuuyaCutInProps(params: PropsCreatorParams): YuuyaCutInProps {
   const { resources } = params;
   return {
     ...params,

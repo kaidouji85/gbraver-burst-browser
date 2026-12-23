@@ -43,9 +43,8 @@ export class BatteryMeter {
     this.#group = new THREE.Group();
 
     const disk =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_METER,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_METER)?.image ??
+      new Image();
     this.#disk = new SimpleImageMesh({
       canvasSize: 1024,
       meshSize: 1024,
@@ -54,10 +53,7 @@ export class BatteryMeter {
     });
     this.#group.add(this.#disk.getObject3D());
 
-    const disk4 = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_METER_4,
-    ).texture;
+    const disk4 = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_METER_4).texture;
     this.#disk4 = new HorizontalAnimationMesh({
       texture: disk4,
       width: 1024,
@@ -66,10 +62,7 @@ export class BatteryMeter {
     });
     this.#group.add(this.#disk4.getObject3D());
 
-    const disk8 = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_METER_8,
-    ).texture;
+    const disk8 = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_METER_8).texture;
     this.#disk8 = new HorizontalAnimationMesh({
       texture: disk8,
       width: 1024,
@@ -84,15 +77,13 @@ export class BatteryMeter {
     this.#disActiveNumbers.forEach((v) => this.#group.add(v.getObject3D()));
 
     this.#numbers = R.times(R.identity, MAX_VALUE + 1).map(
-      (value: number) =>
-        new BatteryNumber({ resources, gameObjectAction, value }),
+      (value: number) => new BatteryNumber({ resources, gameObjectAction, value }),
     );
     this.#numbers.forEach((v) => this.#group.add(v.getObject3D()));
 
     const needle =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_NEEDLE,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_NEEDLE)?.image ??
+      new Image();
     this.#needle = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -133,9 +124,7 @@ export class BatteryMeter {
     this.#disk.setOpacity(diskOpacity);
     this.#needle.setOpacity(model.opacity);
     this.#numbers.forEach((numberMesh) => numberMesh.update(model));
-    this.#disActiveNumbers.forEach((disActiveNumberMesh) =>
-      disActiveNumberMesh.update(model),
-    );
+    this.#disActiveNumbers.forEach((disActiveNumberMesh) => disActiveNumberMesh.update(model));
   }
 
   /**

@@ -20,8 +20,6 @@ type CreatorParams = ResourcesContainer;
 export function createWingDozerSounds(params: CreatorParams): WingDozerSounds {
   const { resources } = params;
   return {
-    motor:
-      resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ??
-      createEmptySoundResource(),
+    motor: resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ?? createEmptySoundResource(),
   };
 }

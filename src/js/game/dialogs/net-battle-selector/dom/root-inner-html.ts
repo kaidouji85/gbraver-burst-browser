@@ -13,14 +13,11 @@ import template from "./root-inner-html.mustache?raw";
  * @returns 生成結果
  */
 export function rootInnerHTML(resources: Resources, ids: DataIDs): string {
-  const closerPath =
-    resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
-  const casualMatchDescription =
-    "すべてのプレイヤーでランダムマッチをおこないます";
+  const closerPath = resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
+  const casualMatchDescription = "すべてのプレイヤーでランダムマッチをおこないます";
   const privateMatchHostDescription =
     "プライベートマッチを開催します、ルームIDをゲストに共有してください";
-  const privateMatchGuestDescription =
-    "ホストから共有されたルームIDを入力して、対戦を開始します";
+  const privateMatchGuestDescription = "ホストから共有されたルームIDを入力して、対戦を開始します";
   return Mustache.render(template, {
     ROOT_CLASS,
     ids,

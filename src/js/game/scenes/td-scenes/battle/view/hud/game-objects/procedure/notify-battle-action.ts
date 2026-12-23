@@ -8,17 +8,11 @@ import { HUDGameObjectsProps } from "../props";
  * @param props プロパティ
  * @returns 通知ストリーム
  */
-export function notifyBattleAction(
-  props: HUDGameObjectsProps,
-): Observable<BattleSceneAction> {
+export function notifyBattleAction(props: HUDGameObjectsProps): Observable<BattleSceneAction> {
   const { batterySelector, burstButton, pilotButton, timeScaleButton } = props;
   return merge(
-    batterySelector
-      .notifyBatteryPlus()
-      .pipe(map(() => ({ type: "plusBattery" }) as const)),
-    batterySelector
-      .notifyBatteryMinus()
-      .pipe(map(() => ({ type: "minusBattery" }) as const)),
+    batterySelector.notifyBatteryPlus().pipe(map(() => ({ type: "plusBattery" }) as const)),
+    batterySelector.notifyBatteryMinus().pipe(map(() => ({ type: "minusBattery" }) as const)),
     batterySelector
       .notifyNumberPushed()
       .pipe(map((value) => ({ type: "batteryNumberPushed", value }) as const)),
@@ -32,16 +26,10 @@ export function notifyBattleAction(
           }) as const,
       ),
     ),
-    burstButton
-      .notifyPressed()
-      .pipe(map((event) => ({ type: "doBurst", event }) as const)),
-    pilotButton
-      .notifyPressed()
-      .pipe(map((event) => ({ type: "doPilotSkill", event }) as const)),
+    burstButton.notifyPressed().pipe(map((event) => ({ type: "doBurst", event }) as const)),
+    pilotButton.notifyPressed().pipe(map((event) => ({ type: "doPilotSkill", event }) as const)),
     timeScaleButton
       .notifyToggled()
-      .pipe(
-        map((timeScale) => ({ type: "toggleTimeScale", timeScale }) as const),
-      ),
+      .pipe(map((timeScale) => ({ type: "toggleTimeScale", timeScale }) as const)),
   );
 }

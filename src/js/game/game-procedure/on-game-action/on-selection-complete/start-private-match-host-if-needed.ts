@@ -31,18 +31,12 @@ export async function startPrivateMatchHostIfNeeded(
   action: Readonly<SelectionComplete>,
 ): Promise<Ret> {
   const { networkContext } = props;
-  if (
-    props.inProgress.type !== "PrivateMatchHost" ||
-    networkContext.type !== "online"
-  ) {
+  if (props.inProgress.type !== "PrivateMatchHost" || networkContext.type !== "online") {
     return { isStarted: false };
   }
 
   await disconnectAll(props);
-  const battle = await waitUntilPrivateMatchingAsHost(
-    { ...props, networkContext },
-    action,
-  );
+  const battle = await waitUntilPrivateMatchingAsHost({ ...props, networkContext }, action);
   await startNetworkBattle(props, battle, "プライベートマッチ");
   return {
     isStarted: true,

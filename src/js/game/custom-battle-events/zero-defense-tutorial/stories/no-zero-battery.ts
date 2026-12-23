@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import { activeRightMessageWindowWithFace } from "../../active-message-window";
 import {
   invisibleAllMessageWindows,
@@ -25,9 +26,7 @@ export const noZeroBattery = async (props: CustomBattleEventProps) => {
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const cancelZeroBatteryDefense = async (
-  props: CustomBattleEventProps,
-) => {
+export const cancelZeroBatteryDefense = async (props: CustomBattleEventProps) => {
   await noZeroBattery(props);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
@@ -43,17 +42,12 @@ export const cancelZeroBatteryDefense = async (
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const doBurstBecauseZeroBattery = async (
-  props: CustomBattleEventProps,
-) => {
+export const doBurstBecauseZeroBattery = async (props: CustomBattleEventProps) => {
   await noZeroBattery(props);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`,
-    ],
+    ["シンヤ", `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`],
   ]);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");
@@ -70,17 +64,12 @@ export const doBurstBecauseZeroBattery = async (
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const doPilotSkillBecauseZeroBattery = async (
-  props: CustomBattleEventProps,
-) => {
+export const doPilotSkillBecauseZeroBattery = async (props: CustomBattleEventProps) => {
   await noZeroBattery(props);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`,
-    ],
+    ["シンヤ", `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`],
   ]);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");
@@ -98,10 +87,7 @@ export const doPilotSkillBecauseZeroBattery = async (
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
-    [
-      "ツバサ",
-      `「君の${wbr}パイロットスキルでは${wbr} バッテリーを${wbr}少しだけ${wbr}回復できる`,
-    ],
+    ["ツバサ", `「君の${wbr}パイロットスキルでは${wbr} バッテリーを${wbr}少しだけ${wbr}回復できる`],
     [`それで${wbr}急場を${wbr}凌ぐんだ」`],
   ]);
   await refreshConversation(props, 100);
@@ -112,17 +98,12 @@ export const doPilotSkillBecauseZeroBattery = async (
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const zeroBatteryDefenseBecauseNoBatteryRecover = async (
-  props: CustomBattleEventProps,
-) => {
+export const zeroBatteryDefenseBecauseNoBatteryRecover = async (props: CustomBattleEventProps) => {
   await noZeroBattery(props);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`,
-    ],
+    ["シンヤ", `「でも${wbr}ツバサ先輩${wbr} 俺の${wbr}バッテリーは${wbr}もう${wbr}0ッスよ」`],
   ]);
   await refreshConversation(props, 100);
   activeRightMessageWindowWithFace(props, "Tsubasa");

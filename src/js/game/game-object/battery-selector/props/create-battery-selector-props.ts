@@ -7,17 +7,14 @@ import { BatterySelectorView, BatterySelectorViewOptions } from "../view";
 import { BatterySelectorProps } from "./battery-selector-props";
 
 /** バッテリーセレクタプロパティ生成オプション */
-export type PropsCreatorOptions = BatterySelectorViewOptions &
-  SEPlayerContainer;
+export type PropsCreatorOptions = BatterySelectorViewOptions & SEPlayerContainer;
 
 /**
  * バッテリーセレクタプロパティを生成する
  * @param options オプション
  * @returns バッテリーセレクタプロパティ
  */
-export function createBatterySelectorProps(
-  options: PropsCreatorOptions,
-): BatterySelectorProps {
+export function createBatterySelectorProps(options: PropsCreatorOptions): BatterySelectorProps {
   return {
     ...options,
     model: initialValue(),

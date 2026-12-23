@@ -13,9 +13,7 @@ export type PropsCreatorParams = {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createBatteryCorrectProps(
-  params: PropsCreatorParams,
-): BatteryCorrectProps {
+export function createBatteryCorrectProps(params: PropsCreatorParams): BatteryCorrectProps {
   const { view } = params;
   return {
     model: initialValue(),

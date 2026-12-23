@@ -10,9 +10,7 @@ import { gotoNPCBattleStage } from "./goto-npc-battle-stage";
  * @returns 処理が完了したら発火するPromise
  */
 export async function retryEpisode(
-  props: Readonly<
-    GameProps & { inProgress: Story & { story: PlayingEpisode } }
-  >,
+  props: Readonly<GameProps & { inProgress: Story & { story: PlayingEpisode } }>,
 ): Promise<void> {
   const episode = props.inProgress.story.episode;
   await startEpisode({ props, episode, isRetry: true });
@@ -33,19 +31,13 @@ export async function retry(options: {
 }) {
   const { props } = options;
   const { inProgress } = props;
-  if (
-    inProgress.type === "NPCBattle" &&
-    inProgress.npcBattle.type === "PlayingNPCBattle"
-  ) {
+  if (inProgress.type === "NPCBattle" && inProgress.npcBattle.type === "PlayingNPCBattle") {
     const { npcBattle } = inProgress;
     await gotoNPCBattleStage({
       ...props,
       inProgress: { ...inProgress, npcBattle },
     });
-  } else if (
-    inProgress.type === "Story" &&
-    inProgress.story.type === "PlayingEpisode"
-  ) {
+  } else if (inProgress.type === "Story" && inProgress.story.type === "PlayingEpisode") {
     const { story } = inProgress;
     await retryEpisode({ ...props, inProgress: { ...inProgress, story } });
   }

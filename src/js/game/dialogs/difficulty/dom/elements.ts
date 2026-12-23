@@ -6,10 +6,7 @@ import type { DataIDs } from "./data-ids";
  * @param id  抽出要素のdata-id
  * @returns 抽出結果、見つからない場合は新規作成したdiv要素を返す
  */
-const extractHTMLElementByDataID = (
-  root: HTMLElement,
-  id: string,
-): HTMLElement =>
+const extractHTMLElementByDataID = (root: HTMLElement, id: string): HTMLElement =>
   root.querySelector(`[data-id="${id}"]`) ?? document.createElement("div");
 
 /**

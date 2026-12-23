@@ -6,12 +6,7 @@ import { domPushStream, PushDOM } from "../../../../dom/push-dom";
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { getArmdozerIconPathId } from "../../../path/armdozer-icon-path";
-import {
-  ARMDOZER_ICON,
-  ARMDOZER_ICON_CHECKED,
-  ARMDOZER_IMAGE,
-  CHECK_MARK,
-} from "./class-name";
+import { ARMDOZER_ICON, ARMDOZER_ICON_CHECKED, ARMDOZER_IMAGE, CHECK_MARK } from "./class-name";
 
 /** アームドーザアイコン */
 export type ArmdozerIcon = {
@@ -71,15 +66,13 @@ class ArmdozerIconImpl implements ArmdozerIcon {
     this.root.className = ARMDOZER_ICON;
 
     const armdozerImagePath =
-      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))
-        ?.path ?? "";
+      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))?.path ?? "";
     const armdozerImage = document.createElement("img");
     armdozerImage.className = ARMDOZER_IMAGE;
     armdozerImage.src = armdozerImagePath;
     this.root.appendChild(armdozerImage);
 
-    const checkMarkPath =
-      resources.paths.find((p) => p.id === PathIds.CHECK)?.path ?? "";
+    const checkMarkPath = resources.paths.find((p) => p.id === PathIds.CHECK)?.path ?? "";
     const checkMark = document.createElement("img");
     checkMark.className = CHECK_MARK;
     checkMark.src = checkMarkPath;
@@ -114,6 +107,5 @@ class ArmdozerIconImpl implements ArmdozerIcon {
  * @param options オプション
  * @returns アームドーザアイコン
  */
-export const createArmdozerIcon = (
-  options: ArmdozerIconOptions,
-): ArmdozerIcon => new ArmdozerIconImpl(options);
+export const createArmdozerIcon = (options: ArmdozerIconOptions): ArmdozerIcon =>
+  new ArmdozerIconImpl(options);

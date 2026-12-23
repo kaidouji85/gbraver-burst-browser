@@ -147,14 +147,8 @@ const animateArmdozerPair = async (
  */
 export async function startTitleBackgroundLoop(props: Readonly<TitleProps>) {
   const { armdozerImages, abort } = props;
-  const {
-    genesisBraver,
-    shinBraver,
-    granDozer,
-    wingDozer,
-    neoLandozer,
-    lightningDozer,
-  } = armdozerImages;
+  const { genesisBraver, shinBraver, granDozer, wingDozer, neoLandozer, lightningDozer } =
+    armdozerImages;
   const { signal } = abort.getAbortController();
   while (true) {
     await animateArmdozerPair({

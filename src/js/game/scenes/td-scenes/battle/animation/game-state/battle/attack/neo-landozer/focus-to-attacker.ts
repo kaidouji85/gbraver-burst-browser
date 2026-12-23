@@ -9,15 +9,9 @@ import { TDCamera } from "../../../../../../../../game-object/camera/td";
  * @param attacker アタッカーのスプライト
  * @returns アニメーション
  */
-export function focusToAttacker(
-  camera: TDCamera,
-  attacker: NeoLandozer,
-): Animate {
+export function focusToAttacker(camera: TDCamera, attacker: NeoLandozer): Animate {
   const duration = 400;
   const x = attacker.getObject3D().position.x * 0.6;
   const z = "-30";
-  return all(
-    camera.move({ x, z }, duration),
-    camera.lookAt({ x, z }, duration),
-  );
+  return all(camera.move({ x, z }, duration), camera.lookAt({ x, z }, duration));
 }

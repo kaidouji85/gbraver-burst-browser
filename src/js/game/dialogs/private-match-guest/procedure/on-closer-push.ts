@@ -7,10 +7,7 @@ import { PrivateMatchGuestDialogProps } from "../props";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onCloserPush(
-  props: PrivateMatchGuestDialogProps,
-  action: PushDOM,
-): void {
+export function onCloserPush(props: PrivateMatchGuestDialogProps, action: PushDOM): void {
   action.event.stopPropagation();
   action.event.preventDefault();
   props.exclusive.execute(async () => {

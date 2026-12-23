@@ -1,8 +1,9 @@
 import type { GameEnd, GameOver } from "gbraver-burst-core";
 
 import type { LastStateEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
-import { BurstTutorialProps } from "../props";
 import type { BurstTutorialState } from "../state";
+
+import { BurstTutorialProps } from "../props";
 import { playerLose } from "../stories/player-lose";
 import { playerWin } from "../stories/player-win";
 

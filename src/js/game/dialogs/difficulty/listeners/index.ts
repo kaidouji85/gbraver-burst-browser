@@ -1,7 +1,8 @@
 import { Unsubscribable } from "rxjs";
 
-import { domPushStream } from "../../../../dom/push-dom";
 import type { DifficultyDialogProps } from "../props";
+
+import { domPushStream } from "../../../../dom/push-dom";
 import { onBackGroundPush } from "./on-back-ground-push";
 import { onCloserPush } from "./on-closer-push";
 import { onEasyPush } from "./on-easy-push";
@@ -15,9 +16,7 @@ import { onVeryHardPush } from "./on-very-hard-push";
  * @param props ダイアログプロパティ
  * @returns バインドしたイベントリスナのアンサブスクライバ
  */
-export function bindEventListeners(
-  props: DifficultyDialogProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: DifficultyDialogProps): Unsubscribable[] {
   return [
     domPushStream(props.backGround).subscribe((action) => {
       onBackGroundPush(props, action);

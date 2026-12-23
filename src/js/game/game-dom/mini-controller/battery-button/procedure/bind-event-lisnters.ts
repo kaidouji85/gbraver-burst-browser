@@ -9,9 +9,7 @@ import { onBatteryPush } from "./on-battery-push";
  * @param props 画面プロパティ
  * @returns バインドしたイベントリスナのアンサブスクライバ
  */
-export function bindEventListeners(
-  props: BatteryButtonProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: BatteryButtonProps): Unsubscribable[] {
   return [
     // accesskeyの挙動でボタンを押させるために、clickイベントを仕込む
     domClickStream(props.root).subscribe((action) => {

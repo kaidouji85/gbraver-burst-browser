@@ -5,9 +5,7 @@ import { CustomStateAnimationProps } from "../../../../scenes/td-scenes/battle/c
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「tsubasaDefenseTurnBurst」
  */
-export function isTsubasaDefenseTurnBurst(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isTsubasaDefenseTurnBurst(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, player, enemy } = props;
   return (
     currentState.effect.name === "BurstEffect" &&

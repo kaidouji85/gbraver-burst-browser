@@ -56,21 +56,16 @@ export function createTitleProps(params: CreateTitlePropsParams): TitleProps {
   const avatar = extractAvatar(root);
 
   const isAvatarLoaded =
-    params.account.type === "LoggedInAccount"
-      ? waitElementLoaded(avatar)
-      : Promise.resolve();
-  avatar.src =
-    params.account.type === "LoggedInAccount" ? params.account.pictureURL : "";
+    params.account.type === "LoggedInAccount" ? waitElementLoaded(avatar) : Promise.resolve();
+  avatar.src = params.account.type === "LoggedInAccount" ? params.account.pictureURL : "";
 
   const logo = extractLogo(root);
   const isLogoLoaded = waitElementLoaded(logo);
-  logo.src =
-    params.resources.paths.find((v) => v.id === PathIds.LOGO)?.path ?? "";
+  logo.src = params.resources.paths.find((v) => v.id === PathIds.LOGO)?.path ?? "";
 
   const helpIcon = extractHelpIcon(root);
   const isHelpIconLoaded = waitElementLoaded(helpIcon);
-  helpIcon.src =
-    params.resources.paths.find((v) => v.id === PathIds.HELP_ICON)?.path ?? "";
+  helpIcon.src = params.resources.paths.find((v) => v.id === PathIds.HELP_ICON)?.path ?? "";
 
   const genesisBraver = extractGenesisBraver(root);
   const isGenesisBraverLoaded = waitElementLoaded(genesisBraver);
@@ -91,14 +86,10 @@ export function createTitleProps(params: CreateTitlePropsParams): TitleProps {
   const isLightningDozerLoaded = waitElementLoaded(lightningDozer);
 
   const termsOfServiceLinkIcon = extractTermsOfServiceLinkIcon(root);
-  const isTermsOfServiceLinkIconLoaded = waitElementLoaded(
-    termsOfServiceLinkIcon,
-  );
+  const isTermsOfServiceLinkIconLoaded = waitElementLoaded(termsOfServiceLinkIcon);
 
   const privacyPolicyLinkIcon = extractPrivacyPolicyLinkIcon(root);
-  const isPrivacyPolicyLinkIconLoaded = waitElementLoaded(
-    privacyPolicyLinkIcon,
-  );
+  const isPrivacyPolicyLinkIconLoaded = waitElementLoaded(privacyPolicyLinkIcon);
 
   const isImgLoaded = Promise.all([
     isLogoLoaded,

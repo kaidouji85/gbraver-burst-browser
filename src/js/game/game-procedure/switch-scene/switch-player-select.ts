@@ -14,9 +14,7 @@ export const switchPlayerSelect = (props: GameProps, scene: PlayerSelect) =>
     ...props,
     scene,
     unsubscribers: props.gameAction.connect([
-      scene
-        .notifySelectCompletion()
-        .pipe(map((a) => ({ ...a, type: "SelectionComplete" }))),
+      scene.notifySelectCompletion().pipe(map((a) => ({ ...a, type: "SelectionComplete" }))),
       scene.notifyPrev().pipe(map(() => ({ type: "SelectionCancel" }))),
     ]),
   });

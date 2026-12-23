@@ -10,15 +10,11 @@ import { ArmdozerPictureConfig } from "./armdozer-picture-config";
  */
 export const wingDozer = (resources: Resources): ArmdozerPictureConfig => ({
   stand: {
-    path:
-      resources.paths.find((v) => v.id === PathIds.WING_DOZER_STAND)?.path ??
-      "",
+    path: resources.paths.find((v) => v.id === PathIds.WING_DOZER_STAND)?.path ?? "",
     className: `${ROOT_CLASS}__wing-dozer-stand`,
   },
   bustShot: {
-    path:
-      resources.paths.find((v) => v.id === PathIds.WING_DOZER_BUST_SHOT)
-        ?.path ?? "",
+    path: resources.paths.find((v) => v.id === PathIds.WING_DOZER_BUST_SHOT)?.path ?? "",
     className: `${ROOT_CLASS}__wing-dozer-bust-shot`,
   },
 });

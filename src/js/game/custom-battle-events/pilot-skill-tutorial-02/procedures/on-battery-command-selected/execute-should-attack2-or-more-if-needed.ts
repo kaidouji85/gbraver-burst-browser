@@ -21,11 +21,7 @@ export async function executeShouldAttack2OrMoreIfNeeded(
 
   const correctPower = totalCorrectPower(player.armdozer.effects);
   const turn = turnCount(props.stateHistory);
-  if (
-    0 < correctPower &&
-    turn === 2 &&
-    !props.eventState.isShouldAttack2OrMoreComplete
-  ) {
+  if (0 < correctPower && turn === 2 && !props.eventState.isShouldAttack2OrMoreComplete) {
     await shouldAttack2OrMore(props);
     return true;
   }

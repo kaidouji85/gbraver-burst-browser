@@ -1,11 +1,6 @@
 import Mustache from "mustache";
 
-import {
-  ARMDOZER_UNSELECTED,
-  OK_BUTTON_DISABLED,
-  PILOT_UNSELECTED,
-  ROOT,
-} from "./class-name";
+import { ARMDOZER_UNSELECTED, OK_BUTTON_DISABLED, PILOT_UNSELECTED, ROOT } from "./class-name";
 import template from "./root-inner-html.mustache?raw";
 
 /**

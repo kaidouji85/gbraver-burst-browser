@@ -29,9 +29,7 @@ export type HUDLayerPropsCreatorParams = BattleViewCreatorParams & {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createHUDLayerProps(
-  params: HUDLayerPropsCreatorParams,
-): HUDLayerProps {
+export function createHUDLayerProps(params: HUDLayerPropsCreatorParams): HUDLayerProps {
   const { renderer, update, preRender, resize } = params;
   const scene = new THREE.Scene();
   const camera = new PlainHUDCamera(resize);
@@ -47,10 +45,7 @@ export function createHUDLayerProps(
     scene.add(object);
   });
 
-  const players = [
-    playerHUDObjects(creatorParams),
-    enemyHUDObjects(creatorParams),
-  ];
+  const players = [playerHUDObjects(creatorParams), enemyHUDObjects(creatorParams)];
   players
     .map((v) => v.getObject3Ds())
     .flat()
@@ -58,10 +53,7 @@ export function createHUDLayerProps(
       scene.add(v);
     });
 
-  const armdozers = [
-    playerArmdozerHUD(creatorParams),
-    enemyArmdozerHUD(creatorParams),
-  ];
+  const armdozers = [playerArmdozerHUD(creatorParams), enemyArmdozerHUD(creatorParams)];
   armdozers
     .map((v) => v.getObject3Ds())
     .flat()
@@ -69,10 +61,7 @@ export function createHUDLayerProps(
       scene.add(v);
     });
 
-  const pilots = [
-    playerHUDPilotObjects(creatorParams),
-    enemyHUDPilotObjects(creatorParams),
-  ];
+  const pilots = [playerHUDPilotObjects(creatorParams), enemyHUDPilotObjects(creatorParams)];
   pilots
     .map((v) => v.getObject3Ds())
     .flat()

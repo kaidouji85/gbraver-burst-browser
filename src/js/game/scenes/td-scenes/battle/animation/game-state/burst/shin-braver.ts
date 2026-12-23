@@ -27,10 +27,7 @@ function focusToBurstPlayer(param: ShinBraverBurst<Burst>) {
   const duration = 500;
   const x = param.burstArmdozerTD.shinBraver.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -50,17 +47,12 @@ function recoverBattery(param: ShinBraverBurst<RecoverBattery>): Animate {
   )
     .chain(delay(800))
     .chain(
-      all(
-        param.hudObjects.rearmostFader.opacity(0, 300),
-        param.burstArmdozerHUD.cutIn.hidden(),
-      ),
+      all(param.hudObjects.rearmostFader.opacity(0, 300), param.burstArmdozerHUD.cutIn.hidden()),
     )
     .chain(delay(300))
     .chain(
       all(
-        param.burstPlayerHUD.gauge.battery(
-          param.burstPlayerState.armdozer.battery,
-        ),
+        param.burstPlayerHUD.gauge.battery(param.burstPlayerState.armdozer.battery),
         param.burstPlayerTD.recoverBattery.popUp(param.burst.recoverBattery),
       ),
     )

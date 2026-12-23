@@ -1,14 +1,15 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { GameObjectAction } from "../action/game-object-action";
+import type { TurnStartModel } from "./model/turn-start-model";
+import type { TurnStartView } from "./view/turn-start-view";
+
+import { Animate } from "../../../animation/animate";
 import { hidden } from "./animation/hidden";
 import { show } from "./animation/show";
 import { createInitialValue } from "./model/initial-value";
-import type { TurnStartModel } from "./model/turn-start-model";
-import type { TurnStartView } from "./view/turn-start-view";
 
 /**
  * ターンスタート
@@ -23,10 +24,7 @@ export class TurnStart {
    * @param view ビュー
    * @param gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    view: TurnStartView,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) {
+  constructor(view: TurnStartView, gameObjectAction: Observable<GameObjectAction>) {
     this.#model = createInitialValue();
     this.#view = view;
     this.#unsubscriber = gameObjectAction.subscribe((action) => {

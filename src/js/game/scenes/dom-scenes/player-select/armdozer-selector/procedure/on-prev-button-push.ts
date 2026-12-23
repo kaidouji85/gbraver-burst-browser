@@ -7,10 +7,7 @@ import { ArmdozerSelectorProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onPrevButtonPush(
-  props: Readonly<ArmdozerSelectorProps>,
-  action: PushDOM,
-): void {
+export function onPrevButtonPush(props: Readonly<ArmdozerSelectorProps>, action: PushDOM): void {
   props.exclusive.execute(async (): Promise<void> => {
     action.event.preventDefault();
     props.se.play(props.changeValueSound);

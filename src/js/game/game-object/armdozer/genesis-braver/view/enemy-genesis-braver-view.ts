@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../../resource";
 import type { GenesisBraverModel } from "../model/genesis-braver-model";
+
 import { PlayerGenesisBraverView } from "./player-genesis-braver-view";
 
 /** 敵ジェネシスブレイバービュー */

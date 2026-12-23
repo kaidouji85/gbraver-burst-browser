@@ -1,7 +1,8 @@
 import { Unsubscribable } from "rxjs";
 
-import { domPushStream } from "../../../../../../dom/push-dom";
 import type { ConfigChangedDialogProps } from "../props";
+
+import { domPushStream } from "../../../../../../dom/push-dom";
 import { onAcceptPush } from "./on-accept-push";
 import { onBackGroundPush } from "./on-back-ground-push";
 import { onCloserPush } from "./on-closer-push";
@@ -13,9 +14,7 @@ import { onDiscardPush } from "./on-discard-push";
  * @param props 画面プロパティ
  * @returns バインドしたイベントリスナのアンサブスクライバ
  */
-export function bindEventListeners(
-  props: ConfigChangedDialogProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: ConfigChangedDialogProps): Unsubscribable[] {
   return [
     domPushStream(props.backGround).subscribe((action) => {
       onBackGroundPush(props, action);

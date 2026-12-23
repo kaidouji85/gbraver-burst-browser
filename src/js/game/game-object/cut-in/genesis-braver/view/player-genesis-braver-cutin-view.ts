@@ -40,9 +40,7 @@ export class PlayerGenesisBraverCutInView implements GenesisBraverCutInView {
 
   /** @override */
   engage(model: GenesisBraverCutInModel, preRender: PreRender): void {
-    const currentMesh = this.#meshes.find(
-      (v) => v.type === model.animation.type,
-    );
+    const currentMesh = this.#meshes.find((v) => v.type === model.animation.type);
     if (currentMesh) {
       currentMesh.mesh.animate(model.animation.frame);
       currentMesh.mesh.opacity(model.opacity);
@@ -54,8 +52,7 @@ export class PlayerGenesisBraverCutInView implements GenesisBraverCutInView {
         mesh.opacity(0);
       });
 
-    const scale =
-      hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
+    const scale = hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
     this.#group.position.x = model.tracking.x;
     this.#group.position.y = model.tracking.y - BASE_PADDING_TOP * scale;
     this.#group.position.z = HUD_CUT_IN_Z;

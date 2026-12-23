@@ -1,8 +1,9 @@
+import type { ReflectIndocatorModel } from "../model/reflect-indocator-model";
+
 import { Animate } from "../../../../animation/animate";
 import { delay } from "../../../../animation/delay";
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
-import type { ReflectIndocatorModel } from "../model/reflect-indocator-model";
 
 /**
  * ポップアップ

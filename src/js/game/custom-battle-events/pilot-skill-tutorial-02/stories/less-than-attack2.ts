@@ -9,15 +9,10 @@ import { scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function lessThanAttack2(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function lessThanAttack2(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeRightMessageWindowWithFace(props, "Gai");
   await scrollRightMessages(props, [
-    [
-      "ガイ",
-      `「おっと${wbr} このターンは${wbr}2攻撃${wbr}以上${wbr}するん${wbr}だったな」`,
-    ],
+    ["ガイ", `「おっと${wbr} このターンは${wbr}2攻撃${wbr}以上${wbr}するん${wbr}だったな」`],
   ]);
   invisibleAllMessageWindows(props);
 }

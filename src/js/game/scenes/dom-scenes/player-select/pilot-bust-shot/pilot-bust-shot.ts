@@ -25,8 +25,7 @@ export class PilotBustShot {
 
     this.#image = document.createElement("img");
     this.#image.src =
-      resources.paths.find((p) => p.id === getPilotSkillCutinPathId(pilotId))
-        ?.path ?? "";
+      resources.paths.find((p) => p.id === getPilotSkillCutinPathId(pilotId))?.path ?? "";
     this.#image.className = getPilotBustShotClassName(pilotId);
 
     this.#isLoaded = waitElementLoaded(this.#image);

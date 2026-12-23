@@ -11,8 +11,10 @@ import { PilotSkillAnimationParamX } from "./animation-param";
  * パイロットスキル シンヤ アニメーションパラメータ
  * @template SKILL パイロットスキル
  */
-export type ShinyaAnimationParam<SKILL extends PilotSkill> =
-  PilotSkillAnimationParamX<SKILL, ShinyaHUD>;
+export type ShinyaAnimationParam<SKILL extends PilotSkill> = PilotSkillAnimationParamX<
+  SKILL,
+  ShinyaHUD
+>;
 
 /** イン アニメーション時間 */
 const inDuration = 400;
@@ -24,9 +26,7 @@ const outDuration = 400;
  * @param param パラメータ
  * @returns アニメーション
  */
-function focusToPilotSkillPlayer(
-  param: ShinyaAnimationParam<PilotSkill>,
-): Animate {
+function focusToPilotSkillPlayer(param: ShinyaAnimationParam<PilotSkill>): Animate {
   const x = param.invokerSprite.getObject3D().position.x;
   const z = "-20";
   return all(
@@ -40,9 +40,7 @@ function focusToPilotSkillPlayer(
  * @param param パラメータ
  * @returns アニメーション
  */
-function shinyaRecoverBattery(
-  param: ShinyaAnimationParam<RecoverBatterySkill>,
-): Animate {
+function shinyaRecoverBattery(param: ShinyaAnimationParam<RecoverBatterySkill>): Animate {
   return all(
     param.pilot.cutIn.show(),
     focusToPilotSkillPlayer(param),
@@ -74,9 +72,7 @@ function shinyaRecoverBattery(
  * @param param パラメータ
  * @returns アニメーション
  */
-export function shinyaAnimation(
-  param: ShinyaAnimationParam<PilotSkill>,
-): Animate {
+export function shinyaAnimation(param: ShinyaAnimationParam<PilotSkill>): Animate {
   if (param.skill.type === "RecoverBatterySkill") {
     const skill: RecoverBatterySkill = param.skill;
     return shinyaRecoverBattery({ ...param, skill });

@@ -4,11 +4,7 @@ import { PostBattleButtonConfig } from "../../../floaters/post-battle/post-battl
 import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
-import {
-  PlayingEpisode,
-  Story,
-  StorySubFLow,
-} from "../../../in-progress/story";
+import { PlayingEpisode, Story, StorySubFLow } from "../../../in-progress/story";
 import {
   PostEpisodeButtons,
   PostEpisodeLoseButtons,
@@ -84,11 +80,7 @@ const createPostEpisodeResultWhenTutorial = (options: {
   const nextEpisode = getNextTutorial({ currentEpisode, episodes });
 
   let ret: PostEpisodeResult = { buttons: PostTutorialButtons, story };
-  if (
-    (isPlayerWon || currentEpisode.isLosingEvent) &&
-    !isFinalTutorial &&
-    nextEpisode
-  ) {
+  if ((isPlayerWon || currentEpisode.isLosingEvent) && !isFinalTutorial && nextEpisode) {
     ret = {
       buttons: PostTutorialWinButtons,
       story: { type: "GoingNextEpisode", currentEpisode, nextEpisode },
@@ -117,9 +109,7 @@ export async function endEpisode(
   }
 
   const episodes = getEpisodes(props);
-  const createResult = isTutorial
-    ? createPostEpisodeResultWhenTutorial
-    : createPostEpisodeResult;
+  const createResult = isTutorial ? createPostEpisodeResultWhenTutorial : createPostEpisodeResult;
   const { story, buttons } = createResult({
     inProgress: { ...inProgress, isTutorial, story: currentStory },
     episodes,

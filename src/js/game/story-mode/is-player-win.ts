@@ -9,13 +9,9 @@ import { Episode } from "./episode";
  * @param options.gameEnd ゲーム終了情報
  * @returns プレイヤーが勝利した場合はtrue、そうでない場合はfalse
  */
-export const isPlayerWin = (options: {
-  currentEpisode: Episode;
-  gameEnd: GameEnd;
-}) => {
+export const isPlayerWin = (options: { currentEpisode: Episode; gameEnd: GameEnd }) => {
   const { currentEpisode, gameEnd } = options;
   return (
-    gameEnd.result.type === "GameOver" &&
-    gameEnd.result.winner === currentEpisode.player.playerId
+    gameEnd.result.type === "GameOver" && gameEnd.result.winner === currentEpisode.player.playerId
   );
 };

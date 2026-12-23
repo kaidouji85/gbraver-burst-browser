@@ -8,15 +8,10 @@ import { GameProps } from "../../game-props";
  * @param props ゲームプロパティ
  * @param dialog マッチングダイアログ
  */
-export const switchMatchingDialog = (
-  props: GameProps,
-  dialog: MatchingDialog,
-) =>
+export const switchMatchingDialog = (props: GameProps, dialog: MatchingDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
-      dialog
-        .notifyMatchingCanceled()
-        .pipe(map(() => ({ type: "MatchingCanceled" }))),
+      dialog.notifyMatchingCanceled().pipe(map(() => ({ type: "MatchingCanceled" }))),
     ]),
   );

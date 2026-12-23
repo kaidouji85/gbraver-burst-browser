@@ -6,10 +6,7 @@ import { SignalContainer } from "../abort-controller/signal-container";
  * @param options オプション
  * @returns 待機Promise
  */
-export function waitTime(
-  ms: number,
-  options?: Partial<SignalContainer>,
-): Promise<void> {
+export function waitTime(ms: number, options?: Partial<SignalContainer>): Promise<void> {
   const signal = options?.signal;
   let onAbort: (() => void) | null = null;
   return new Promise<void>((resolve, reject) => {

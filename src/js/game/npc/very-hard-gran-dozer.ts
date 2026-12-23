@@ -1,10 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { findBatteryCommand } from "./find-battery-command";
 import { findBurstCommand } from "./find-burst-command";
@@ -89,28 +83,16 @@ const getDefenseRoutineCondition = (data: SimpleRoutineData) => ({
  * 防御ルーチン
  */
 const defenseRoutine: SimpleRoutine = (data) => {
-  const {
-    burst,
-    pilot,
-    battery1,
-    battery5,
-    minimumSurvivableBattery,
-    optimalDefenseBattery,
-  } = getDefenseRoutineCondition(data);
+  const { burst, pilot, battery1, battery5, minimumSurvivableBattery, optimalDefenseBattery } =
+    getDefenseRoutineCondition(data);
   let selectedCommand: Command = ZERO_BATTERY;
 
   if (burst && data.enemy.armdozer.battery <= 0) {
     selectedCommand = burst;
   } else if (burst && pilot && battery5) {
     selectedCommand = battery5;
-  } else if (
-    optimalDefenseBattery.isExist &&
-    minimumSurvivableBattery.isExist
-  ) {
-    const battery = Math.max(
-      optimalDefenseBattery.value,
-      minimumSurvivableBattery.value,
-    );
+  } else if (optimalDefenseBattery.isExist && minimumSurvivableBattery.isExist) {
+    const battery = Math.max(optimalDefenseBattery.value, minimumSurvivableBattery.value);
     selectedCommand = { type: "BATTERY_COMMAND", battery };
   } else if (minimumSurvivableBattery.isExist) {
     const battery = minimumSurvivableBattery.value;
@@ -132,8 +114,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function veryHardGranDozer(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.GRAN_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.GRAN_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.GAI) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

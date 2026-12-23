@@ -1,6 +1,7 @@
+import type { IlluminationModel } from "../model/illumination-model";
+
 import { Animate } from "../../../../animation/animate";
 import { tween } from "../../../../animation/tween";
-import type { IlluminationModel } from "../model/illumination-model";
 
 /**
  * 照明の強さを変更する
@@ -10,8 +11,5 @@ import type { IlluminationModel } from "../model/illumination-model";
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-export const intensity = (
-  model: IlluminationModel,
-  value: number,
-  duration: number,
-): Animate => tween(model, (t) => t.to({ intensity: value }, duration));
+export const intensity = (model: IlluminationModel, value: number, duration: number): Animate =>
+  tween(model, (t) => t.to({ intensity: value }, duration));

@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -13,9 +14,7 @@ import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
  */
 export async function lose(props: CustomBattleEventProps) {
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「あと${wbr}もう少しで${wbr}勝てたのに」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「あと${wbr}もう少しで${wbr}勝てたのに」`]]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
