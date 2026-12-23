@@ -38,7 +38,16 @@ module.exports = [
   },
   {
     files: ["test/**"],
-    ...vitest.configs.recommended,
-    ...vitest.configs.env,
+    plugins: {
+      vitest,
+    },
+    rules: {
+      ...vitest.configs.recommended.rules,
+    },
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals,
+      },
+    },
   },
 ];
