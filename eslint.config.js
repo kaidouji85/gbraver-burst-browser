@@ -1,8 +1,8 @@
 const globals = require("globals");
 const eslint = require("@eslint/js");
 const tseslint = require("typescript-eslint");
-const jest = require("eslint-plugin-jest");
 const simpleImportSort = require("eslint-plugin-simple-import-sort");
+const vitest = require("@vitest/eslint-plugin");
 
 module.exports = [
   eslint.configs.recommended,
@@ -38,9 +38,16 @@ module.exports = [
   },
   {
     files: ["test/**"],
-    ...jest.configs["flat/recommended"],
+    plugins: {
+      vitest,
+    },
     rules: {
-      ...jest.configs["flat/recommended"].rules,
+      ...vitest.configs.recommended.rules,
+    },
+    languageOptions: {
+      globals: {
+        ...vitest.environments.env.globals,
+      },
     },
   },
 ];
