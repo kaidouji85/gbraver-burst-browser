@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
-    exclude: [...configDefaults.exclude, "**/lib/**"],
+    exclude: [...configDefaults.exclude],
     coverage: {
       enabled: true,
       provider: "v8",
