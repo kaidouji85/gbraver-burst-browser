@@ -3,7 +3,7 @@ import Mustache from "mustache";
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../../../game-dom/message-window/dom/class-name";
-import template from "./attack-battery-caption-inner-html.mustache";
+import template from "./attack-battery-caption-inner-html.mustache?raw";
 
 /**
  * 攻撃バッテリー注釈の innerHTML を生成する

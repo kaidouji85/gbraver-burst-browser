@@ -11,7 +11,7 @@ import { ROOT_CLASS } from "./class-name";
 import { imageResolutionOptions } from "./image-resolution-options";
 import { playerPilotVisibilityOptions } from "./player-pilot-visibility-options";
 import { playerSelectorTypeItems } from "./player-selector-types";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 import { soundVolumeLabel } from "./sound-volume-label";
 import { webGLPixelRatioOptions } from "./webgl-pixel-ratio-options";
 

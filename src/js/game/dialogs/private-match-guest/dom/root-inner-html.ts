@@ -3,7 +3,7 @@ import Mustache from "mustache";
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** ルートHTML要素の生成オプション */
 export type RootHTMLOptions = ResourcesContainer & {

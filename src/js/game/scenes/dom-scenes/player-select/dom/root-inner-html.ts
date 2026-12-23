@@ -1,6 +1,6 @@
 import Mustache from "mustache";
 
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** ルート要素innerHTML生成オプション */
 export type RootInnerHTMLOptions = {

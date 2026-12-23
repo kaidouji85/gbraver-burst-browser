@@ -5,7 +5,7 @@ import {
   ImageResolutions,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./image-resolution.mustache";
+import template from "./image-resolution.mustache?raw";
 
 /** 画像解像度オプション */
 type ImageResolutionOption = {

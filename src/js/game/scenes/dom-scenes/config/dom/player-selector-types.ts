@@ -5,9 +5,9 @@ import {
   PlayerSelectorTypes,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.mustache";
-import PlayerSelectorTypeTemplate from "./player-selector-type.mustache";
-import SecretPlayerSelectorDetailTemplate from "./secret-player-selector-detail.mustache";
+import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.mustache?raw";
+import PlayerSelectorTypeTemplate from "./player-selector-type.mustache?raw";
+import SecretPlayerSelectorDetailTemplate from "./secret-player-selector-detail.mustache?raw";
 
 /** ボタン設定 */
 type ButtonConfig = {

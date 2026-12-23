@@ -4,10 +4,10 @@ import {
   BattleControllerType,
   BattleControllerTypes,
 } from "../../../td-scenes/battle/controller-type";
-import battleControllerTemplate from "./battle-controller-type.mustache";
-import bigButtonDetailTemplate from "./big-button-detail.mustache";
+import battleControllerTemplate from "./battle-controller-type.mustache?raw";
+import bigButtonDetailTemplate from "./big-button-detail.mustache?raw";
 import { ROOT_CLASS } from "./class-name";
-import miniControllerDetailTemplate from "./mini-controller-detail.mustache";
+import miniControllerDetailTemplate from "./mini-controller-detail.mustache?raw";
 
 /** accesskey参考文献URL */
 const accesskeyReference =

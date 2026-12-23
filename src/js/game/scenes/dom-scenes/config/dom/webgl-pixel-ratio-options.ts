@@ -5,7 +5,7 @@ import {
   WebGLPixelRatios,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./webgl-pixel-ratio.mustache";
+import template from "./webgl-pixel-ratio.mustache?raw";
 
 /**
  * 戦闘画面ピクセルレートのラジオボタン要素HTMLを生成する

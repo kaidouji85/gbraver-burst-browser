@@ -6,7 +6,7 @@ import {
   PILOT_UNSELECTED,
   ROOT,
 } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /**
  * ルートHTML要素のinnerHTMLを生成する

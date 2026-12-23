@@ -5,7 +5,7 @@ import {
   PlayerPilotVisibility,
 } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./player-pilot-visibility-option.mustache";
+import template from "./player-pilot-visibility-option.mustache?raw";
 
 /** 「visible」のオプション情報 */
 const visible = {

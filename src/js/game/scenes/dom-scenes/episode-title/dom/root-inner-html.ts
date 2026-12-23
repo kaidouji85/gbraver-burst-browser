@@ -5,7 +5,7 @@ import { ResourcesContainer } from "../../../../../resource";
 import { EpisodeNumber } from "../../../../story-mode/episode";
 import { createArmdozerPictureConfig } from "./armdozer-picture-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /** ルート要素innerHTMLのパラメータ */
 export type RootInnerHTMLParams = ResourcesContainer & {

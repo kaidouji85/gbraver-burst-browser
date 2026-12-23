@@ -1,7 +1,7 @@
 import Mustache from "mustache";
 
 import { BLOCK } from "./class-name";
-import template from "./root-inner-html.mustache";
+import template from "./root-inner-html.mustache?raw";
 
 /**
  * ルート要素のinnerHTML
