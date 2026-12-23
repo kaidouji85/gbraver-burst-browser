@@ -17,9 +17,6 @@ npm ci
 npm start
 ```
 
-開発サーバーでは、デスクトップ・モバイルともに `src/resources` の画像をそのまま使用します。
-モバイル向けの縮小画像は本番ビルド後に生成されます。
-
 ## storybookを動かす
 
 ```shell script
