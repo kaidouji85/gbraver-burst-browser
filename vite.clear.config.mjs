@@ -5,6 +5,7 @@ const PROJECT_ROOT = import.meta.dirname;
 /** srcの絶対パス */
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 
+/** vite設定 */
 export default {
   root: SOURCE_ROOT,
   base: "./",
