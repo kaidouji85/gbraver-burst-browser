@@ -5,6 +5,12 @@
     "node": true
   },
   "plugins": ["eslint", "typescript", "unicorn", "oxc"],
+  "rules": {
+    "oxc/erasing-op": "off"
+  },
+  "options": {
+    "maxWarnings": 0
+  },
   "overrides": [
     {
       "files": ["test/**"],
