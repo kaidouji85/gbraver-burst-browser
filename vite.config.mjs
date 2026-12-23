@@ -133,7 +133,7 @@ export default async ({ mode }) => {
     build: {
       target: "es2018",
       outDir: OUTPUT_ROOT,
-      emptyOutDir: true,
+      emptyOutDir: false,
       rollupOptions: {
         input: path.join(SOURCE_ROOT, "index.html"),
         output: {
