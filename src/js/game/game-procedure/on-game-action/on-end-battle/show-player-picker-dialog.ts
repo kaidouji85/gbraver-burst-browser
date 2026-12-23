@@ -11,10 +11,7 @@ import { switchPlayerPickerDialog } from "../../switch-dialog/switch-player-pick
  * @param action 戦闘終了アクション
  * @returns プレイヤーピッカーダイアログ
  */
-const createPlayerPickerDialog = (
-  props: Readonly<GameProps>,
-  action: Readonly<EndBattle>,
-) =>
+const createPlayerPickerDialog = (props: Readonly<GameProps>, action: Readonly<EndBattle>) =>
   new PlayerPickerDialog({
     ...props,
     initialArmdozerId: action.player.armdozerId,

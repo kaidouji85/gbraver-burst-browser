@@ -7,10 +7,7 @@ import { NetBattleSelectorDialogProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onCloserPush(
-  props: NetBattleSelectorDialogProps,
-  action: PushDOM,
-): void {
+export function onCloserPush(props: NetBattleSelectorDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

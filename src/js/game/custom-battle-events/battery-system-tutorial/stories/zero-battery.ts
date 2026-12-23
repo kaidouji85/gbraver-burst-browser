@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -67,9 +68,7 @@ export async function doBurstBecauseZeroBattery(props: CustomBattleEventProps) {
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function doPilotSkillBecauseZeroBattery(
-  props: CustomBattleEventProps,
-) {
+export async function doPilotSkillBecauseZeroBattery(props: CustomBattleEventProps) {
   await noZeroBatteryDefense(props);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
@@ -78,16 +77,9 @@ export async function doPilotSkillBecauseZeroBattery(
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「こういう時は${wbr}バーストで${wbr}バッテリーを${wbr}回復${wbr}するんだ`,
-    ],
-    [
-      `……と${wbr}言いたい${wbr}ところだが${wbr} もう${wbr}バーストは${wbr}使って${wbr}しまったか`,
-    ],
-    [
-      `ならば${wbr}最後の手段${wbr} パイロットスキルを${wbr}発動${wbr}するんだ」`,
-    ],
+    ["ツバサ", `「こういう時は${wbr}バーストで${wbr}バッテリーを${wbr}回復${wbr}するんだ`],
+    [`……と${wbr}言いたい${wbr}ところだが${wbr} もう${wbr}バーストは${wbr}使って${wbr}しまったか`],
+    [`ならば${wbr}最後の手段${wbr} パイロットスキルを${wbr}発動${wbr}するんだ」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Shinya");
@@ -109,9 +101,7 @@ export async function doPilotSkillBecauseZeroBattery(
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function zeroBatteryDefenseBecauseNoBatteryRecover(
-  props: CustomBattleEventProps,
-) {
+export async function zeroBatteryDefenseBecauseNoBatteryRecover(props: CustomBattleEventProps) {
   await noZeroBatteryDefense(props);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
@@ -120,13 +110,8 @@ export async function zeroBatteryDefenseBecauseNoBatteryRecover(
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「こういう時は${wbr}バーストで${wbr}バッテリーを${wbr}回復${wbr}するんだ`,
-    ],
-    [
-      `……と${wbr}言いたいところだが${wbr} もうバーストは${wbr}使って${wbr}しまったか`,
-    ],
+    ["ツバサ", `「こういう時は${wbr}バーストで${wbr}バッテリーを${wbr}回復${wbr}するんだ`],
+    [`……と${wbr}言いたいところだが${wbr} もうバーストは${wbr}使って${wbr}しまったか`],
     [`ならば${wbr} 最後手段の${wbr}パイロットスキル`],
     [`……も${wbr}既に${wbr}使い${wbr}果たしたか`],
   ]);
@@ -135,8 +120,6 @@ export async function zeroBatteryDefenseBecauseNoBatteryRecover(
   await scrollRightMessages(props, [["シンヤ", "「センパーイ」"]]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  await scrollLeftMessages(props, [
-    ["ツバサ", `「残念ながら${wbr}万策${wbr}尽きた」`],
-  ]);
+  await scrollLeftMessages(props, [["ツバサ", `「残念ながら${wbr}万策${wbr}尽きた」`]]);
   props.view.dom.leftMessageWindow.darken();
 }

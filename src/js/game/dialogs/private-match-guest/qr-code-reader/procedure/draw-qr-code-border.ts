@@ -21,28 +21,9 @@ function drawLine(canvas: CanvasRenderingContext2D, begin: Point, end: Point) {
  * @param canvas 描画先のキャンバス
  * @param qrCode QRコード
  */
-export function drawQRCodeBorder(
-  canvas: CanvasRenderingContext2D,
-  qrCode: QRCode,
-) {
-  drawLine(
-    canvas,
-    qrCode.location.topLeftCorner,
-    qrCode.location.topRightCorner,
-  );
-  drawLine(
-    canvas,
-    qrCode.location.topRightCorner,
-    qrCode.location.bottomRightCorner,
-  );
-  drawLine(
-    canvas,
-    qrCode.location.bottomRightCorner,
-    qrCode.location.bottomLeftCorner,
-  );
-  drawLine(
-    canvas,
-    qrCode.location.bottomLeftCorner,
-    qrCode.location.topLeftCorner,
-  );
+export function drawQRCodeBorder(canvas: CanvasRenderingContext2D, qrCode: QRCode) {
+  drawLine(canvas, qrCode.location.topLeftCorner, qrCode.location.topRightCorner);
+  drawLine(canvas, qrCode.location.topRightCorner, qrCode.location.bottomRightCorner);
+  drawLine(canvas, qrCode.location.bottomRightCorner, qrCode.location.bottomLeftCorner);
+  drawLine(canvas, qrCode.location.bottomLeftCorner, qrCode.location.topLeftCorner);
 }

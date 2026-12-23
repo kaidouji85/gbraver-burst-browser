@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createGenesisBraverProps(
-  params: PropsCreatorParams,
-): GenesisBraverProps {
+export function createGenesisBraverProps(params: PropsCreatorParams): GenesisBraverProps {
   return {
     ...params,
     sounds: createGenesisBraverSounds(params),

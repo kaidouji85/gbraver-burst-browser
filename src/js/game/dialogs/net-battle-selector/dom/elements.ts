@@ -22,14 +22,11 @@ export type Elements = {
  */
 export function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const backGround: HTMLElement =
-    root.querySelector(`[data-id="${ids.backGround}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.backGround}"]`) ?? document.createElement("div");
   const closer: HTMLElement =
-    root.querySelector(`[data-id="${ids.closer}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.closer}"]`) ?? document.createElement("div");
   const casualMatchButton: HTMLElement =
-    root.querySelector(`[data-id="${ids.casualMatchButton}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.casualMatchButton}"]`) ?? document.createElement("div");
   const privateMatchHostButton: HTMLElement =
     root.querySelector(`[data-id="${ids.privateMatchHostButton}"]`) ??
     document.createElement("div");

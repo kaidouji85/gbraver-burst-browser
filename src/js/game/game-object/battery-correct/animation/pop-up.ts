@@ -11,10 +11,7 @@ import { BatteryCorrectAnimationProps } from "./animation-props";
  * @param value バッテリー補正の値
  * @returns アニメーション
  */
-export function popUp(
-  props: BatteryCorrectAnimationProps,
-  value: number,
-): Animate {
+export function popUp(props: BatteryCorrectAnimationProps, value: number): Animate {
   const { model } = props;
   return onStart(() => {
     model.position.y = ARMDOZER_EFFECT_STANDARD_Y + 80;

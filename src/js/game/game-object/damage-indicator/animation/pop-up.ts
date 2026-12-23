@@ -11,10 +11,7 @@ import { DamageIndicatorAnimationProps } from "./animation-props";
  * @param damage ダメージ
  * @returns アニメーション
  */
-export function popUp(
-  props: DamageIndicatorAnimationProps,
-  damage: number,
-): Animate {
+export function popUp(props: DamageIndicatorAnimationProps, damage: number): Animate {
   const { model } = props;
   return onStart(() => {
     model.opacity = 0;

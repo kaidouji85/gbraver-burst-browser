@@ -6,10 +6,7 @@ import { StageTitleProps } from "../props";
  * @param props 画面プロパティ
  * @param caption キャプション
  */
-export function setCaption(
-  props: Readonly<StageTitleProps>,
-  caption: string[],
-) {
+export function setCaption(props: Readonly<StageTitleProps>, caption: string[]) {
   props.caption.innerHTML = caption
     .map(
       (v) => `

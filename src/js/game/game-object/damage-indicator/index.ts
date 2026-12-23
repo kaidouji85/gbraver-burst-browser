@@ -2,6 +2,7 @@ import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
 import type { GameObjectAction } from "../action/game-object-action";
+
 import { DamageIndicator } from "./damage-indicator";
 import { EnemyDamageIndicatorView } from "./view/enemy-damage-indicator-view";
 import { PlayerDamageIndicatorView } from "./view/player-damage-indicator-view";
@@ -17,9 +18,7 @@ export type DamageIndicatorCreatprParams = ResourcesContainer & {
  * @param params 生成パラメータ
  * @returns ダメージインジケータ
  */
-export function playerDamageIndicator(
-  params: DamageIndicatorCreatprParams,
-): DamageIndicator {
+export function playerDamageIndicator(params: DamageIndicatorCreatprParams): DamageIndicator {
   const { resources } = params;
   const view = new PlayerDamageIndicatorView(resources);
   return new DamageIndicator({ ...params, view });
@@ -30,9 +29,7 @@ export function playerDamageIndicator(
  * @param params 生成パラメータ
  * @returns ダメージインジケータ
  */
-export function enemyDamageIndicator(
-  params: DamageIndicatorCreatprParams,
-): DamageIndicator {
+export function enemyDamageIndicator(params: DamageIndicatorCreatprParams): DamageIndicator {
   const { resources } = params;
   const view = new EnemyDamageIndicatorView(resources);
   return new DamageIndicator({ ...params, view });

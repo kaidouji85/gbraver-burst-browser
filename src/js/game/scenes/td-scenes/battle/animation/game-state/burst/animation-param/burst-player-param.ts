@@ -1,9 +1,4 @@
-import {
-  Burst,
-  BurstEffect,
-  GameStateX,
-  PlayerState,
-} from "gbraver-burst-core";
+import { Burst, BurstEffect, GameStateX, PlayerState } from "gbraver-burst-core";
 
 import { HUDArmdozerObjects } from "../../../../view/hud/armdozer-objects/hud-armdozer-objects";
 import { HUDPlayer } from "../../../../view/hud/player";
@@ -42,8 +37,7 @@ export function toBurstPlayerParam(
   gameState: GameStateX<BurstEffect>,
 ): BurstPlayerParam | null {
   const { burst, burstPlayer } = gameState.effect;
-  const findBurstPlayer = (options: { playerId: string }) =>
-    options.playerId === burstPlayer;
+  const findBurstPlayer = (options: { playerId: string }) => options.playerId === burstPlayer;
   const burstPlayerState = gameState.players.find(findBurstPlayer);
   const burstPlayerTD = props.view.td.players.find(findBurstPlayer);
   const burstPlayerHUD = props.view.hud.players.find(findBurstPlayer);

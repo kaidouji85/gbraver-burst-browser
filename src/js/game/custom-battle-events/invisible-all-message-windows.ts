@@ -6,9 +6,7 @@ import { CustomBattleEventProps } from "../scenes/td-scenes/battle/custom-battle
  *
  * @param props イベントプロパティ
  */
-export function invisibleAllMessageWindows(
-  props: CustomBattleEventProps,
-): void {
+export function invisibleAllMessageWindows(props: CustomBattleEventProps): void {
   props.view.dom.leftMessageWindow.visible(false);
   props.view.dom.rightMessageWindow.visible(false);
   props.view.dom.nearBatterySelectorMessageWindow.visible(false);
@@ -25,10 +23,7 @@ export function invisibleAllMessageWindows(
  * @param wait 待ち時間
  * @returns 仕切り直しが完了したら発火するPromise
  */
-export const refreshConversation = async (
-  props: CustomBattleEventProps,
-  wait = 200,
-) => {
+export const refreshConversation = async (props: CustomBattleEventProps, wait = 200) => {
   invisibleAllMessageWindows(props);
   const { signal } = props.abort.getAbortController();
   await waitTime(wait, { signal });

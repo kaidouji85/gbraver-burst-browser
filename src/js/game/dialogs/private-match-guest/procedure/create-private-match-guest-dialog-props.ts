@@ -18,10 +18,7 @@ import {
 } from "../dom/elements";
 import { RootHTMLOptions, rootInnerHtml } from "../dom/root-inner-html";
 import { PrivateMatchGuestDialogProps } from "../props";
-import {
-  PrivateMatchQRCodeReader,
-  PrivateMatchQRCodeReaderParams,
-} from "../qr-code-reader";
+import { PrivateMatchQRCodeReader, PrivateMatchQRCodeReaderParams } from "../qr-code-reader";
 
 /** PrivateMatchGuestDialogProps生成パラメータ */
 export type PropsCreatorParams = ResourcesContainer &
@@ -64,10 +61,8 @@ export function createPrivateMatchGuestDialogProps(
 
     se,
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
     pushButton:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
   };
 }

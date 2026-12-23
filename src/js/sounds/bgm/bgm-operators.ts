@@ -60,9 +60,7 @@ export const changeMasterVolume =
   (masterVolume: number) =>
   async (bgm: BGM): Promise<BGM> => {
     if (bgm.type === "NowPlayingBGM") {
-      bgm.resource.sound.volume(
-        masterVolume * bgm.gainVolume * bgm.resource.volumeScale,
-      );
+      bgm.resource.sound.volume(masterVolume * bgm.gainVolume * bgm.resource.volumeScale);
     }
 
     return {
@@ -80,9 +78,7 @@ export const changeGainVolume =
   (gainVolume: number) =>
   async (bgm: BGM): Promise<BGM> => {
     if (bgm.type === "NowPlayingBGM") {
-      bgm.resource.sound.volume(
-        bgm.masterVolume * gainVolume * bgm.resource.volumeScale,
-      );
+      bgm.resource.sound.volume(bgm.masterVolume * gainVolume * bgm.resource.volumeScale);
     }
 
     return {
@@ -105,9 +101,7 @@ export const play =
     }
     resource.sound.play();
     resource.sound.loop(true);
-    resource.sound.volume(
-      bgm.masterVolume * bgm.gainVolume * resource.volumeScale,
-    );
+    resource.sound.volume(bgm.masterVolume * bgm.gainVolume * resource.volumeScale);
     return {
       ...bgm,
       type: "NowPlayingBGM",

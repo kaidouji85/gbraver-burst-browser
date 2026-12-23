@@ -226,27 +226,21 @@ export interface CustomBattleEvent {
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onBatteryCommandSelected(
-    props: BatteryCommandSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onBatteryCommandSelected(props: BatteryCommandSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * バーストコマンド選択イベント
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * パイロットスキルコマンド選択イベント
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * バトルシミュレーターが選択された

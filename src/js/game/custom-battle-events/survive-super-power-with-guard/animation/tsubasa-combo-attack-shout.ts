@@ -8,13 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const tsubasaComboAttackShout = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const tsubasaComboAttackShout = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `私の${wbr}攻撃は まだ${wbr}終わって${wbr}いない`,
-    );
+    playerPilotOnlyShout(props, "Tsubasa", `私の${wbr}攻撃は まだ${wbr}終わって${wbr}いない`);
   });

@@ -37,8 +37,8 @@ export class StatusIconView {
     this.#group = new THREE.Group();
 
     const buttonTexture =
-      resources.textures.find((v) => v.id === TEXTURE_IDS.STATUS_ICON)
-        ?.texture ?? new THREE.Texture();
+      resources.textures.find((v) => v.id === TEXTURE_IDS.STATUS_ICON)?.texture ??
+      new THREE.Texture();
     this.#button = new HorizontalAnimationMesh({
       texture: buttonTexture,
       maxAnimation: 1,
@@ -86,10 +86,7 @@ export class StatusIconView {
    * @param preRender プリレンダー情報
    */
   engage(model: StatusIconModel, preRender: PreRender): void {
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     const scale = model.scale * devicePerScale;
 
     this.#group.scale.set(scale, scale, scale);

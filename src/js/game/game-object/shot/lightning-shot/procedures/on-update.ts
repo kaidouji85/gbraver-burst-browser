@@ -7,10 +7,7 @@ import { LightningShotProps } from "../props/lightning-shot-props";
  * @param options.props プロパティ
  * @param options.action アクション
  */
-export function onUpdate(options: {
-  props: LightningShotProps;
-  action: Update;
-}): void {
+export function onUpdate(options: { props: LightningShotProps; action: Update }): void {
   const { model, view } = options.props;
   view.engage(model);
 }

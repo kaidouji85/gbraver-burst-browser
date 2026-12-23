@@ -7,10 +7,7 @@ import { PrivateMatchQRCodeReaderProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onCloserPush(
-  props: PrivateMatchQRCodeReaderProps,
-  action: PushDOM,
-): void {
+export function onCloserPush(props: PrivateMatchQRCodeReaderProps, action: PushDOM): void {
   action.event.stopPropagation();
   action.event.preventDefault();
   props.exclusive.execute(async () => {

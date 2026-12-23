@@ -1,9 +1,10 @@
 import * as THREE from "three";
 
-import { isMouseLeftButtonPushed } from "../../../dom/mouse/mouse-left-button";
 import type { MouseRaycaster } from "../../raycaster/mouse-raycaster";
-import { createMouseRaycaster } from "../../raycaster/mouse-raycaster";
 import type { MouseMove } from "../dom-event/mouse";
+
+import { isMouseLeftButtonPushed } from "../../../dom/mouse/mouse-left-button";
+import { createMouseRaycaster } from "../../raycaster/mouse-raycaster";
 
 /** マウスムーブレイキャスター */
 export type MouseMoveRaycaster = {
@@ -23,11 +24,7 @@ export function toMouseMoveRaycaster(
   renderer: HTMLElement,
   camera: THREE.Camera,
 ): MouseMoveRaycaster {
-  const mouseRaycaster: MouseRaycaster = createMouseRaycaster(
-    origin.event,
-    renderer,
-    camera,
-  );
+  const mouseRaycaster: MouseRaycaster = createMouseRaycaster(origin.event, renderer, camera);
   const isLeftButtonClicked = isMouseLeftButtonPushed(origin.event);
   return {
     type: "mouseMoveRaycaster",

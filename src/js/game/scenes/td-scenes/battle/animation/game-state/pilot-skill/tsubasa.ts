@@ -11,8 +11,10 @@ import { PilotSkillAnimationParamX } from "./animation-param";
  * パイロットスキル ツバサ アニメーションパラメータ
  * @template SKILL パイロットスキル
  */
-export type TsubasaAnimationParam<SKILL extends PilotSkill> =
-  PilotSkillAnimationParamX<SKILL, TsubasaHUD>;
+export type TsubasaAnimationParam<SKILL extends PilotSkill> = PilotSkillAnimationParamX<
+  SKILL,
+  TsubasaHUD
+>;
 
 /** イン アニメーション時間 */
 const inDuration = 400;
@@ -24,9 +26,7 @@ const outDuration = 400;
  * @param param パラメータ
  * @returns アニメーション
  */
-function focusToPilotSkillPlayer(
-  param: TsubasaAnimationParam<PilotSkill>,
-): Animate {
+function focusToPilotSkillPlayer(param: TsubasaAnimationParam<PilotSkill>): Animate {
   const x = param.invokerSprite.getObject3D().position.x;
   const z = "-20";
   return all(
@@ -40,9 +40,7 @@ function focusToPilotSkillPlayer(
  * @param param パラメータ
  * @returns アニメーション
  */
-function tsubasaBatteryEnhancement(
-  param: TsubasaAnimationParam<BatteryEnhancementSkill>,
-): Animate {
+function tsubasaBatteryEnhancement(param: TsubasaAnimationParam<BatteryEnhancementSkill>): Animate {
   return all(
     param.pilot.cutIn.show(),
     focusToPilotSkillPlayer(param),
@@ -69,9 +67,7 @@ function tsubasaBatteryEnhancement(
  * @param param パラメータ
  * @returns アニメーション
  */
-export function tsubasaAnimation(
-  param: TsubasaAnimationParam<PilotSkill>,
-): Animate {
+export function tsubasaAnimation(param: TsubasaAnimationParam<PilotSkill>): Animate {
   if (param.skill.type === "BatteryEnhancementSkill") {
     const skill: BatteryEnhancementSkill = param.skill;
     return tsubasaBatteryEnhancement({ ...param, skill });

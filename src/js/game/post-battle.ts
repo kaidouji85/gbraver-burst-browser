@@ -1,8 +1,7 @@
 import { ArmdozerId, PilotId } from "gbraver-burst-core";
 
 /** 戦闘終了後の挙動の一覧 */
-export type PostBattle =
-  GotoTitle | NextStage | GotoEpisodeSelect | Retry | Rematch | GotoEnding;
+export type PostBattle = GotoTitle | NextStage | GotoEpisodeSelect | Retry | Rematch | GotoEnding;
 
 /** タイトルへ */
 export type GotoTitle = {

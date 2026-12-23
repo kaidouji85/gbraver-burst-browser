@@ -5,7 +5,6 @@ import { yuuyaBurstShout } from "../../animation/yuuya-burst-shout";
 import { QueenOfTragedyProps } from "../../props";
 
 /** ユウヤ バースト */
-export const yuuyaBurst: ConditionalAnimation<
-  CustomStateAnimationProps & QueenOfTragedyProps
-> = (props) =>
-  isPlayerBurstActivatedFromCurrentState(props) ? yuuyaBurstShout(props) : null;
+export const yuuyaBurst: ConditionalAnimation<CustomStateAnimationProps & QueenOfTragedyProps> = (
+  props,
+) => (isPlayerBurstActivatedFromCurrentState(props) ? yuuyaBurstShout(props) : null);

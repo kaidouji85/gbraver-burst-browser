@@ -27,9 +27,7 @@ export type CreatePlayerSelectPropsParams = ResourcesContainer &
  * @param params パラメータ
  * @returns 生成結果
  */
-export function createPlayerSelectProps(
-  params: CreatePlayerSelectPropsParams,
-): PlayerSelectProps {
+export function createPlayerSelectProps(params: CreatePlayerSelectPropsParams): PlayerSelectProps {
   const { resources, armdozerIds, pilotIds } = params;
   const armdozerId = ArmdozerIds.SHIN_BRAVER;
   const pilotId = PilotIds.SHINYA;
@@ -43,17 +41,9 @@ export function createPlayerSelectProps(
   const working = extractWorking(root);
   const selector = extractSelector(root);
 
-  const armdozerBustShot = new ArmdozerBustShotContainer(
-    resources,
-    armdozerIds,
-    armdozerId,
-  );
+  const armdozerBustShot = new ArmdozerBustShotContainer(resources, armdozerIds, armdozerId);
   working.appendChild(armdozerBustShot.getRootHTMLElement());
-  const pilotBustShot = new PilotBustShotContainer(
-    resources,
-    pilotIds,
-    pilotId,
-  );
+  const pilotBustShot = new PilotBustShotContainer(resources, pilotIds, pilotId);
   pilotBustShot.hidden();
   working.appendChild(pilotBustShot.getRootHTMLElement());
 

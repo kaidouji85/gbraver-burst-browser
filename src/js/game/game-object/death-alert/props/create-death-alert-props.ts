@@ -7,17 +7,14 @@ import { createDeathAlertSounds } from "../sounds/create-death-alert-sounds";
 import { DeathAlertView } from "../view/death-alert-view";
 
 /** プロパティ生成オプション */
-export type DeathAlertPropsCreatorOptions = SEPlayerContainer &
-  ResourcesContainer;
+export type DeathAlertPropsCreatorOptions = SEPlayerContainer & ResourcesContainer;
 
 /**
  * プロパティを生成する
  * @param options オプション
  * @returns プロパティ
  */
-export const createDeathAlertProps = (
-  options: DeathAlertPropsCreatorOptions,
-) => {
+export const createDeathAlertProps = (options: DeathAlertPropsCreatorOptions) => {
   const { se } = options;
   const model = createInitialValue();
   const view = new DeathAlertView(options);

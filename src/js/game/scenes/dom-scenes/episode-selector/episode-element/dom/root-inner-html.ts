@@ -13,8 +13,7 @@ import template from "./root-inner-html.mustache?raw";
  * @returns innerHTML
  */
 export function rootInnerHTML(resources: Resources, episode: Episode): string {
-  const checkPath =
-    resources.paths.find((v) => v.id === PathIds.CHECK)?.path ?? "";
+  const checkPath = resources.paths.find((v) => v.id === PathIds.CHECK)?.path ?? "";
   return Mustache.render(template, {
     ...episode,
     BLOCK,

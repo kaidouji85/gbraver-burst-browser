@@ -1,6 +1,7 @@
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
+
 import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
 import { CanvasMesh } from "../../../../web-gl/mesh/canvas-mesh";
 import { animatedTexture } from "../../../../web-gl/texture/animation/texture-animation";
@@ -41,19 +42,13 @@ export class PlayerHpBar {
     canvas.height = BAR_CANVAS_HEIGHT;
     const context = canvas.getContext("2d") || new CanvasRenderingContext2D();
     const bar =
-      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.HP_BAR)
-        ?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.HP_BAR)?.image ?? new Image();
     const barHeight = (bar.height * BAR_WIDTH) / bar.width;
     context.drawImage(bar, 0, context.canvas.height / 2, BAR_WIDTH, barHeight);
     this.#texture = new THREE.CanvasTexture(canvas);
     animatedTexture(this.#texture, 2, 1);
     this.#texture.needsUpdate = true;
-    const geometry = new THREE.PlaneGeometry(
-      BAR_MESH_WIDTH,
-      BAR_MESH_HEIGHT,
-      1,
-      1,
-    );
+    const geometry = new THREE.PlaneGeometry(BAR_MESH_WIDTH, BAR_MESH_HEIGHT, 1, 1);
     const material = new THREE.MeshBasicMaterial({
       side: THREE.DoubleSide,
       transparent: true,
@@ -64,8 +59,8 @@ export class PlayerHpBar {
     this.#mesh.renderOrder = SPRITE_RENDER_ORDER;
     this.#group.add(this.#mesh);
     const back =
-      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.HP_BAR_BACK)
-        ?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.HP_BAR_BACK)?.image ??
+      new Image();
     this.#back = new CanvasMesh({
       canvasWidth: 512,
       canvasHeight: 512,
@@ -76,13 +71,7 @@ export class PlayerHpBar {
     this.#back.draw((context) => {
       const backWidth = 472;
       const backHeight = (back.height * backWidth) / back.width;
-      context.drawImage(
-        back,
-        0,
-        context.canvas.height / 2,
-        backWidth,
-        backHeight,
-      );
+      context.drawImage(back, 0, context.canvas.height / 2, backWidth, backHeight);
     });
     this.#back.getObject3D().position.set(BAR_MESH_HEIGHT / 2, 0, 0);
     this.#group.add(this.#back.getObject3D());

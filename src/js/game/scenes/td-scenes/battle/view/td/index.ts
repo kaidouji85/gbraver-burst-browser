@@ -1,7 +1,4 @@
-import {
-  createTDLayerProps,
-  TDLayerPropsCreatorParams,
-} from "./procedure/create-td-layer-props";
+import { createTDLayerProps, TDLayerPropsCreatorParams } from "./procedure/create-td-layer-props";
 import { destructor } from "./procedure/destructor";
 import { TDLayerProps } from "./props";
 

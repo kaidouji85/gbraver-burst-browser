@@ -8,10 +8,7 @@ import { SOUND_IDS } from "../../../../resource/sound/ids";
 import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { ROOT } from "../dom/class-name";
 import { extractBackGround, extractCloser } from "../dom/extract-element";
-import {
-  createEnemyElements,
-  createPlayerElements,
-} from "../dom/player-elements";
+import { createEnemyElements, createPlayerElements } from "../dom/player-elements";
 import { rootInnerHTML } from "../dom/root-inner-html";
 import { BattleSimulatorProps } from "../props";
 
@@ -44,8 +41,7 @@ export function createBattleSimulatorProps(
   const exclusive = new Exclusive();
 
   const changeValue =
-    resources.sounds.find((s) => s.id == SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id == SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
 
   const closeDialog = new Subject<void>();
 

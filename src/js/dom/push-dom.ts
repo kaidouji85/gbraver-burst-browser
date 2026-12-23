@@ -28,6 +28,4 @@ export const domPushStream = (dom: HTMLElement): Observable<PushDOM> =>
  * @returns ストリーム
  */
 export const domClickStream = (dom: HTMLElement): Observable<PushDOM> =>
-  fromEvent<MouseEvent>(dom, "click").pipe(
-    map((event) => ({ type: "PushDOM", event })),
-  );
+  fromEvent<MouseEvent>(dom, "click").pipe(map((event) => ({ type: "PushDOM", event })));

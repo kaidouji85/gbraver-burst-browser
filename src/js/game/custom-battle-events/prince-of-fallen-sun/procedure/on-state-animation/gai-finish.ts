@@ -7,17 +7,14 @@ import { gaiFinishShout } from "../../animation/gai-finish-shout";
 import { PrinceOfFallenSunProps } from "../../props";
 
 /** ガイ トドメの一撃 */
-export const gaiFinish: ConditionalAnimation<
-  CustomStateAnimationProps & PrinceOfFallenSunProps
-> = (props) => {
+export const gaiFinish: ConditionalAnimation<CustomStateAnimationProps & PrinceOfFallenSunProps> = (
+  props,
+) => {
   let result: Animate | null = null;
 
   const { currentState, enemyId, stateHistory } = props;
   const { effect } = currentState;
-  const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(
-    stateHistory,
-    enemyId,
-  );
+  const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(stateHistory, enemyId);
 
   if (
     hasEnemyDeliveredFinishBlow &&

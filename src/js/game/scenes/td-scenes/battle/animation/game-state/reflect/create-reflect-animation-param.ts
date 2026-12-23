@@ -15,24 +15,12 @@ export function createReflectAnimationParam(
 ): ReflectAnimationParam | null {
   const { view } = props;
   const { effect, players } = gameState;
-  const stateOfDamaged = players.find(
-    (v) => v.playerId === effect.damagedPlayer,
-  );
-  const tdArmdozerOfDamaged = view.td.armdozers.find(
-    (v) => v.playerId === effect.damagedPlayer,
-  );
-  const tdPlayerOfDamaged = view.td.players.find(
-    (v) => v.playerId === effect.damagedPlayer,
-  );
-  const hudPlayerOfDamaged = view.hud.players.find(
-    (v) => v.playerId === effect.damagedPlayer,
-  );
-  const stateOfReflecting = players.find(
-    (v) => v.playerId !== effect.damagedPlayer,
-  );
-  const hudPlayerOfReflecting = view.hud.players.find(
-    (v) => v.playerId !== effect.damagedPlayer,
-  );
+  const stateOfDamaged = players.find((v) => v.playerId === effect.damagedPlayer);
+  const tdArmdozerOfDamaged = view.td.armdozers.find((v) => v.playerId === effect.damagedPlayer);
+  const tdPlayerOfDamaged = view.td.players.find((v) => v.playerId === effect.damagedPlayer);
+  const hudPlayerOfDamaged = view.hud.players.find((v) => v.playerId === effect.damagedPlayer);
+  const stateOfReflecting = players.find((v) => v.playerId !== effect.damagedPlayer);
+  const hudPlayerOfReflecting = view.hud.players.find((v) => v.playerId !== effect.damagedPlayer);
   if (
     !stateOfDamaged ||
     !tdArmdozerOfDamaged ||

@@ -10,9 +10,7 @@ import { TDGameObjectsProps } from "../props";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createTDGameObjectProps(
-  params: TDLayerObjectCreatorParams,
-): TDGameObjectsProps {
+export function createTDGameObjectProps(params: TDLayerObjectCreatorParams): TDGameObjectsProps {
   const { resources, gameObjectAction } = params;
   return {
     stage: new ShoppingStreet(resources),

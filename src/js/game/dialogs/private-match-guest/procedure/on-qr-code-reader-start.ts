@@ -8,10 +8,7 @@ import { disableAllControllers } from "./disable-all-controllers";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onQrCodeReaderStart(
-  props: PrivateMatchGuestDialogProps,
-  action: PushDOM,
-): void {
+export function onQrCodeReaderStart(props: PrivateMatchGuestDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

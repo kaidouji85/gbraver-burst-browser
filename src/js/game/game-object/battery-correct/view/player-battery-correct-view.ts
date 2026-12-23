@@ -37,10 +37,7 @@ export class PlayerBatteryCorrectView implements BatteryCorrectView {
    */
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const batteryNumber = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_NUMBER,
-    ).texture;
+    const batteryNumber = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_NUMBER).texture;
     this.#value = new HorizontalAnimationMesh({
       texture: batteryNumber,
       maxAnimation: MAX_BATTERY_ANIMATION,
@@ -72,10 +69,7 @@ export class PlayerBatteryCorrectView implements BatteryCorrectView {
 
   /** @override */
   engage(model: BatteryCorrectModel, preRender: PreRender): void {
-    const absoluteValue = Math.min(
-      Math.abs(model.correctValue),
-      MAX_ABSOLUTE_VALUE,
-    );
+    const absoluteValue = Math.min(Math.abs(model.correctValue), MAX_ABSOLUTE_VALUE);
     const value = absoluteValue / MAX_BATTERY_ANIMATION;
     this.#value.animate(value);
     const sign = 0 <= model.correctValue ? PLUS_SIGN : MINUS_SIGN;

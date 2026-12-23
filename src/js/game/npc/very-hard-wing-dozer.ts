@@ -1,14 +1,9 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
-import { canBeatDown } from "./can-beat-down";
 import type { NPC } from "./npc";
 import type { SimpleRoutine } from "./simple-npc";
+
+import { canBeatDown } from "./can-beat-down";
 import { SimpleNPC } from "./simple-npc";
 
 /** 0バッテリー */
@@ -24,17 +19,12 @@ const ZERO_BATTERY: Command = {
 const attackRoutine: SimpleRoutine = (data) => {
   const burst = data.commands.find((v) => v.type === "BURST_COMMAND");
   const pilot = data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND");
-  const battery5 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 5,
-  );
+  const battery5 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 5);
   const allBattery = data.commands.find(
-    (v) =>
-      v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
+    (v) => v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
   );
   const allBatteryMinusOne = data.commands.find(
-    (v) =>
-      v.type === "BATTERY_COMMAND" &&
-      v.battery === data.enemy.armdozer.battery - 1,
+    (v) => v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery - 1,
   );
   const canBeatDownWithAllBattery = canBeatDown(
     data.enemy,
@@ -78,12 +68,9 @@ const attackRoutine: SimpleRoutine = (data) => {
 const defenseRoutine: SimpleRoutine = (data) => {
   const pilot = data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND");
   const burst = data.commands.find((v) => v.type === "BURST_COMMAND");
-  const battery1 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const battery1 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   const allBattery = data.commands.find(
-    (v) =>
-      v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
+    (v) => v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
   );
   const isDefeatedWithBattery1 = canBeatDown(
     data.player,
@@ -97,8 +84,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
     data.enemy,
     data.enemy.armdozer.battery,
   );
-  const isNotMaxBattery =
-    data.enemy.armdozer.battery < data.enemy.armdozer.maxBattery;
+  const isNotMaxBattery = data.enemy.armdozer.battery < data.enemy.armdozer.maxBattery;
 
   if (data.enemy.armdozer.battery === 0 && burst) {
     return burst;
@@ -133,8 +119,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function veryHardWingDozerNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

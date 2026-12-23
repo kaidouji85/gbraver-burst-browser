@@ -13,17 +13,12 @@ import { progressGame } from "../progress-game";
  * @param action アクション
  * @returns 処理が完了したら発火するPromise
  */
-export function onBurstByMiniController(
-  props: Readonly<BattleSceneProps>,
-): void {
+export function onBurstByMiniController(props: Readonly<BattleSceneProps>): void {
   props.exclusive.execute(async () => {
     const burstCommand: BurstCommand = {
       type: "BURST_COMMAND",
     };
-    const { isCommandCanceled } = await doBurstEventIfNeeded(
-      props,
-      burstCommand,
-    );
+    const { isCommandCanceled } = await doBurstEventIfNeeded(props, burstCommand);
     if (isCommandCanceled) {
       return;
     }

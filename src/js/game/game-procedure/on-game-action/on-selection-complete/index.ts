@@ -25,10 +25,7 @@ type Options = {
 export async function onSelectionComplete(options: Options): Promise<void> {
   const { props, action } = options;
   const { inProgress, networkContext } = props;
-  const isDifficultySelectionStarted = await startDifficultySelectionIfNeeded(
-    props,
-    action,
-  );
+  const isDifficultySelectionStarted = await startDifficultySelectionIfNeeded(props, action);
   if (isDifficultySelectionStarted) {
     return;
   }
@@ -51,10 +48,7 @@ export async function onSelectionComplete(options: Options): Promise<void> {
     return;
   }
 
-  if (
-    inProgress.type === "OfflineLANCasualMatch" &&
-    networkContext.type === "offline-lan"
-  ) {
+  if (inProgress.type === "OfflineLANCasualMatch" && networkContext.type === "offline-lan") {
     props.inProgress = await startOfflineLANCasualMatch(
       { ...props, inProgress, networkContext },
       action,
@@ -62,10 +56,7 @@ export async function onSelectionComplete(options: Options): Promise<void> {
     return;
   }
 
-  if (
-    inProgress.type === "PasswordMatchHost" &&
-    networkContext.type === "online"
-  ) {
+  if (inProgress.type === "PasswordMatchHost" && networkContext.type === "online") {
     props.inProgress = await startPasswordMatchHost(
       { ...props, inProgress, networkContext },
       action,
@@ -73,10 +64,7 @@ export async function onSelectionComplete(options: Options): Promise<void> {
     return;
   }
 
-  if (
-    inProgress.type === "PasswordMatchGuest" &&
-    networkContext.type === "online"
-  ) {
+  if (inProgress.type === "PasswordMatchGuest" && networkContext.type === "online") {
     props.inProgress = await startPasswordMatchGuest(
       { ...props, inProgress, networkContext },
       action,

@@ -2,10 +2,7 @@ import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
 import { Animate } from "../../../../animation/animate";
-import {
-  getViewPortHeight,
-  getViewPortWidth,
-} from "../../../../dom/view-port/view-port-size";
+import { getViewPortHeight, getViewPortWidth } from "../../../../dom/view-port/view-port-size";
 import { Resize } from "../../../../dom/window/resize";
 import { onResizePerspectiveCamera } from "../../../../web-gl/camera/resize";
 import { Update } from "../../../game-loop/update";
@@ -61,11 +58,7 @@ export class TDCamera {
    * @param easing イージング関数
    * @returns アニメーション
    */
-  lookAt(
-    position: Position,
-    duration: number,
-    easing?: (amount: number) => number,
-  ): Animate {
+  lookAt(position: Position, duration: number, easing?: (amount: number) => number): Animate {
     return lookAt(this.#model, position, duration, easing);
   }
 
@@ -76,11 +69,7 @@ export class TDCamera {
    * @param easing イージング関数
    * @returns アニメーション
    */
-  move(
-    position: Position,
-    duration: number,
-    easing?: (amount: number) => number,
-  ): Animate {
+  move(position: Position, duration: number, easing?: (amount: number) => number): Animate {
     return move(this.#model, position, duration, easing);
   }
 

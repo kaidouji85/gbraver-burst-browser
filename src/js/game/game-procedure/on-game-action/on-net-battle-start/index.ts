@@ -16,9 +16,7 @@ type OnNetBattleStartOptions = {
  * @param options オプション
  * @returns 処理が完了したら発火するPromise
  */
-export async function onNetBattleStart(
-  options: OnNetBattleStartOptions,
-): Promise<void> {
+export async function onNetBattleStart(options: OnNetBattleStartOptions): Promise<void> {
   const { props } = options;
   const { networkContext } = props;
   if (networkContext.type === "online") {

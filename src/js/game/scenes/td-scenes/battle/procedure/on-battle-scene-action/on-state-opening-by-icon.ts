@@ -7,15 +7,10 @@ import { openPlayerStatus } from "../open-player-status";
  * アイコンによりステータスを開く時の処理
  * @param props プロパティ
  */
-export function onStatusOpeningByIcon(
-  props: BattleSceneProps,
-  action: StatusOpeningByIcon,
-) {
+export function onStatusOpeningByIcon(props: BattleSceneProps, action: StatusOpeningByIcon) {
   const { playerId } = action;
   props.exclusive.execute(async () => {
-    const hudPlayer = props.view.hud.players.find(
-      (p) => p.playerId === playerId,
-    );
+    const hudPlayer = props.view.hud.players.find((p) => p.playerId === playerId);
     if (!hudPlayer) {
       return;
     }

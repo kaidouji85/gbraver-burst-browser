@@ -67,8 +67,7 @@ export async function pushBatteryAdjustButtonsSilently(
   const { interval = 200 } = options || {};
   const diff = battery - model.battery;
   const count = Math.abs(diff);
-  const pushButton = () =>
-    0 < diff ? plusButton(props, options) : minusButton(props, options);
+  const pushButton = () => (0 < diff ? plusButton(props, options) : minusButton(props, options));
   for (let i = 0; i < count; i++) {
     pushButton();
     await waitTime(interval);

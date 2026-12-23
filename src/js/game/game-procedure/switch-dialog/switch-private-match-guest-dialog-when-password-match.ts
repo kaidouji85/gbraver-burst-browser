@@ -18,8 +18,6 @@ export const switchPrivateMatchGuestDialogWhenPasswordMatch = (
       dialog
         .notifyPrivateMatchStart()
         .pipe(map((roomID) => ({ type: "PasswordMatchEntry", roomID }))),
-      dialog
-        .notifyDialogClosed()
-        .pipe(map(() => ({ type: "WithdrawPasswordMatchEntry" }))),
+      dialog.notifyDialogClosed().pipe(map(() => ({ type: "WithdrawPasswordMatchEntry" }))),
     ]),
   );

@@ -1,8 +1,5 @@
 import { delay } from "../src/js/animation/delay";
-import {
-  EnemyWingDozer,
-  PlayerWingDozer,
-} from "../src/js/game/game-object/armdozer/wing-dozer";
+import { EnemyWingDozer, PlayerWingDozer } from "../src/js/game/game-object/armdozer/wing-dozer";
 import { WingDozer } from "../src/js/game/game-object/armdozer/wing-dozer/wing-dozer";
 import { armdozerSpriteStub } from "./stub/armdozer-sprite-stub";
 
@@ -16,12 +13,9 @@ export const playerStand = armdozerSpriteStub(PlayerWingDozer, () => {
 });
 
 /** プレイヤー 立ち */
-export const playerActiveStand = armdozerSpriteStub(
-  PlayerWingDozer,
-  (sprite) => {
-    sprite.startActive().play();
-  },
-);
+export const playerActiveStand = armdozerSpriteStub(PlayerWingDozer, (sprite) => {
+  sprite.startActive().play();
+});
 
 /** 敵 立ち */
 export const enemyStand = armdozerSpriteStub(EnemyWingDozer, () => {
@@ -61,10 +55,7 @@ const activeUpper = (sprite: WingDozer) => {
 export const playerUpper = armdozerSpriteStub(PlayerWingDozer, upper);
 
 /** プレイヤー アクティブ アッパー */
-export const playerActiveUpper = armdozerSpriteStub(
-  PlayerWingDozer,
-  activeUpper,
-);
+export const playerActiveUpper = armdozerSpriteStub(PlayerWingDozer, activeUpper);
 
 /** 敵 アッパー */
 export const enemyUpper = armdozerSpriteStub(EnemyWingDozer, upper);
@@ -77,12 +68,7 @@ export const enemyActiveUpper = armdozerSpriteStub(EnemyWingDozer, activeUpper);
  * @param sprite スプライト
  */
 const dash = (sprite: WingDozer) => {
-  sprite
-    .dash()
-    .chain(delay(2000))
-    .chain(sprite.dashToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.dash().chain(delay(2000)).chain(sprite.dashToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -145,11 +131,7 @@ export const enemyActiveDown = armdozerSpriteStub(EnemyWingDozer, activeDown);
  * @param sprite スプライト
  */
 const avoid = (sprite: WingDozer) => {
-  delay(1000)
-    .chain(sprite.avoid())
-    .chain(delay(1000))
-    .chain(sprite.avoidToStand())
-    .loop();
+  delay(1000).chain(sprite.avoid()).chain(delay(1000)).chain(sprite.avoidToStand()).loop();
 };
 
 /**
@@ -165,10 +147,7 @@ const activeAvoid = (sprite: WingDozer) => {
 export const playerAvoid = armdozerSpriteStub(PlayerWingDozer, avoid);
 
 /** プレイヤー アクティブ 回避 */
-export const playerActiveAvoid = armdozerSpriteStub(
-  PlayerWingDozer,
-  activeAvoid,
-);
+export const playerActiveAvoid = armdozerSpriteStub(PlayerWingDozer, activeAvoid);
 
 /** 敵 回避 */
 export const enemyAvoid = armdozerSpriteStub(EnemyWingDozer, avoid);
@@ -181,11 +160,7 @@ export const enemyActiveAvoid = armdozerSpriteStub(EnemyWingDozer, activeAvoid);
  * @param sprite スプライト
  */
 const guard = (sprite: WingDozer) => {
-  delay(1000)
-    .chain(sprite.guard())
-    .chain(delay(1000))
-    .chain(sprite.guardToStand())
-    .loop();
+  delay(1000).chain(sprite.guard()).chain(delay(1000)).chain(sprite.guardToStand()).loop();
 };
 
 /**
@@ -201,10 +176,7 @@ const activeGuard = (sprite: WingDozer) => {
 export const playerGuard = armdozerSpriteStub(PlayerWingDozer, guard);
 
 /** プレイヤー アクティブ ガード */
-export const playerActiveGuard = armdozerSpriteStub(
-  PlayerWingDozer,
-  activeGuard,
-);
+export const playerActiveGuard = armdozerSpriteStub(PlayerWingDozer, activeGuard);
 
 /** 敵 ガード */
 export const enemyGuard = armdozerSpriteStub(EnemyWingDozer, guard);
@@ -217,11 +189,7 @@ export const enemyActiveGuard = armdozerSpriteStub(EnemyWingDozer, activeGuard);
  * @param sprite スプライト
  */
 const knockBack = (sprite: WingDozer) => {
-  delay(1000)
-    .chain(sprite.knockBack())
-    .chain(delay(1000))
-    .chain(sprite.knockBackToStand())
-    .loop();
+  delay(1000).chain(sprite.knockBack()).chain(delay(1000)).chain(sprite.knockBackToStand()).loop();
 };
 
 /**
@@ -237,19 +205,13 @@ const activeKnockBack = (sprite: WingDozer) => {
 export const playerKnockBack = armdozerSpriteStub(PlayerWingDozer, knockBack);
 
 /** プレイヤー アクティブ ノックバック */
-export const playerActiveKnockBack = armdozerSpriteStub(
-  PlayerWingDozer,
-  activeKnockBack,
-);
+export const playerActiveKnockBack = armdozerSpriteStub(PlayerWingDozer, activeKnockBack);
 
 /** 敵 ノックバック */
 export const enemyKnockBack = armdozerSpriteStub(EnemyWingDozer, knockBack);
 
 /** 敵 アクティブ ノックバック */
-export const enemyActiveKnockBack = armdozerSpriteStub(
-  EnemyWingDozer,
-  activeKnockBack,
-);
+export const enemyActiveKnockBack = armdozerSpriteStub(EnemyWingDozer, activeKnockBack);
 
 /**
  * 気をつけ、礼
@@ -283,13 +245,7 @@ const activeUprightBow = (sprite: WingDozer) => {
 };
 
 /** プレイヤー アクティブ 気をつけ、礼 */
-export const playerActiveUprightBow = armdozerSpriteStub(
-  PlayerWingDozer,
-  activeUprightBow,
-);
+export const playerActiveUprightBow = armdozerSpriteStub(PlayerWingDozer, activeUprightBow);
 
 /** 敵 アクティブ 気をつけ、礼 */
-export const enemyActiveUprightBow = armdozerSpriteStub(
-  EnemyWingDozer,
-  activeUprightBow,
-);
+export const enemyActiveUprightBow = armdozerSpriteStub(EnemyWingDozer, activeUprightBow);

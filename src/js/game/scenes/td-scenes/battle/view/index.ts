@@ -32,9 +32,7 @@ type BattleViewCreatorParams = BattleSceneViewPropsCreatorParams;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createBattleSceneView(
-  params: BattleViewCreatorParams,
-): BattleSceneView {
+export function createBattleSceneView(params: BattleViewCreatorParams): BattleSceneView {
   const { gameLoop } = params;
   const props = createBattleSceneViewProps(params);
   const unsubscriber = gameLoop.subscribe((action) => {

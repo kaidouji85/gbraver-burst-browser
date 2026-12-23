@@ -26,10 +26,7 @@ function closeMenu(props: BattleHamburgerMenuProps) {
  * @param props プロパティ
  * @param action アクション
  */
-export function onHamburgerIconPush(
-  props: BattleHamburgerMenuProps,
-  action: PushDOM,
-) {
+export function onHamburgerIconPush(props: BattleHamburgerMenuProps, action: PushDOM) {
   action.event.preventDefault();
   action.event.stopPropagation();
 

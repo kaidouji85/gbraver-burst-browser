@@ -1,9 +1,4 @@
-import {
-  Battle,
-  BattleResult,
-  GameStateX,
-  PlayerState,
-} from "gbraver-burst-core";
+import { Battle, BattleResult, GameStateX, PlayerState } from "gbraver-burst-core";
 
 import { SoundResource } from "../../../../../../../resource/sound/resource";
 import { BGMManagerContainer } from "../../../../../../../sounds/bgm/bgm-manager";
@@ -67,10 +62,7 @@ export type BattleAnimationParamX<
   };
 
 /** 戦闘アニメーション共通で使うパラメータ */
-export type BattleAnimationParam = BattleAnimationParamX<
-  ArmdozerSprite,
-  BattleResult
->;
+export type BattleAnimationParam = BattleAnimationParamX<ArmdozerSprite, BattleResult>;
 
 /**
  * 攻撃側プレイヤーのプロパティを抽出する
@@ -78,19 +70,14 @@ export type BattleAnimationParam = BattleAnimationParamX<
  * @param gameState ゲームステート
  * @returns 攻撃側プレイヤープロパティ、取得できない場合はnull
  */
-function extractAttacker(
-  props: StateAnimationProps,
-  gameState: GameStateX<Battle>,
-) {
+function extractAttacker(props: StateAnimationProps, gameState: GameStateX<Battle>) {
   const { players } = gameState;
   const { attacker } = gameState.effect;
   const { td, hud } = props.view;
   const attackerState = players.find((p) => p.playerId === attacker);
   const attackerTD = td.players.find((p) => p.playerId === attacker);
   const attackerHUD = hud.players.find((p) => p.playerId === attacker);
-  const attackerSprite = td.armdozers
-    .find((a) => a.playerId === attacker)
-    ?.sprite();
+  const attackerSprite = td.armdozers.find((a) => a.playerId === attacker)?.sprite();
   return attackerState && attackerTD && attackerHUD && attackerSprite
     ? { attackerState, attackerTD, attackerHUD, attackerSprite }
     : null;
@@ -102,19 +89,14 @@ function extractAttacker(
  * @param gameState ゲームステート
  * @returns 防御側プレイヤープロパティ、取得できない場合はnull
  */
-function extractDefender(
-  props: StateAnimationProps,
-  gameState: GameStateX<Battle>,
-) {
+function extractDefender(props: StateAnimationProps, gameState: GameStateX<Battle>) {
   const { players } = gameState;
   const { attacker } = gameState.effect;
   const { td, hud } = props.view;
   const defenderState = players.find((p) => p.playerId !== attacker);
   const defenderTD = td.players.find((p) => p.playerId !== attacker);
   const defenderHUD = hud.players.find((p) => p.playerId !== attacker);
-  const defenderSprite = td.armdozers
-    .find((a) => a.playerId !== attacker)
-    ?.sprite();
+  const defenderSprite = td.armdozers.find((a) => a.playerId !== attacker)?.sprite();
   return defenderState && defenderTD && defenderHUD && defenderSprite
     ? { defenderState, defenderTD, defenderHUD, defenderSprite }
     : null;
@@ -126,10 +108,7 @@ function extractDefender(
  * @param gameState ゲームステート
  * @returns その他のプロパティ
  */
-function extractOthers(
-  props: StateAnimationProps,
-  gameState: GameStateX<Battle>,
-) {
+function extractOthers(props: StateAnimationProps, gameState: GameStateX<Battle>) {
   const battle = gameState.effect;
   const { td, hud } = props.view;
   const isAttacker = gameState.effect.attacker === props.playerId;

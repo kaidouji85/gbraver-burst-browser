@@ -8,11 +8,7 @@ import {
 } from "gbraver-burst-core";
 
 import { CustomBattleEventProps } from "../custom-battle-event";
-import {
-  startEnemyDeathAlert,
-  startPlayerDeathAlert,
-  stopDeathAlert,
-} from "./death-alert";
+import { startEnemyDeathAlert, startPlayerDeathAlert, stopDeathAlert } from "./death-alert";
 
 /**
  * ダメージ予想を計算する
@@ -20,9 +16,7 @@ import {
  * @returns ダメージ予想
  */
 const calcPredicatedDamage = (result: BattleResult): number =>
-  result.name === "NormalHit" ||
-  result.name === "CriticalHit" ||
-  result.name === "Guard"
+  result.name === "NormalHit" || result.name === "CriticalHit" || result.name === "Guard"
     ? result.damage
     : 0;
 /**
@@ -105,9 +99,7 @@ export const createPredicatedDamageData = (options: {
     defender,
     defenderCorrectedBattery,
   );
-  const predicatedDamage = calcPredicatedDamage(
-    battleResultForPredicatedDamage,
-  );
+  const predicatedDamage = calcPredicatedDamage(battleResultForPredicatedDamage);
   const deathAlert = calcDeathAlertType({
     defender,
     playerId,
@@ -134,9 +126,7 @@ export const updatePredicatedDamage = (
     return;
   }
 
-  const defenderHUD = props.view.hud.players.find(
-    (h) => h.playerId !== latestState.activePlayerId,
-  );
+  const defenderHUD = props.view.hud.players.find((h) => h.playerId !== latestState.activePlayerId);
   if (!defenderHUD) {
     return;
   }

@@ -62,44 +62,30 @@ export function rootInnerHTML(params: RootInnerHTMLParams): string {
     params.isLoginVisible && params.account.type === "GuestAccount"
       ? LOGIN_CLASS
       : INVISIBLE_LOGIN_CLASS;
-  const accountName =
-    params.account.type === "LoggedInAccount" ? params.account.name : "";
+  const accountName = params.account.type === "LoggedInAccount" ? params.account.name : "";
   const accountClassName =
     params.isLoginVisible && params.account.type === "LoggedInAccount"
       ? ACCOUNT_CLASS
       : INVISIBLE_ACCOUNT_CLASS;
   const netBattleClassName =
-    params.titleMenuMode === "STANDALONE"
-      ? INVISIBLE_NET_BATTLE_CLASS
-      : NET_BATTLE_CLASS;
+    params.titleMenuMode === "STANDALONE" ? INVISIBLE_NET_BATTLE_CLASS : NET_BATTLE_CLASS;
   const passwordMatchClassName =
-    params.titleMenuMode === "STANDALONE"
-      ? INVISIBLE_PASSWORD_MATCH_CLASS
-      : PASSWORD_MATCH_CLASS;
+    params.titleMenuMode === "STANDALONE" ? INVISIBLE_PASSWORD_MATCH_CLASS : PASSWORD_MATCH_CLASS;
 
   const genesisBraverPath =
-    params.resources.paths.find(
-      (p) => p.id === PathIds.GENESIS_BRAVER_BUST_SHOT,
-    )?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.GENESIS_BRAVER_BUST_SHOT)?.path ?? "";
   const shinBraverPath =
-    params.resources.paths.find((p) => p.id === PathIds.SHIN_BRAVER_BUST_SHOT)
-      ?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.SHIN_BRAVER_BUST_SHOT)?.path ?? "";
   const granDozerPath =
-    params.resources.paths.find((p) => p.id === PathIds.GRAN_DOZER_BUST_SHOT)
-      ?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.GRAN_DOZER_BUST_SHOT)?.path ?? "";
   const wingDozerPath =
-    params.resources.paths.find((p) => p.id === PathIds.WING_DOZER_BUST_SHOT)
-      ?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.WING_DOZER_BUST_SHOT)?.path ?? "";
   const neoLandozerPath =
-    params.resources.paths.find((p) => p.id === PathIds.NEO_LANDOZER_BUST_SHOT)
-      ?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.NEO_LANDOZER_BUST_SHOT)?.path ?? "";
   const lightningDozerPath =
-    params.resources.paths.find(
-      (p) => p.id === PathIds.LIGHTNING_DOZER_BUST_SHOT,
-    )?.path ?? "";
+    params.resources.paths.find((p) => p.id === PathIds.LIGHTNING_DOZER_BUST_SHOT)?.path ?? "";
 
-  const linkIconPath =
-    params.resources.paths.find((p) => p.id === PathIds.LINK_ICON)?.path ?? "";
+  const linkIconPath = params.resources.paths.find((p) => p.id === PathIds.LINK_ICON)?.path ?? "";
 
   const gameMenuClassName = (() => {
     switch (params.titleMenuMode) {

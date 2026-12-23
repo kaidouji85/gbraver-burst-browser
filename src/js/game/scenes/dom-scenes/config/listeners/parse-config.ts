@@ -11,9 +11,7 @@ const parsePlayerSelectorType = (props: ConfigProps) => {
   const foundPlayerSelectorType = props.playerSelectorType.querySelector(
     'input[type="radio"]:checked',
   );
-  return foundPlayerSelectorType instanceof HTMLInputElement
-    ? foundPlayerSelectorType.value
-    : null;
+  return foundPlayerSelectorType instanceof HTMLInputElement ? foundPlayerSelectorType.value : null;
 };
 
 /**
@@ -22,10 +20,9 @@ const parsePlayerSelectorType = (props: ConfigProps) => {
  * @returns パース結果、パースできなかった場合はnull
  */
 const parseBattleAnimationTimeScale = (props: ConfigProps) => {
-  const foundBattleAnimationTimeScale =
-    props.battleAnimationTimeScaleSelector.querySelector(
-      'input[type="radio"]:checked',
-    );
+  const foundBattleAnimationTimeScale = props.battleAnimationTimeScaleSelector.querySelector(
+    'input[type="radio"]:checked',
+  );
   return foundBattleAnimationTimeScale instanceof HTMLInputElement
     ? foundBattleAnimationTimeScale.value
     : null;
@@ -40,9 +37,7 @@ const parseWebGLPixelRatio = (props: ConfigProps) => {
   const foundWebGLPixelRatio = props.webGLPixelRatioSelector.querySelector(
     'input[type="radio"]:checked',
   );
-  return foundWebGLPixelRatio instanceof HTMLInputElement
-    ? foundWebGLPixelRatio.value
-    : null;
+  return foundWebGLPixelRatio instanceof HTMLInputElement ? foundWebGLPixelRatio.value : null;
 };
 
 /**
@@ -54,9 +49,7 @@ const parseImageResolution = (props: ConfigProps) => {
   const foundImageResolution = props.imageResolutionSelector.querySelector(
     'input[type="radio"]:checked',
   );
-  return foundImageResolution instanceof HTMLInputElement
-    ? foundImageResolution.value
-    : null;
+  return foundImageResolution instanceof HTMLInputElement ? foundImageResolution.value : null;
 };
 
 /**
@@ -65,10 +58,9 @@ const parseImageResolution = (props: ConfigProps) => {
  * @returns パース結果、パースできなかった場合はnull
  */
 const parseBattleControllerType = (props: ConfigProps) => {
-  const foundBattleControllerType =
-    props.battleControllerTypeSelector.querySelector(
-      'input[type="radio"]:checked',
-    );
+  const foundBattleControllerType = props.battleControllerTypeSelector.querySelector(
+    'input[type="radio"]:checked',
+  );
   return foundBattleControllerType instanceof HTMLInputElement
     ? foundBattleControllerType.value
     : null;
@@ -80,10 +72,9 @@ const parseBattleControllerType = (props: ConfigProps) => {
  * @returns パース結果、パースできなかった場合はnull
  */
 const parsePlayerPilotVisibility = (props: ConfigProps) => {
-  const foundPlayerPilotVisibility =
-    props.playerPilotVisibilitySelector.querySelector(
-      `input[type="radio"]:checked`,
-    );
+  const foundPlayerPilotVisibility = props.playerPilotVisibilitySelector.querySelector(
+    `input[type="radio"]:checked`,
+  );
   return foundPlayerPilotVisibility instanceof HTMLInputElement
     ? foundPlayerPilotVisibility.value
     : null;
@@ -95,10 +86,9 @@ const parsePlayerPilotVisibility = (props: ConfigProps) => {
  * @returns パース結果、パースできなかった場合はnull
  */
 const parseBattleWindowFontSize = (props: ConfigProps) => {
-  const foundBattleWindowFontSize =
-    props.battleWindowFontSizeSelector.querySelector(
-      'input[type="radio"]:checked',
-    );
+  const foundBattleWindowFontSize = props.battleWindowFontSizeSelector.querySelector(
+    'input[type="radio"]:checked',
+  );
   return foundBattleWindowFontSize instanceof HTMLInputElement
     ? foundBattleWindowFontSize.value
     : null;
@@ -110,10 +100,9 @@ const parseBattleWindowFontSize = (props: ConfigProps) => {
  * @returns パース結果、パースできなかった場合はnull
  */
 const parsePerformanceStatsVisibility = (props: ConfigProps) => {
-  const foundPerformanceStatsVisibility =
-    props.performanceStatsVisibilitySelector.querySelector(
-      'input[type="radio"]:checked',
-    );
+  const foundPerformanceStatsVisibility = props.performanceStatsVisibilitySelector.querySelector(
+    'input[type="radio"]:checked',
+  );
   return foundPerformanceStatsVisibility instanceof HTMLInputElement
     ? foundPerformanceStatsVisibility.value
     : null;

@@ -1,10 +1,7 @@
 import { CustomStateAnimationProps } from "../../../../scenes/td-scenes/battle/custom-battle-event";
 import { separatePlayersFromCurrentState } from "../../../../scenes/td-scenes/battle/separate-players";
 import { ConditionalAnimation } from "../../../get-animation-if-conditional-met";
-import {
-  getBattleCount,
-  getPlayerBattleCount,
-} from "../../../get-battle-count";
+import { getBattleCount, getPlayerBattleCount } from "../../../get-battle-count";
 import { isPlayerBurstActivatedFromCurrentState } from "../../../is-burst-activated";
 import { isPlayerPilotSkillActivatedFromCurrentState } from "../../../is-pilot-skill-activated";
 import { shinyaBurstShout } from "../../animation/shinya-burst-shout";
@@ -44,8 +41,5 @@ export const shinyaShout: ConditionalAnimation<
       ? shinyaPilotSkillShoutWhenHeAttack(props)
       : shinyaPilotSkillShoutWhenHeDefense(props);
   },
-  (props) =>
-    isPlayerBurstActivatedFromCurrentState(props)
-      ? shinyaBurstShout(props)
-      : null,
+  (props) => (isPlayerBurstActivatedFromCurrentState(props) ? shinyaBurstShout(props) : null),
 ];

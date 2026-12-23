@@ -1,9 +1,10 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../../animation/animate";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { ArmdozerSprite } from "../armdozer-sprite";
+
+import { Animate } from "../../../../animation/animate";
 import { EmptyArmdozerSprite } from "../empty-armdozer-sprite";
 import { armHammer } from "./animation/arm-hammer";
 import { avoid } from "./animation/avoid";
@@ -25,10 +26,7 @@ import { startActive } from "./animation/start-active";
 import { upright } from "./animation/upright";
 import { uprightToStand } from "./animation/upright-to-stand";
 import { bindEventListeners } from "./procedure/bind-event-listeners";
-import {
-  createNeoLandozerProps,
-  PropsCreatorParams,
-} from "./props/create-neo-landozer-props";
+import { createNeoLandozerProps, PropsCreatorParams } from "./props/create-neo-landozer-props";
 import { NeoLandozerProps } from "./props/neo-landozer-props";
 
 /** コンストラクタのパラメータ */

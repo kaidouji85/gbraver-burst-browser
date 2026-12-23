@@ -8,10 +8,7 @@ import { ArmdozerSelectorProps } from "../props";
  * @param armdozerId 選択されたアームドーザID
  * @returns 処理結果
  */
-export function onArmdozerSelect(
-  props: ArmdozerSelectorProps,
-  armdozerId: ArmdozerId,
-) {
+export function onArmdozerSelect(props: ArmdozerSelectorProps, armdozerId: ArmdozerId) {
   props.exclusive.execute(async (): Promise<void> => {
     if (props.armdozerId !== armdozerId) {
       props.armdozerId = armdozerId;

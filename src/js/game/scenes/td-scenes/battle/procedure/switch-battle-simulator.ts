@@ -8,10 +8,7 @@ import { BattleSceneProps } from "../props";
  * @param props 戦闘シーンプロパティ
  * @param dialog 戦闘シミュレーションダイアログ
  */
-export const switchBattleSimulator = (
-  props: BattleSceneProps,
-  dialog: BattleSimulator,
-) =>
+export const switchBattleSimulator = (props: BattleSceneProps, dialog: BattleSimulator) =>
   props.domDialogBinder.bind(
     dialog,
     props.battleSceneAction.connect([

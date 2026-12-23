@@ -1,5 +1,4 @@
 import "../css/style.css";
-
 import * as THREE from "three";
 
 import { ConfigJSON, fetchConfigJSON } from "./config-json";
@@ -50,9 +49,7 @@ THREE.ColorManagement.enabled = false;
  * @param configJSON config.jsonの内容
  * @returns ネットワークコンテキスト
  */
-async function createNetworkContext(
-  configJSON: ConfigJSON,
-): Promise<NetworkContext> {
+async function createNetworkContext(configJSON: ConfigJSON): Promise<NetworkContext> {
   const networkMode = configJSON.isBackendServerAvailable
     ? GBRAVER_BURST_NETWORK_MODE
     : "STANDALONE";
@@ -82,10 +79,7 @@ async function createNetworkContext(
  * @param isMobileDevice モバイル環境かどうか
  * @returns 取得結果
  */
-const getResourceRoot = (
-  browserConfig: GBraverBurstBrowserConfig,
-  isMobileDevice: boolean,
-) => {
+const getResourceRoot = (browserConfig: GBraverBurstBrowserConfig, isMobileDevice: boolean) => {
   switch (browserConfig.imageResolution) {
     case "auto":
       return isMobileDevice ? mobileResourceRoot : desktopResourceRoot;
@@ -125,10 +119,7 @@ export async function main(): Promise<void> {
   const browserConfig = loadBrowserConfig();
   const isMobileDevice = isMobile();
   const resourceRoot = getResourceRoot(browserConfig, isMobileDevice);
-  const webglPowerPreference = getWebglPowerPreference(
-    browserConfig,
-    isMobileDevice,
-  );
+  const webglPowerPreference = getWebglPowerPreference(browserConfig, isMobileDevice);
   const game = new Game({
     resourceRoot,
     webglPowerPreference,
@@ -139,10 +130,8 @@ export async function main(): Promise<void> {
     privacyPolicyURL: GBRAVER_BURST_PRIVACY_POLICY_URL,
     contactURL: GBRAVER_BURST_CONTACT_URL,
     isServiceWorkerUsed: GBRAVER_BURST_IS_SERVICE_WORKER_USED === "true",
-    canPlayEpisodeInDevelopment:
-      GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT === "true",
-    canPlayDevelopingArmdozer:
-      GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER === "true",
+    canPlayEpisodeInDevelopment: GBRAVER_BURST_CAN_PLAY_EPISODE_IN_DEVELOPMENT === "true",
+    canPlayDevelopingArmdozer: GBRAVER_BURST_CAN_PLAY_DEVELOPING_ARMDOZER === "true",
     canPlayDevelopingPilot: GBRAVER_BURST_CAN_PLAY_DEVELOPING_PILOT === "true",
     isTitleHelpIconEnable: GBRAVER_BURST_IS_TITLE_HELP_ICON_ENABLE === "true",
   });

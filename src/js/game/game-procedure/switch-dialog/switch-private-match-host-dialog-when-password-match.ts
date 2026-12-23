@@ -15,8 +15,6 @@ export const switchPrivateMatchHostDialogWhenPasswordMatch = (
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
-      dialog
-        .notifyDialogClosed()
-        .pipe(map(() => ({ type: "MatchingCanceled" }))),
+      dialog.notifyDialogClosed().pipe(map(() => ({ type: "MatchingCanceled" }))),
     ]),
   );

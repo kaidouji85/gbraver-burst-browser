@@ -8,10 +8,7 @@ import { PlayerPickerDialogProps } from "../props";
  * @param options.props プレイヤーピッカーダイアログのプロパティ
  * @param options.action 押下アクション
  */
-export const onCloseButtonPush = (options: {
-  props: PlayerPickerDialogProps;
-  action: PushDOM;
-}) => {
+export const onCloseButtonPush = (options: { props: PlayerPickerDialogProps; action: PushDOM }) => {
   const { props, action } = options;
   action.event.preventDefault();
   action.event.stopPropagation();

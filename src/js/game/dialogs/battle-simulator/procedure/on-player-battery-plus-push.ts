@@ -10,10 +10,7 @@ import { updateBattleResult } from "./update-battle-result";
  * @param props プロパティ
  * @param action アクション
  */
-export function onPlayerBatteryPlusPush(
-  props: BattleSimulatorProps,
-  action: PushDOM,
-) {
+export function onPlayerBatteryPlusPush(props: BattleSimulatorProps, action: PushDOM) {
   const { exclusive, playerBattery, playerElements, se, changeValue } = props;
   const { event } = action;
 

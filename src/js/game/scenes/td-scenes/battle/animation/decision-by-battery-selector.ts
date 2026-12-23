@@ -10,9 +10,7 @@ import { BattleSceneProps } from "../props";
  * @param props 戦闘シーンプロパティ
  * @returns アニメーション
  */
-export function decisionByBatterySelector(
-  props: Readonly<BattleSceneProps>,
-): Animate {
+export function decisionByBatterySelector(props: Readonly<BattleSceneProps>): Animate {
   const { view } = props;
   return all(
     view.hud.gameObjects.batterySelector.decide(),
@@ -22,9 +20,7 @@ export function decisionByBatterySelector(
     view.hud.gameObjects.pilotButtonLeadLine.hidden(),
     view.hud.gameObjects.timeScaleButton.close(),
     ...view.hud.players.map((p) => p.statusIcon.close()),
-    ...view.hud.players.map(({ predicatedDamage }) =>
-      predicatedDamage.hidden(),
-    ),
+    ...view.hud.players.map(({ predicatedDamage }) => predicatedDamage.hidden()),
     onStart(() => {
       view.dom.hamburgerMenu.disableBattleSimulator();
       view.dom.hamburgerMenu.disableStatusOpening();

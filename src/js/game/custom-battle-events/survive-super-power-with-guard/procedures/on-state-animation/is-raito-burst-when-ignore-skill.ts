@@ -5,9 +5,7 @@ import { CustomStateAnimationProps } from "../../../../scenes/td-scenes/battle/c
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「raitoBurstWhenIgnoreSkill」
  */
-export function isRaitoBurstWhenIgnoreSkill(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isRaitoBurstWhenIgnoreSkill(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, enemy, player, stateHistoryUntilNow } = props;
   const hadPlayerBatteryCorrection =
     stateHistoryUntilNow

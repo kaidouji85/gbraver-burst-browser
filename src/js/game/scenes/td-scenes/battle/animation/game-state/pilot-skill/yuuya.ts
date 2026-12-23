@@ -11,8 +11,10 @@ import { PilotSkillAnimationParamX } from "./animation-param";
  * パイロットスキル ユウヤ アニメーションパラメータ（型指定あり）
  * @template SKILL パイロットスキル
  */
-export type YuuyaAnimationParam<SKILL extends PilotSkill> =
-  PilotSkillAnimationParamX<SKILL, YuuyaHUD>;
+export type YuuyaAnimationParam<SKILL extends PilotSkill> = PilotSkillAnimationParamX<
+  SKILL,
+  YuuyaHUD
+>;
 
 /** イン アニメーション時間 */
 const inDuration = 400;
@@ -24,9 +26,7 @@ const outDuration = 400;
  * @param param パラメータ
  * @returns アニメーション
  */
-function focusToPilotSkillPlayer(
-  param: YuuyaAnimationParam<PilotSkill>,
-): Animate {
+function focusToPilotSkillPlayer(param: YuuyaAnimationParam<PilotSkill>): Animate {
   const x = param.invokerSprite.getObject3D().position.x;
   const z = "-20";
   return all(
@@ -40,9 +40,7 @@ function focusToPilotSkillPlayer(
  * @param param パラメータ
  * @returns アニメーション
  */
-function yuuyaBatteryBoost(
-  param: YuuyaAnimationParam<BatteryBoostSkill>,
-): Animate {
+function yuuyaBatteryBoost(param: YuuyaAnimationParam<BatteryBoostSkill>): Animate {
   return all(
     param.pilot.cutIn.show(),
     focusToPilotSkillPlayer(param),
@@ -74,9 +72,7 @@ function yuuyaBatteryBoost(
  * @param param パラメータ
  * @returns アニメーション
  */
-export function yuuyaAnimation(
-  param: YuuyaAnimationParam<PilotSkill>,
-): Animate {
+export function yuuyaAnimation(param: YuuyaAnimationParam<PilotSkill>): Animate {
   if (param.skill.type === "BatteryBoostSkill") {
     const skill: BatteryBoostSkill = param.skill;
     return yuuyaBatteryBoost({ ...param, skill });

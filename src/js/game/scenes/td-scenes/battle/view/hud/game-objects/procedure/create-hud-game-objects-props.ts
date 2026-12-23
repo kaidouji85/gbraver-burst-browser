@@ -1,9 +1,6 @@
 import { BatterySelector } from "../../../../../../../game-object/battery-selector";
 import { DeathAlert } from "../../../../../../../game-object/death-alert";
-import {
-  frontmostFader,
-  rearmostFader,
-} from "../../../../../../../game-object/fader";
+import { frontmostFader, rearmostFader } from "../../../../../../../game-object/fader";
 import {
   batterySelectorLeadLine,
   burstButtonLeadLine,

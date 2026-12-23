@@ -20,8 +20,7 @@ type Options = ResourcesContainer;
 export function createGranDozerSounds(options: Options): GranDozerSounds {
   const { resources } = options;
   const motor =
-    resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ?? createEmptySoundResource();
   return {
     motor,
   };

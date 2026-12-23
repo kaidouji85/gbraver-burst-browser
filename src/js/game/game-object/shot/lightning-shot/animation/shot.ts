@@ -10,10 +10,7 @@ import { LightningShotAnimationProps } from "./animation-props";
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-function animateFrame(
-  props: LightningShotAnimationProps,
-  duration: number = 1000,
-): Animate {
+function animateFrame(props: LightningShotAnimationProps, duration: number = 1000): Animate {
   const { model } = props;
   return tween(model, (t) => t.to({ animation: { frame: 0 } }, 0)).chain(
     tween(model, (t) => t.to({ animation: { frame: 1 } }, duration)),
@@ -26,10 +23,7 @@ function animateFrame(
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-function show(
-  props: LightningShotAnimationProps,
-  duration: number = 300,
-): Animate {
+function show(props: LightningShotAnimationProps, duration: number = 300): Animate {
   const { model, sounds } = props;
   return tween(model, (t) =>
     t
@@ -46,10 +40,7 @@ function show(
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-function hidden(
-  props: LightningShotAnimationProps,
-  duration: number = 300,
-): Animate {
+function hidden(props: LightningShotAnimationProps, duration: number = 300): Animate {
   const { model } = props;
   return tween(model, (t) => t.to({ opacity: 0 }, duration));
 }

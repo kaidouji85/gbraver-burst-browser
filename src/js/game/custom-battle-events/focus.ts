@@ -24,9 +24,7 @@ import { invisibleAllMessageWindows } from "./invisible-all-message-windows";
  * @param props イベントプロパティ
  * @returns 判定結果、trueですべて無効化されている
  */
-const isAllPredicatedDamageDisabled = (
-  props: CustomBattleEventProps,
-): boolean =>
+const isAllPredicatedDamageDisabled = (props: CustomBattleEventProps): boolean =>
   props.view.hud.players.every((p) => p.predicatedDamage.isDisabled());
 
 /**
@@ -42,9 +40,7 @@ export const focusInBatterySelector = async (props: CustomBattleEventProps) => {
   attentionBatterySelector(props);
   props.view.hud.gameObjects.batterySelector.disabled(false);
   invisibleAllMessageWindows(props);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200));
 };
 
 /**
@@ -52,9 +48,7 @@ export const focusInBatterySelector = async (props: CustomBattleEventProps) => {
  * @param props イベントプロパティ
  * @returns 判定結果、trueでフォーカスしている
  */
-export const isBatterySelectorFocused = (
-  props: CustomBattleEventProps,
-): boolean => {
+export const isBatterySelectorFocused = (props: CustomBattleEventProps): boolean => {
   return (
     !props.view.hud.gameObjects.batterySelector.isDisabled() &&
     props.view.hud.gameObjects.burstButton.isDisabled() &&
@@ -68,14 +62,10 @@ export const isBatterySelectorFocused = (
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export const focusOutBatterySelector = async (
-  props: CustomBattleEventProps,
-) => {
+export const focusOutBatterySelector = async (props: CustomBattleEventProps) => {
   const playAnimation = createAnimationPlay(props);
   props.view.dom.nearBatterySelectorMessageWindow.visible(false);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0, 200));
   unattentionBatterySelector(props);
   enabledAllButtons(props);
 };
@@ -87,19 +77,14 @@ export const focusOutBatterySelector = async (
  * @param caption 注釈メッセージ
  * @returns 処理が完了したら発火するPromise
  */
-export const focusInBurstButton = async (
-  props: CustomBattleEventProps,
-  caption: string[],
-) => {
+export const focusInBurstButton = async (props: CustomBattleEventProps, caption: string[]) => {
   const playAnimation = createAnimationPlay(props);
   unAttentionAllButtons(props);
   disabledAllButtons(props);
   attentionBurstButton(props);
   props.view.hud.gameObjects.burstButton.disabled(false);
   invisibleAllMessageWindows(props);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200));
   activeNearBurstButtonMessageWindow(props);
   props.view.dom.nearBurstButtonMessageWindow.messages(caption);
 };
@@ -109,9 +94,7 @@ export const focusInBurstButton = async (
  * @param props イベントプロパティ
  * @returns 判定結果、trueでフォーカスしている
  */
-export const isBurstButtonFocused = (
-  props: CustomBattleEventProps,
-): boolean => {
+export const isBurstButtonFocused = (props: CustomBattleEventProps): boolean => {
   return (
     props.view.hud.gameObjects.batterySelector.isDisabled() &&
     !props.view.hud.gameObjects.burstButton.isDisabled() &&
@@ -128,9 +111,7 @@ export const isBurstButtonFocused = (
 export const focusOutBurstButton = async (props: CustomBattleEventProps) => {
   const playAnimation = createAnimationPlay(props);
   props.view.dom.nearBurstButtonMessageWindow.visible(false);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0, 200));
   unattentionBurstButton(props);
   enabledAllButtons(props);
 };
@@ -142,19 +123,14 @@ export const focusOutBurstButton = async (props: CustomBattleEventProps) => {
  * @param caption 注釈メッセージ
  * @returns 処理が完了したら発火するPromise
  */
-export const focusInPilotButton = async (
-  props: CustomBattleEventProps,
-  caption: string[],
-) => {
+export const focusInPilotButton = async (props: CustomBattleEventProps, caption: string[]) => {
   const playAnimation = createAnimationPlay(props);
   unAttentionAllButtons(props);
   disabledAllButtons(props);
   attentionPilotButton(props);
   props.view.hud.gameObjects.pilotButton.disabled(false);
   invisibleAllMessageWindows(props);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200));
   activeNearPilotButtonMessageWindow(props);
   props.view.dom.nearPilotButtonMessageWindow.messages(caption);
 };
@@ -164,9 +140,7 @@ export const focusInPilotButton = async (
  * @param props イベントプロパティ
  * @returns 判定結果、trueでフォーカスしている
  */
-export const isPilotButtonFocused = (
-  props: CustomBattleEventProps,
-): boolean => {
+export const isPilotButtonFocused = (props: CustomBattleEventProps): boolean => {
   return (
     props.view.hud.gameObjects.batterySelector.isDisabled() &&
     props.view.hud.gameObjects.burstButton.isDisabled() &&
@@ -183,9 +157,7 @@ export const isPilotButtonFocused = (
 export const focusOutPilotButton = async (props: CustomBattleEventProps) => {
   const playAnimation = createAnimationPlay(props);
   props.view.dom.nearPilotButtonMessageWindow.visible(false);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0, 200));
   unattentionPilotButton(props);
   enabledAllButtons(props);
 };
@@ -195,9 +167,7 @@ export const focusOutPilotButton = async (props: CustomBattleEventProps) => {
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export async function focusBattleSimulatorButton(
-  props: CustomBattleEventProps,
-) {
+export async function focusBattleSimulatorButton(props: CustomBattleEventProps) {
   const playAnimation = createAnimationPlay(props);
   unAttentionAllButtons(props);
   disabledAllButtons(props);
@@ -206,9 +176,7 @@ export async function focusBattleSimulatorButton(
     p.predicatedDamage.disabled(false);
   });
   invisibleAllMessageWindows(props);
-  await playAnimation(
-    props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200),
-  );
+  await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0.7, 200));
   activeNearPlayerBattleSimulatorButtonMessageWindow(props);
 }
 
@@ -217,9 +185,7 @@ export async function focusBattleSimulatorButton(
  * @param props イベントプロパティ
  * @returns 判定結果、trueでフォーカスしている
  */
-export const isBattleSimulatorButtonFocused = (
-  props: CustomBattleEventProps,
-): boolean => {
+export const isBattleSimulatorButtonFocused = (props: CustomBattleEventProps): boolean => {
   return (
     props.view.hud.gameObjects.batterySelector.isDisabled() &&
     props.view.hud.gameObjects.burstButton.isDisabled() &&
@@ -233,9 +199,7 @@ export const isBattleSimulatorButtonFocused = (
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export const focusOutBattleSimulatorButton = async (
-  props: CustomBattleEventProps,
-) => {
+export const focusOutBattleSimulatorButton = async (props: CustomBattleEventProps) => {
   const playAnimation = createAnimationPlay(props);
   props.view.dom.nearPlayerBattleSimulatorButtonMessageWindow.visible(false);
   await playAnimation(props.view.hud.gameObjects.frontmostFader.opacity(0, 0));

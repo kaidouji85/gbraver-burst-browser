@@ -1,5 +1,6 @@
-import { PushDOM } from "../../../../../dom/push-dom";
 import type { TitleProps } from "../props";
+
+import { PushDOM } from "../../../../../dom/push-dom";
 
 /**
  * ログアウトが押された際の処理
@@ -7,10 +8,7 @@ import type { TitleProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onLogoutPush(
-  props: TitleProps,
-  action: Readonly<PushDOM>,
-): void {
+export function onLogoutPush(props: TitleProps, action: Readonly<PushDOM>): void {
   action.event.preventDefault();
   props.se.play(props.changeValue);
   props.pushLogout.next();

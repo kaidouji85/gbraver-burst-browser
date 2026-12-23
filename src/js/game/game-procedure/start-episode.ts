@@ -3,10 +3,7 @@ import { Player } from "gbraver-burst-core";
 import { waitAnimationFrame } from "../../event/wait/wait-animation-frame";
 import { waitTime } from "../../event/wait/wait-time";
 import { waitUntilWindowPushWithStream } from "../../event/wait/wait-until-window-push-with-stream";
-import {
-  preloadBattleSceneImages,
-  preloadImages,
-} from "../../resource/preload-images";
+import { preloadBattleSceneImages, preloadImages } from "../../resource/preload-images";
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";
 import { loadBrowserConfig } from "../config/repository/local-storage";
@@ -82,10 +79,7 @@ export async function startEpisode(options: {
   bindBattleScene(props, battleScene);
   await waitAnimationFrame();
   const latency = Date.now() - startTutorialStageTime;
-  await Promise.race([
-    waitTime(3000 - latency),
-    waitUntilWindowPushWithStream(props.pushWindow),
-  ]);
+  await Promise.race([waitTime(3000 - latency), waitUntilWindowPushWithStream(props.pushWindow)]);
   await props.fader.fadeOut();
   props.domSceneBinder.dispose();
   await props.fader.fadeIn();

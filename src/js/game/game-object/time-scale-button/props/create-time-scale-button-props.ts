@@ -21,9 +21,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createTimeScaleButtonProps(
-  params: PropsCreatorParams,
-): TimeScaleButtonProps {
+export function createTimeScaleButtonProps(params: PropsCreatorParams): TimeScaleButtonProps {
   const { resources, gameObjectAction } = params;
   return {
     ...params,

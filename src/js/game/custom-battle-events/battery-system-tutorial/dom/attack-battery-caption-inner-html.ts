@@ -12,14 +12,11 @@ import template from "./attack-battery-caption-inner-html.mustache?raw";
  */
 export function attackBatteryCaptionInnerHtml(resources: Resources): string {
   const minusBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_MINUS_BATTERY)
-      ?.path ?? "";
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_MINUS_BATTERY)?.path ?? "";
   const plusBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_PLUS_BATTERY)
-      ?.path ?? "";
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_PLUS_BATTERY)?.path ?? "";
   const attackBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_ATTACK_BATTERY)
-      ?.path ?? "";
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_ATTACK_BATTERY)?.path ?? "";
   return Mustache.render(template, {
     MESSAGE_WINDOW_ROOT,
     minusBatteryPath,

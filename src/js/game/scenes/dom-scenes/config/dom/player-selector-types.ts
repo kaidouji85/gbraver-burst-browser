@@ -1,9 +1,6 @@
 import Mustache from "mustache";
 
-import {
-  PlayerSelectorType,
-  PlayerSelectorTypes,
-} from "../../../../config/browser-config";
+import { PlayerSelectorType, PlayerSelectorTypes } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
 import OpenPlayerSelectorDetailTemplate from "./open-player-selector-detail.mustache?raw";
 import PlayerSelectorTypeTemplate from "./player-selector-type.mustache?raw";

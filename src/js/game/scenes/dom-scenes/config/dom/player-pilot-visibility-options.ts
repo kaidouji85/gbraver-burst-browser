@@ -1,9 +1,6 @@
 import Mustache from "mustache";
 
-import {
-  PlayerPilotVisibilities,
-  PlayerPilotVisibility,
-} from "../../../../config/browser-config";
+import { PlayerPilotVisibilities, PlayerPilotVisibility } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
 import template from "./player-pilot-visibility-option.mustache?raw";
 

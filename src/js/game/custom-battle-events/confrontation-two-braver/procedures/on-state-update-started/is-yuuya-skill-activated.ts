@@ -5,12 +5,9 @@ import { StateUpdateStartedEventProps } from "../../../../scenes/td-scenes/battl
  * @param props カスタムバトルイベントプロパティ
  * @returns ユウヤがスキルを発動したかどうか
  */
-export function isYuuyaSkillActivated(
-  props: Readonly<StateUpdateStartedEventProps>,
-): boolean {
+export function isYuuyaSkillActivated(props: Readonly<StateUpdateStartedEventProps>): boolean {
   return props.update.some(
     (state) =>
-      state.effect.name === "PilotSkillEffect" &&
-      state.effect.invokerId !== props.playerId,
+      state.effect.name === "PilotSkillEffect" && state.effect.invokerId !== props.playerId,
   );
 }

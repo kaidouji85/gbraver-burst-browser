@@ -37,9 +37,7 @@ export class ShinBraverHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns シンブレイバーHUD
  */
-export function playerShinBraverHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function playerShinBraverHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { player } = params;
   return new ShinBraverHUD(player.playerId, playerShinBraverCutIn(params));
 }
@@ -49,9 +47,7 @@ export function playerShinBraverHUD(
  * @param params 生成パラメータ
  * @returns シンブレイバーHUD
  */
-export function enemyShinBraverHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function enemyShinBraverHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { enemy } = params;
   return new ShinBraverHUD(enemy.playerId, enemyShinBraverCutIn(params));
 }

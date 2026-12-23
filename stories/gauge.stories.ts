@@ -54,18 +54,16 @@ export const player = hudGameObjectStory(({ resources, gameObjectAction }) => {
 });
 
 /** ゲージ バッテリー最大値変更 プレイヤー側 */
-export const playerMaxBatteryChange = hudGameObjectStory(
-  ({ resources, gameObjectAction }) => {
-    const gauge = playerGauge({
-      resources,
-      gameObjectAction,
-      hp: 3100,
-      battery: 4,
-    });
-    maxBatteryChange(gauge).loop();
-    return [gauge.getObject3D()];
-  },
-);
+export const playerMaxBatteryChange = hudGameObjectStory(({ resources, gameObjectAction }) => {
+  const gauge = playerGauge({
+    resources,
+    gameObjectAction,
+    hp: 3100,
+    battery: 4,
+  });
+  maxBatteryChange(gauge).loop();
+  return [gauge.getObject3D()];
+});
 
 /** ゲージ 敵側 */
 export const enemy = hudGameObjectStory(({ resources, gameObjectAction }) => {
@@ -80,15 +78,13 @@ export const enemy = hudGameObjectStory(({ resources, gameObjectAction }) => {
 });
 
 /** ゲージ バッテリー最大値変更 敵側 */
-export const enemyMaxBatteryChange = hudGameObjectStory(
-  ({ resources, gameObjectAction }) => {
-    const gauge = enemyGauge({
-      resources,
-      gameObjectAction,
-      hp: 3100,
-      battery: 4,
-    });
-    maxBatteryChange(gauge).loop();
-    return [gauge.getObject3D()];
-  },
-);
+export const enemyMaxBatteryChange = hudGameObjectStory(({ resources, gameObjectAction }) => {
+  const gauge = enemyGauge({
+    resources,
+    gameObjectAction,
+    hp: 3100,
+    battery: 4,
+  });
+  maxBatteryChange(gauge).loop();
+  return [gauge.getObject3D()];
+});

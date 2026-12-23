@@ -5,9 +5,7 @@
  */
 export const extractCloser = (root: HTMLElement): HTMLImageElement => {
   const extracted = root.querySelector('[data-id="closer"]');
-  return extracted instanceof HTMLImageElement
-    ? extracted
-    : document.createElement("img");
+  return extracted instanceof HTMLImageElement ? extracted : document.createElement("img");
 };
 
 /**

@@ -8,9 +8,7 @@ import { DOMLayerProps } from "../props";
  * @param props レイヤープロパティ
  * @returns 生成結果
  */
-export function notifyBattleAction(
-  props: DOMLayerProps,
-): Observable<BattleSceneAction> {
+export function notifyBattleAction(props: DOMLayerProps): Observable<BattleSceneAction> {
   const { miniController, hamburgerMenu } = props;
   return merge(
     miniController.batteryPushNotifier().pipe(
@@ -25,19 +23,10 @@ export function notifyBattleAction(
     ),
     miniController
       .burstPushNotifier()
-      .pipe(
-        map(
-          ({ event }) => ({ type: "doBurstByMiniController", event }) as const,
-        ),
-      ),
+      .pipe(map(({ event }) => ({ type: "doBurstByMiniController", event }) as const)),
     miniController
       .pilotPushNotifier()
-      .pipe(
-        map(
-          ({ event }) =>
-            ({ type: "doPilotSkillByMiniController", event }) as const,
-        ),
-      ),
+      .pipe(map(({ event }) => ({ type: "doPilotSkillByMiniController", event }) as const)),
     hamburgerMenu
       .notifyBattleSimulatorStart()
       .pipe(map(() => ({ type: "battleSimulatorStart" }) as const)),

@@ -7,10 +7,7 @@ import { EpisodeSelectorProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onPlayPush(
-  props: Readonly<EpisodeSelectorProps>,
-  action: Readonly<PushDOM>,
-): void {
+export function onPlayPush(props: Readonly<EpisodeSelectorProps>, action: Readonly<PushDOM>): void {
   action.event.stopPropagation();
   action.event.preventDefault();
   const episode = props.episodeElements.find((v) => v.isChecked());

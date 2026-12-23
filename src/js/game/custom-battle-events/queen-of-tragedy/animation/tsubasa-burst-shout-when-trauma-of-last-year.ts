@@ -8,13 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const tsubasaBurstShoutWhenTraumaOfLastYear = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const tsubasaBurstShoutWhenTraumaOfLastYear = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `言ったはずだ 去年の${wbr}私とは${wbr}違うと`,
-    );
+    enemyPilotOnlyShout(props, "Tsubasa", `言ったはずだ 去年の${wbr}私とは${wbr}違うと`);
   });

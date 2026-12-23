@@ -4,6 +4,7 @@ import * as THREE from "three";
 
 import type { GameObjectAction } from "../../src/js/game/game-object/action/game-object-action";
 import type { ResourcesContainer } from "../../src/js/resource";
+
 import { loadFullResources } from "../../src/js/resource/loading/load-full-resources";
 import { StorybookResourceRoot } from "../storybook-resource-root";
 
@@ -67,9 +68,7 @@ export type Object3DsGeneratorParams = ResourcesContainer & {
  * @param params パラメータ
  * @returns スタブに追加するオブジェクト群
  */
-export type Object3DsGenerator = (
-  params: Object3DsGeneratorParams,
-) => Object3Ds;
+export type Object3DsGenerator = (params: Object3DsGeneratorParams) => Object3Ds;
 
 /** スタブのパラメータ */
 type StubParams = {

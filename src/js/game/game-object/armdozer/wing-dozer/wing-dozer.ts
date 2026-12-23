@@ -1,9 +1,10 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../../animation/animate";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { ArmdozerSprite } from "../armdozer-sprite";
+
+import { Animate } from "../../../../animation/animate";
 import { EmptyArmdozerSprite } from "../empty-armdozer-sprite";
 import { avoid } from "./animation/avoid";
 import { bowDown } from "./animation/bow-down";
@@ -25,10 +26,7 @@ import { upperToStand } from "./animation/upper-to-stand";
 import { upright } from "./animation/upright";
 import { uprightToStand } from "./animation/upright-to-stand";
 import { bindEventListeners } from "./procedure/bind-event-listeners";
-import {
-  createWingDozerProps,
-  PropsCreatorParams,
-} from "./props/create-wing-dozer-props";
+import { createWingDozerProps, PropsCreatorParams } from "./props/create-wing-dozer-props";
 import { WingDozerProps } from "./props/wing-dozer-props";
 
 /** コンストラクタのパラメータ */

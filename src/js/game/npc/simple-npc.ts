@@ -69,9 +69,7 @@ export class SimpleNPC implements NPC {
       return ZERO_BATTERY;
     }
 
-    const enemyCommand = lastState.effect.players.find(
-      (v) => v.playerId === enemyId,
-    );
+    const enemyCommand = lastState.effect.players.find((v) => v.playerId === enemyId);
     const enemy = lastState.players.find((v) => v.playerId === enemyId);
     const player = lastState.players.find((v) => v.playerId !== enemyId);
     if (!enemyCommand || !enemy || !player) {
@@ -90,8 +88,6 @@ export class SimpleNPC implements NPC {
       player,
       playerCommand,
     };
-    return isAttacker
-      ? this.attackRoutine(routineData)
-      : this.defenseRoutine(routineData);
+    return isAttacker ? this.attackRoutine(routineData) : this.defenseRoutine(routineData);
   }
 }

@@ -10,15 +10,10 @@ import { BattleSceneProps } from "../props";
  * @param props 戦闘シーンプロパティ
  * @returns アニメーションが完了したら発火するPromise
  */
-export function decisionByMiniController(
-  props: Readonly<BattleSceneProps>,
-): Animate {
+export function decisionByMiniController(props: Readonly<BattleSceneProps>): Animate {
   const { view } = props;
   return all(
-    view.dom.miniController
-      .decided()
-      .chain(delay(200))
-      .chain(view.dom.miniController.hidden()),
+    view.dom.miniController.decided().chain(delay(200)).chain(view.dom.miniController.hidden()),
     onStart(() => {
       view.dom.hamburgerMenu.disableBattleSimulator();
       view.dom.hamburgerMenu.disableStatusOpening();
@@ -26,8 +21,6 @@ export function decisionByMiniController(
     }),
     view.hud.gameObjects.timeScaleButton.close(),
     ...view.hud.players.map((p) => p.statusIcon.close()),
-    ...view.hud.players.map(({ predicatedDamage }) =>
-      predicatedDamage.hidden(),
-    ),
+    ...view.hud.players.map(({ predicatedDamage }) => predicatedDamage.hidden()),
   );
 }

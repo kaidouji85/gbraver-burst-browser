@@ -9,10 +9,7 @@ import { BurstButtonAnimationProps } from "./animation-props";
  * @param canBurst バースト可能かどうか、trueでバースト可能
  * @returns アニメーション
  */
-export function open(
-  props: BurstButtonAnimationProps,
-  canBurst: boolean,
-): Animate {
+export function open(props: BurstButtonAnimationProps, canBurst: boolean): Animate {
   const { model } = props;
   return onStart(() => {
     model.shouldPushNotifierStop = true;

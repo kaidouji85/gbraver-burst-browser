@@ -23,8 +23,7 @@ import { rootInnerHTML, RootInnerHTMLParams } from "../dom/root-inner-html";
 import { BattleHamburgerMenuProps } from "../props";
 
 /** BattleHamburgerMenuProps生成パラメーター */
-export type BattleHamburgerMenuPropsCreatorParams = RootInnerHTMLParams &
-  SEPlayerContainer;
+export type BattleHamburgerMenuPropsCreatorParams = RootInnerHTMLParams & SEPlayerContainer;
 
 /**
  * BattleHamburgerMenuPropsを生成する
@@ -51,8 +50,7 @@ export function createBattleHamburgerMenuProps(
   const retryCancelButton = extractRetryCancelButton(root);
 
   const endBattleConfirmDialog = extractEndBattleConfirmDialog(root);
-  const endBattleConfirmDialogCloser =
-    extractEndBattleConfirmDialogCloser(root);
+  const endBattleConfirmDialogCloser = extractEndBattleConfirmDialogCloser(root);
   const endBattleButton = extractEndBattleButton(root);
   const endBattleCancelButton = extractEndBattleCancelButton(root);
 

@@ -14,23 +14,15 @@ import { WebGLPixelRatioSchema } from "./web-gl-pixel-ratio";
 
 /** ブラウザ設定 zod schema */
 export const BrowserConfigSchema = z.object({
-  playerSelectorType: PlayerSelectorTypeSchema.catch(
-    DefaultConfig.playerSelectorType,
-  ),
+  playerSelectorType: PlayerSelectorTypeSchema.catch(DefaultConfig.playerSelectorType),
   webGLPixelRatio: WebGLPixelRatioSchema.catch(DefaultConfig.webGLPixelRatio),
   imageResolution: ImageResolutionSchema.catch(DefaultConfig.imageResolution),
   battleAnimationTimeScale: BattleAnimationTimeScaleSchema.catch(
     DefaultConfig.battleAnimationTimeScale,
   ),
-  battleControllerType: BattleControllerTypeSchema.catch(
-    DefaultConfig.battleControllerType,
-  ),
-  playerPilotVisibility: PlayerPilotVisibilitySchema.catch(
-    DefaultConfig.playerPilotVisibility,
-  ),
-  battleWindowFontSize: BattleWindowFontSizeSchema.catch(
-    DefaultConfig.battleWindowFontSize,
-  ),
+  battleControllerType: BattleControllerTypeSchema.catch(DefaultConfig.battleControllerType),
+  playerPilotVisibility: PlayerPilotVisibilitySchema.catch(DefaultConfig.playerPilotVisibility),
+  battleWindowFontSize: BattleWindowFontSizeSchema.catch(DefaultConfig.battleWindowFontSize),
   bgmVolume: SoundVolumeSchema.catch(DefaultConfig.bgmVolume),
   seVolume: SoundVolumeSchema.catch(DefaultConfig.seVolume),
   performanceStatsVisibility: PerformanceStatsVisibilitySchema.catch(

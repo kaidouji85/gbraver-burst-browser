@@ -15,9 +15,7 @@ export type PropsCreatorParams = ResourcesContainer & SEPlayerContainer;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createLightningBarrierProps(
-  params: PropsCreatorParams,
-): LightningBarrierProps {
+export function createLightningBarrierProps(params: PropsCreatorParams): LightningBarrierProps {
   const { resources } = params;
   return {
     ...params,

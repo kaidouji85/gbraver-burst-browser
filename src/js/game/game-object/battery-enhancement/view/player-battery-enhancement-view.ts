@@ -25,10 +25,7 @@ export class PlayerBatteryEnhancementView implements BatteryEnhancementView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const playerTurn = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_ENHANCEMENT,
-    ).texture;
+    const playerTurn = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_ENHANCEMENT).texture;
     this.#mesh = new HorizontalAnimationMesh({
       texture: playerTurn,
       maxAnimation: 1,

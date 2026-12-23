@@ -9,9 +9,7 @@ import { onPostNetworkErrorButtonPush } from "./on-post-network-error-button-pus
  * @param props ネットワークエラーダイアログのプロパティ
  * @returns アンサブスクライバ
  */
-export const bindEventListeners = (
-  props: NetworkErrorDialogProps,
-): Unsubscribable[] => {
+export const bindEventListeners = (props: NetworkErrorDialogProps): Unsubscribable[] => {
   return [
     domPushStream(props.postNetworkErrorButton).subscribe((action) => {
       onPostNetworkErrorButtonPush({ props, action });

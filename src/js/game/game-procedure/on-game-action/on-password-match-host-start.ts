@@ -29,11 +29,7 @@ export const onPasswordMatchHostStart = async (options: {
   await props.fader.fadeOut();
   const config = loadBrowserConfig();
   await Promise.race([
-    bindPlayerSelectAccordingToConfig(
-      props,
-      config.playerSelectorType,
-      "🔑あいことばを作る",
-    ),
+    bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "🔑あいことばを作る"),
     waitTime(MAX_LOADING_TIME),
   ]);
   await props.fader.fadeIn();

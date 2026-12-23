@@ -14,9 +14,7 @@ const TURN_START: GameState = {
  * @param activePlayerId アクティブプレイヤーのID
  * @returns 生成したゲームステート
  */
-const createTurnChange = (
-  reason: "Normal" | "ContinuousActive",
-): GameState => ({
+const createTurnChange = (reason: "Normal" | "ContinuousActive"): GameState => ({
   ...EMPTY_GAME_STATE,
   effect: { name: "TurnChange", reason, recoverBattery: 0 },
 });

@@ -35,8 +35,7 @@ export type Rematch = {
 };
 
 /** プライベートマッチ（ゲスト）のサブフロー */
-export type PrivateMatchGuestSubFlow =
-  PlayerSelect | Entry | Waiting | Battle | Rematch;
+export type PrivateMatchGuestSubFlow = PlayerSelect | Entry | Waiting | Battle | Rematch;
 
 /**
  * プライベートマッチ（ゲスト）

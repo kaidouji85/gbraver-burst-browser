@@ -1,6 +1,5 @@
-import fs from "node:fs/promises";
-
 import CleanCSS from "clean-css";
+import fs from "node:fs/promises";
 import postcss from "postcss";
 import postcssPresetEnv from "postcss-preset-env";
 

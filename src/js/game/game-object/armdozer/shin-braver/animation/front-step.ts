@@ -11,10 +11,7 @@ import { ShinBraverAnimationProps } from "./animation-props";
  * @param distance 移動距離を絶対値で指定する
  * @returns アニメーション
  */
-export function frontStep(
-  props: ShinBraverAnimationProps,
-  distance = 100,
-): Animate {
+export function frontStep(props: ShinBraverAnimationProps, distance = 100): Animate {
   const { model, sounds, se } = props;
   return tween(model.animation, (t) =>
     t.to({ frame: 0 }, 0).onStart(() => {
@@ -25,9 +22,7 @@ export function frontStep(
     .chain(
       all(
         tween(model.animation, (t) => t.to({ frame: 1 }, 300)),
-        tween(model.position, (t) =>
-          t.to({ x: `-${Math.abs(distance)}` }, 300),
-        ),
+        tween(model.position, (t) => t.to({ x: `-${Math.abs(distance)}` }, 300)),
       ),
     )
     .chain(delay(300))

@@ -14,20 +14,14 @@ import { progressGame } from "../progress-game";
  * @param action バースト発動アクション
  * @returns 処理が完了したら発火するPromise
  */
-export function onBurst(
-  props: Readonly<BattleSceneProps>,
-  action: DoBurst,
-): void {
+export function onBurst(props: Readonly<BattleSceneProps>, action: DoBurst): void {
   props.exclusive.execute(async () => {
     action.event.stopPropagation();
     props.view.dom.hamburgerMenu.close();
     const burstCommand: BurstCommand = {
       type: "BURST_COMMAND",
     };
-    const { isCommandCanceled } = await doBurstEventIfNeeded(
-      props,
-      burstCommand,
-    );
+    const { isCommandCanceled } = await doBurstEventIfNeeded(props, burstCommand);
     if (isCommandCanceled) {
       return;
     }

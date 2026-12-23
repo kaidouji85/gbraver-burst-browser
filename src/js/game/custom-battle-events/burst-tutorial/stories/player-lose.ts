@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -23,29 +24,19 @@ export const playerLose = async (props: CustomBattleEventProps) => {
   ]);
   activeLeftMessageWindowWithFace(props, "Raito");
   await scrollLeftMessages(props, [
-    [
-      "ライト",
-      `「どや${wbr}大田高校${wbr} これが${wbr}台東高校の${wbr}実力や」`,
-    ],
+    ["ライト", `「どや${wbr}大田高校${wbr} これが${wbr}台東高校の${wbr}実力や」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「……これが${wbr}上級生の${wbr}力」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「……これが${wbr}上級生の${wbr}力」`]]);
   await refreshConversation(props);
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [["ガイ", "「双方 姿勢を正して 礼!!」"]]);
   await refreshConversation(props, 100);
   activeLeftMessageWindowWithFace(props, "Raito");
-  props.view.dom.leftMessageWindow.messages([
-    "ライト",
-    `「ありがとう${wbr}ございました」`,
-  ]);
+  props.view.dom.leftMessageWindow.messages(["ライト", `「ありがとう${wbr}ございました」`]);
   props.view.dom.leftMessageWindow.scrollUp();
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「ありがとう${wbr}ございました」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「ありがとう${wbr}ございました」`]]);
   invisibleAllMessageWindows(props);
 };

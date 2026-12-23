@@ -8,10 +8,7 @@ import { GameProps } from "../../game-props";
  * @param props プロパティ
  * @param dialog ダイアログ
  */
-export const switchPlayerPickerDialog = (
-  props: GameProps,
-  dialog: PlayerPickerDialog,
-) =>
+export const switchPlayerPickerDialog = (props: GameProps, dialog: PlayerPickerDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([

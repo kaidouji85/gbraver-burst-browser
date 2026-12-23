@@ -6,10 +6,6 @@ import { MessageWindowProps } from "../props";
  * @param props メッセージウインドウのプロパティ
  * @returns 取得結果
  */
-export function getTargetFaceGraphic(
-  props: Readonly<MessageWindowProps>,
-): FaceGraphic {
-  return props.facePosition === "Left"
-    ? props.leftFaceGraphic
-    : props.rightFaceGraphic;
+export function getTargetFaceGraphic(props: Readonly<MessageWindowProps>): FaceGraphic {
+  return props.facePosition === "Left" ? props.leftFaceGraphic : props.rightFaceGraphic;
 }

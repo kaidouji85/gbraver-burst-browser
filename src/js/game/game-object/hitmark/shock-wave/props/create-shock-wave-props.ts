@@ -20,15 +20,12 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createShockWaveProps(
-  params: PropsCreatorParams,
-): ShockWaveProps {
+export function createShockWaveProps(params: PropsCreatorParams): ShockWaveProps {
   const { initialModel, resources } = params;
   return {
     ...params,
     model: initialModel,
     hitSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.MECHA_IMPACT) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.MECHA_IMPACT) ?? createEmptySoundResource(),
   };
 }

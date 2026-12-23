@@ -2,9 +2,10 @@ import type {
   CommandCanceled,
   PilotSkillSelectedEventProps,
 } from "../../../scenes/td-scenes/battle/custom-battle-event";
+import type { ZeroDefenseTutorialState } from "../state";
+
 import { focusOutPilotButton, isPilotButtonFocused } from "../../focus";
 import { ZeroDefenseTutorialProps } from "../props";
-import type { ZeroDefenseTutorialState } from "../state";
 
 /** イベント終了情報 */
 type Ret = {

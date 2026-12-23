@@ -11,9 +11,7 @@ import { selfInitiatedPilotSkill } from "../../stories/self-intiated-pilot-skill
 export async function executeSelfInitiatedPilotSkillIfNeeded(
   props: Readonly<LastStateEventProps & ZeroDefenseTutorialProps>,
 ): Promise<ZeroDefenseTutorialState> {
-  const hasPilotSkill = props.update.some(
-    (state) => state.effect.name === "PilotSkillEffect",
-  );
+  const hasPilotSkill = props.update.some((state) => state.effect.name === "PilotSkillEffect");
   if (hasPilotSkill && !props.eventState.isExplainedPilotSkillAtZeroBattery) {
     await selfInitiatedPilotSkill(props);
     return props.eventState;

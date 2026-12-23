@@ -16,10 +16,8 @@ export type Elements = {
  */
 export function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const text: HTMLElement =
-    root.querySelector(`[data-id="${ids.text}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.text}"]`) ?? document.createElement("div");
   const bar: HTMLElement =
-    root.querySelector(`[data-id="${ids.bar}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.bar}"]`) ?? document.createElement("div");
   return { text, bar };
 }

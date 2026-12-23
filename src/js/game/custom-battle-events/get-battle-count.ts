@@ -8,9 +8,7 @@ import { Battle, GameState, GameStateX, PlayerId } from "gbraver-burst-core";
 function extractBattle(stateHistory: GameState[]): GameStateX<Battle>[] {
   return stateHistory.reduce(
     (battles: GameStateX<Battle>[], state: GameState) =>
-      state.effect.name === "Battle"
-        ? [...battles, { ...state, effect: state.effect }]
-        : battles,
+      state.effect.name === "Battle" ? [...battles, { ...state, effect: state.effect }] : battles,
     [],
   );
 }
@@ -30,11 +28,6 @@ export function getBattleCount(stateHistory: GameState[]): number {
  * @param playerId プレイヤーID
  * @returns 戦闘回数
  */
-export function getPlayerBattleCount(
-  stateHistory: GameState[],
-  playerId: PlayerId,
-): number {
-  return extractBattle(stateHistory).filter(
-    (battle) => battle.effect.attacker === playerId,
-  ).length;
+export function getPlayerBattleCount(stateHistory: GameState[], playerId: PlayerId): number {
+  return extractBattle(stateHistory).filter((battle) => battle.effect.attacker === playerId).length;
 }

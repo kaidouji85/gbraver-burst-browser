@@ -20,10 +20,6 @@ export function onStateAnimation(
 ): Animate {
   const conditionalAnimations: ConditionalAnimation<
     CustomStateAnimationProps & PilotSkillTutorial01Props
-  >[] = [
-    ...tsubasaShout,
-    ...shinyaShout,
-    invisibleShoutMessageWindowWhenTurnChange,
-  ];
+  >[] = [...tsubasaShout, ...shinyaShout, invisibleShoutMessageWindowWhenTurnChange];
   return getAnimationIfConditionMet(props, conditionalAnimations) ?? empty();
 }

@@ -11,8 +11,10 @@ import { PilotSkillAnimationParamX } from "./animation-param";
  * パイロットスキル ライト アニメーションパラメータ
  * @template SKILL パイロットスキル
  */
-export type RaitoAnimationParam<SKILL extends PilotSkill> =
-  PilotSkillAnimationParamX<SKILL, RaitoHUD>;
+export type RaitoAnimationParam<SKILL extends PilotSkill> = PilotSkillAnimationParamX<
+  SKILL,
+  RaitoHUD
+>;
 
 /** イン アニメーション時間 */
 const inDuration = 400;
@@ -38,9 +40,7 @@ function focusToPilotSkillPlayer(param: RaitoAnimationParam<PilotSkill>) {
  * @param param パラメータ
  * @returns アニメーション
  */
-function raitoDamageHalved(
-  param: RaitoAnimationParam<DamageHalvedSkill>,
-): Animate {
+function raitoDamageHalved(param: RaitoAnimationParam<DamageHalvedSkill>): Animate {
   return all(
     param.pilot.cutIn.show(),
     focusToPilotSkillPlayer(param),
@@ -67,9 +67,7 @@ function raitoDamageHalved(
  * @param param パラメータ
  * @returns アニメーション
  */
-export function raitoAnimation(
-  param: RaitoAnimationParam<PilotSkill>,
-): Animate {
+export function raitoAnimation(param: RaitoAnimationParam<PilotSkill>): Animate {
   if (param.skill.type === "DamageHalvedSkill") {
     const skill: DamageHalvedSkill = param.skill;
     return raitoDamageHalved({ ...param, skill });

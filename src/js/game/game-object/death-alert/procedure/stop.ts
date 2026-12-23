@@ -16,10 +16,7 @@ export const stop = (props: DeathAlertProps, duration: number): void => {
   props.isPlaying = false;
   props.tweenGroup.update();
   props.tweenGroup.removeAll();
-  all(
-    changeOpacity(props.model, 0, duration),
-    changeMargin(props.model, 0, duration),
-  ).play({
+  all(changeOpacity(props.model, 0, duration), changeMargin(props.model, 0, duration)).play({
     group: props.tweenGroup,
   });
   props.sounds.deathAlert.sound.stop();

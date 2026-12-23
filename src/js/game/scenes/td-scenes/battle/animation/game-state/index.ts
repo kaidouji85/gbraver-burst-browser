@@ -35,10 +35,7 @@ import { updateRemainingTurnAnimation } from "./update-remaining-turn";
  * @param gameState 変換対象のゲームステート
  * @returns アニメーション
  */
-export function stateAnimation(
-  props: StateAnimationProps,
-  gameState: GameState,
-): Animate {
+export function stateAnimation(props: StateAnimationProps, gameState: GameState): Animate {
   if (gameState.effect.name === "StartGame") {
     const effect: StartGame = gameState.effect;
     return startGameAnimation(props, { ...gameState, effect });

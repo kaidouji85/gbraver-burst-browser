@@ -38,19 +38,13 @@ const damagedPlayer = (playerId: PlayerId): PlayerState => ({
 });
 
 test("ゲーム参加プレイヤー全員であることを判定できる", () => {
-  expect(
-    isAllPlayerNoDamage([noDamagePlayer("p1"), noDamagePlayer("p2")]),
-  ).toBe(true);
+  expect(isAllPlayerNoDamage([noDamagePlayer("p1"), noDamagePlayer("p2")])).toBe(true);
 });
 
 test("一人でもダメージを負っていたら、falseを返す", () => {
-  expect(isAllPlayerNoDamage([noDamagePlayer("p1"), damagedPlayer("p2")])).toBe(
-    false,
-  );
+  expect(isAllPlayerNoDamage([noDamagePlayer("p1"), damagedPlayer("p2")])).toBe(false);
 });
 
 test("全員ダメージを負っていたら、falseを返す", () => {
-  expect(isAllPlayerNoDamage([damagedPlayer("p1"), damagedPlayer("p2")])).toBe(
-    false,
-  );
+  expect(isAllPlayerNoDamage([damagedPlayer("p1"), damagedPlayer("p2")])).toBe(false);
 });

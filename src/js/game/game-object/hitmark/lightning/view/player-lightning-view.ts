@@ -23,10 +23,7 @@ export class PlayerLightningView implements LightningView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.HITMARK_LIGHTNING_RING,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.HITMARK_LIGHTNING_RING);
     this.#mesh = new HorizontalAnimationMesh({
       texture: texture,
       maxAnimation: MAX_ANIMATION,

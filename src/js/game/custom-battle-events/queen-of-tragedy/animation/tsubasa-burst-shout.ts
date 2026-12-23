@@ -10,9 +10,5 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  */
 export const tsubasaBurstShout = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Tsubasa",
-      `これで${wbr}終わりでは${wbr}ないぞ ユウヤ`,
-    );
+    enemyPilotOnlyShout(props, "Tsubasa", `これで${wbr}終わりでは${wbr}ないぞ ユウヤ`);
   });

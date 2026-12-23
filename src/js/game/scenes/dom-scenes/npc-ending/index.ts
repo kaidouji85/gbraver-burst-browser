@@ -1,11 +1,9 @@
 import { Observable, Unsubscribable } from "rxjs";
 
 import type { DOMScene } from "../dom-scene";
+
 import { bindEventListeners } from "./procedures/bind-event-listeners";
-import {
-  createNPCEndingProps,
-  PropsCreatorParams,
-} from "./procedures/create-npc-ending-props";
+import { createNPCEndingProps, PropsCreatorParams } from "./procedures/create-npc-ending-props";
 import { playBGM } from "./procedures/play-bgm";
 import { waitUntilLoaded } from "./procedures/wait-until-loaded";
 import { NPCEndingProps } from "./props";

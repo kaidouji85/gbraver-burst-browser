@@ -12,9 +12,7 @@ import { rootInnerHTML } from "../dom/root-inner-html";
 import { PrivateMatchQRCodeReaderProps } from "../props";
 
 /** プライベートマッチQRコードリーダーのパラメータ */
-export type PropsCreatorParams = ResourcesContainer &
-  SEPlayerContainer &
-  GameLoopContainer;
+export type PropsCreatorParams = ResourcesContainer & SEPlayerContainer & GameLoopContainer;
 
 /**
  * PrivateMatchQRCodeReaderPropsを生成する
@@ -31,16 +29,14 @@ export function createPrivateMatchQRCodeReaderProps(
 
   const cameraCanvas = extractCameraCanvas(root);
   const canvas =
-    cameraCanvas.getContext("2d", { willReadFrequently: true }) ??
-    new CanvasRenderingContext2D();
+    cameraCanvas.getContext("2d", { willReadFrequently: true }) ?? new CanvasRenderingContext2D();
 
   const video = document.createElement("video");
 
   const closer = extractCloser(root);
 
   const changeValue =
-    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
 
   const notificationOfReadQRCode = new Subject<string>();
   const notificationOfClose = new Subject<void>();

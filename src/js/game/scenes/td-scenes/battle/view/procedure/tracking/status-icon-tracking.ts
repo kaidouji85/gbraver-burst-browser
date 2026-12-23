@@ -14,11 +14,7 @@ export function statusIconTracking(params: TrackingParams) {
     }
 
     const origin = armdozer.sprite().statusIconPosition;
-    const hudCoordinate = toHUDCoordinate(
-      origin,
-      td.camera.getCamera(),
-      rendererDOM,
-    );
+    const hudCoordinate = toHUDCoordinate(origin, td.camera.getCamera(), rendererDOM);
     statusIcon.getObject3D().position.x = hudCoordinate.x;
     statusIcon.getObject3D().position.y = hudCoordinate.y;
   });

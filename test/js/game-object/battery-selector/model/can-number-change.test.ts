@@ -1,4 +1,5 @@
 import type { BatterySelectorModel } from "../../../../../src/js/game/game-object/battery-selector/model";
+
 import { canNumberChanged } from "../../../../../src/js/game/game-object/battery-selector/model/can-number-change";
 import { EMPTY_BATTERY_SELECTOR } from "../../../../data/battery-selector-model";
 

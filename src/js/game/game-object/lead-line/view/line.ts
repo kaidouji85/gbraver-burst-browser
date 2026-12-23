@@ -4,10 +4,7 @@ import { SPRITE_RENDER_ORDER } from "../../render-order";
 import { BaseLineLength } from "./base-line-length";
 
 /** 線メッシュ */
-export type LineMesh = THREE.Mesh<
-  THREE.BufferGeometry,
-  THREE.MeshBasicMaterial
->;
+export type LineMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
 
 /**
  * 線メッシュを生成する
@@ -15,10 +12,7 @@ export type LineMesh = THREE.Mesh<
  * @param width 線の幅
  * @returns 生成結果
  */
-export function createLine(
-  color: THREE.ColorRepresentation,
-  width: number,
-): LineMesh {
+export function createLine(color: THREE.ColorRepresentation, width: number): LineMesh {
   const geometry = new THREE.BufferGeometry().setFromPoints([
     new THREE.Vector3(BaseLineLength, 0, 0),
     new THREE.Vector3(0, width / 2, 0),

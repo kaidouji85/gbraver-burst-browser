@@ -13,9 +13,7 @@ import { onPilotSelectorPrev } from "./on-pilot-selector-prev";
  * @param props シーンプロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: Readonly<PlayerSelectProps>,
-): Unsubscribable[] {
+export function bindEventListeners(props: Readonly<PlayerSelectProps>): Unsubscribable[] {
   return [
     props.armdozerSelector.notifyChanges().subscribe((v) => {
       onArmdozerChange(props, v);

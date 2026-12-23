@@ -14,7 +14,6 @@ export class PowerUpSounds {
    */
   constructor(resources: Resources) {
     this.benefitEffect =
-      resources.sounds.find((v) => v.id === SOUND_IDS.BENEFIT_EFFECT) ??
-      createEmptySoundResource();
+      resources.sounds.find((v) => v.id === SOUND_IDS.BENEFIT_EFFECT) ?? createEmptySoundResource();
   }
 }

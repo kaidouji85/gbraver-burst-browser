@@ -11,8 +11,7 @@ import template from "./root-inner-html.mustache?raw";
  * @returns 生成結果
  */
 export function rootInnerHTML(resources: Resources): string {
-  const closerPath =
-    resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
   return Mustache.render(template, {
     ROOT_CLASS,
     closerPath,

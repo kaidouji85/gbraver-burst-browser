@@ -1,13 +1,8 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import type { NPC } from "./npc";
 import type { SimpleRoutine } from "./simple-npc";
+
 import { SimpleNPC } from "./simple-npc";
 
 /** 0バッテリー */
@@ -21,9 +16,7 @@ const ZERO_BATTERY: Command = {
  * バッテリー1を出すルーチン
  */
 const oneBatteryRoutine: SimpleRoutine = (data) => {
-  const battery1 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const battery1 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   return battery1 ?? ZERO_BATTERY;
 };
 
@@ -32,8 +25,7 @@ const oneBatteryRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function oneBatteryNeoLandozerNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.NEO_LANDOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.NEO_LANDOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.GAI) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, oneBatteryRoutine, oneBatteryRoutine);
 }
@@ -43,8 +35,7 @@ export function oneBatteryNeoLandozerNPC(): NPC {
  * @returns NPC
  */
 export function oneBatteryShinBraverNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, oneBatteryRoutine, oneBatteryRoutine);
 }
@@ -54,8 +45,7 @@ export function oneBatteryShinBraverNPC(): NPC {
  * @returns NPC
  */
 export function oneBatteryGenesisBraverNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, oneBatteryRoutine, oneBatteryRoutine);
 }

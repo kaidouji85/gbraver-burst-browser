@@ -1,11 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  invokeBurst,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, invokeBurst, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { getMinimumBeatDownBattery } from "./get-minimum-beat-down-battery";
 import { getMinimumGuardBattery } from "./get-minimum-guard-battery";
@@ -36,9 +29,7 @@ const getAttackRoutineConditions = (data: SimpleRoutineData) => {
     : data.enemy;
   return {
     burst: data.commands.find((v) => v.type === "BURST_COMMAND"),
-    isBuffedPower: data.enemy.armdozer.effects.some(
-      (e) => e.type === "CorrectPower",
-    ),
+    isBuffedPower: data.enemy.armdozer.effects.some((e) => e.type === "CorrectPower"),
     minimumBeatDownBatteryAfterPlayerBurst: getMinimumBeatDownBattery(
       data.enemy,
       playerStatusIfBurst,
@@ -114,13 +105,8 @@ const getDefenseRoutineConditions = (data: SimpleRoutineData) => ({
  * 防御ルーチン
  */
 const defenseRoutine: SimpleRoutine = (data) => {
-  const {
-    burst,
-    pilot,
-    hasTurnStartBatteryCorrect,
-    optimalDefenseBattery,
-    minimumSurviveBattery,
-  } = getDefenseRoutineConditions(data);
+  const { burst, pilot, hasTurnStartBatteryCorrect, optimalDefenseBattery, minimumSurviveBattery } =
+    getDefenseRoutineConditions(data);
   let selectedCommand: Command = {
     type: "BATTERY_COMMAND",
     battery: data.enemy.armdozer.battery,
@@ -134,10 +120,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
     const battery = data.enemy.armdozer.battery;
     selectedCommand = { type: "BATTERY_COMMAND", battery };
   } else if (optimalDefenseBattery.isExist && minimumSurviveBattery.isExist) {
-    const battery = Math.max(
-      optimalDefenseBattery.value,
-      minimumSurviveBattery.value,
-    );
+    const battery = Math.max(optimalDefenseBattery.value, minimumSurviveBattery.value);
     selectedCommand = { type: "BATTERY_COMMAND", battery };
   } else if (minimumSurviveBattery.isExist) {
     const battery = minimumSurviveBattery.value;
@@ -153,8 +136,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function veryHardShinBraver(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.TSUBASA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

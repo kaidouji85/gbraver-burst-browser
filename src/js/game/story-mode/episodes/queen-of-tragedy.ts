@@ -26,9 +26,7 @@ export const QueenOfTragedy: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_QUEEN_OF_TRAGEDY,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ??
-      Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.YUUYA) ?? Pilots[0],
   },
   npc: wingDozerNPCForQueenOfTragedy(),

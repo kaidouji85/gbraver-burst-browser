@@ -7,10 +7,7 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @param armdozerId 変更したアームドーザID
  */
-export function onArmdozerChange(
-  props: PlayerSelectProps,
-  armdozerId: ArmdozerId,
-): void {
+export function onArmdozerChange(props: PlayerSelectProps, armdozerId: ArmdozerId): void {
   props.armdozerId = armdozerId;
   props.armdozerBustShot.switch(armdozerId);
 }

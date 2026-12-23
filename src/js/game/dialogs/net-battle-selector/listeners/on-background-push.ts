@@ -6,10 +6,7 @@ import { NetBattleSelectorDialogProps } from "../props";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onBackgroundPush(
-  props: NetBattleSelectorDialogProps,
-  action: PushDOM,
-): void {
+export function onBackgroundPush(props: NetBattleSelectorDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

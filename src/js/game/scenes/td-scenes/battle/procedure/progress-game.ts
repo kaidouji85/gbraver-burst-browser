@@ -25,9 +25,7 @@ const repeatProgressWhenUnselectable = async (
       break;
     }
 
-    const playerCommand = lastState.effect.players.find(
-      (v) => v.playerId === props.playerId,
-    );
+    const playerCommand = lastState.effect.players.find((v) => v.playerId === props.playerId);
     if (!playerCommand || playerCommand.selectable) {
       break;
     }
@@ -71,10 +69,7 @@ const onGameEnd = async (
  * @param command プレイヤーが入力したコマンド
  * @returns 処理が完了したら発火するPromise
  */
-export async function progressGame(
-  props: BattleSceneProps,
-  command: Command,
-): Promise<void> {
+export async function progressGame(props: BattleSceneProps, command: Command): Promise<void> {
   const updates = await repeatProgressWhenUnselectable(props, command);
   const isEmpty = updates.flat().length === 0;
   if (isEmpty) {

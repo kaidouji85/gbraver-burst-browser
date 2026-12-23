@@ -20,8 +20,7 @@ export const deleteUnusedResources = (options: {
 }): Resources => {
   const { resources, deletionArmdozerIds, deletionPilotIds } = options;
   const shouldDelete = (t: ResourceType) =>
-    (t.type === "DynamicArmdozer" &&
-      deletionArmdozerIds.includes(t.armdozerId)) ||
+    (t.type === "DynamicArmdozer" && deletionArmdozerIds.includes(t.armdozerId)) ||
     (t.type === "DynamicPilot" && deletionPilotIds.includes(t.pilotId));
 
   const { deleteGltfs, keepGltfs } = R.groupBy(

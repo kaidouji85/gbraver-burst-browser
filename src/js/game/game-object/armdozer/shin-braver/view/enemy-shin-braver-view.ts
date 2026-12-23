@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../../resource";
 import type { ShinBraverModel } from "../model/shin-braver-model";
+
 import { PlayerShinBraverView } from "./player-shin-braver-view";
 
 /**

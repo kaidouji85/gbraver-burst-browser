@@ -21,11 +21,6 @@ export function afterStateAnimation(
 ): Animate {
   const conditionalAnimations: ConditionalAnimation<
     CustomStateAnimationProps & ConfrontationTwoBraverProps
-  >[] = [
-    ...shinyaHasAdvantage,
-    ...yuuyaHasAdvantage,
-    ...evenMatch,
-    ...yuuyaActivateSkillToSurvive,
-  ];
+  >[] = [...shinyaHasAdvantage, ...yuuyaHasAdvantage, ...evenMatch, ...yuuyaActivateSkillToSurvive];
   return getAnimationIfConditionMet(props, conditionalAnimations) ?? empty();
 }

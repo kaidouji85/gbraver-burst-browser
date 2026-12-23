@@ -13,9 +13,7 @@ export type PropsCreatorParams = {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createNeoLandozerCutInProps(
-  params: PropsCreatorParams,
-): NeoLandozerCutInProps {
+export function createNeoLandozerCutInProps(params: PropsCreatorParams): NeoLandozerCutInProps {
   const { view } = params;
   return {
     model: createInitialValue(),

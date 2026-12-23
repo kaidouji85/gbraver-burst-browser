@@ -6,10 +6,7 @@ import { NetworkContext } from "../network-context";
 import { Online } from "../network-context/online";
 import { MAX_LOADING_TIME } from "../scenes/dom-scenes/dom-scene-binder/max-loading-time";
 import { Title } from "../scenes/dom-scenes/title";
-import {
-  LoggedInAccount,
-  TitleAccount,
-} from "../scenes/dom-scenes/title/title-account";
+import { LoggedInAccount, TitleAccount } from "../scenes/dom-scenes/title/title-account";
 import { switchTitle } from "./switch-scene/switch-title";
 
 /**

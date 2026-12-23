@@ -1,5 +1,6 @@
-import { ACCOUNT_MENU_CLASS } from "../dom/class-name";
 import type { TitleProps } from "../props";
+
+import { ACCOUNT_MENU_CLASS } from "../dom/class-name";
 
 /**
  * アカウントメニューを開くヘルパー関数

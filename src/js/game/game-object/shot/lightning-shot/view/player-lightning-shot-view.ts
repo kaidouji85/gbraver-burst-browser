@@ -26,10 +26,7 @@ export class PlayerLightningShotView implements LightningShotView {
    */
   constructor(options: ResourcesContainer) {
     const { resources } = options;
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.LIGHTNING_SHOT,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.LIGHTNING_SHOT);
     this.#mesh = new HorizontalAnimationMesh({
       texture,
       maxAnimation: 8,

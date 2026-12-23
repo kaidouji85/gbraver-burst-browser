@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import { activeRightMessageWindowWithFace } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
 import { scrollRightMessages } from "../../scroll-messages";
@@ -14,9 +15,7 @@ export const shouldDefense5 = async (props: CustomBattleEventProps) => {
   await scrollRightMessages(props, [
     ["ツバサ", `「待て${wbr} シンヤ`],
     [`あと${wbr}一撃でも${wbr}食らえば${wbr} 君の${wbr}負けだぞ`],
-    [
-      `ライトは${wbr}恐らく${wbr}4攻撃を${wbr}してくるから${wbr} 5防御で${wbr}回避${wbr}するんだ」`,
-    ],
+    [`ライトは${wbr}恐らく${wbr}4攻撃を${wbr}してくるから${wbr} 5防御で${wbr}回避${wbr}するんだ」`],
   ]);
   await refreshConversation(props, 100);
 };

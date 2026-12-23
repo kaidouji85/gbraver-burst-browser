@@ -2,15 +2,9 @@ import { Observable, ReplaySubject } from "rxjs";
 
 import { Resources } from "..";
 import { loadCanvasImage } from "../canvas-image/load-canvas-image";
-import {
-  CanvasImageConfig,
-  CanvasImageResource,
-} from "../canvas-image/resource";
+import { CanvasImageConfig, CanvasImageResource } from "../canvas-image/resource";
 import { loadCubeTexture } from "../cube-texture/load-cube-texture";
-import {
-  CubeTextureConfig,
-  CubeTextureResource,
-} from "../cube-texture/resource";
+import { CubeTextureConfig, CubeTextureResource } from "../cube-texture/resource";
 import { loadGlTF } from "../gltf/load-gltf";
 import { GlTFConfig, GlTFResource } from "../gltf/resource";
 import { getAllPaths } from "../path/get-all-paths";
@@ -63,21 +57,15 @@ type LoadingPromises = {
  */
 function startLoading(params: LoadingStartParams): LoadingPromises {
   return {
-    gltfLoadings: params.gltfConfigs.map((v) =>
-      loadGlTF(params.resourceRoot, v),
-    ),
-    textureLoadings: params.textureConfigs.map((v) =>
-      loadTexture(params.resourceRoot, v),
-    ),
+    gltfLoadings: params.gltfConfigs.map((v) => loadGlTF(params.resourceRoot, v)),
+    textureLoadings: params.textureConfigs.map((v) => loadTexture(params.resourceRoot, v)),
     cubeTextureLoadings: params.cubeTextureConfigs.map((v) =>
       loadCubeTexture(params.resourceRoot, v),
     ),
     canvasImageLoadings: params.canvasImageConfigs.map((v) =>
       loadCanvasImage(params.resourceRoot, v),
     ),
-    soundLoadings: params.soundConfigs.map((v) =>
-      loadSound(params.resourceRoot, v),
-    ),
+    soundLoadings: params.soundConfigs.map((v) => loadSound(params.resourceRoot, v)),
   };
 }
 
@@ -86,9 +74,7 @@ function startLoading(params: LoadingStartParams): LoadingPromises {
  * @param loadings 読み込みPromise
  * @returns 生成結果
  */
-function createLoadingActions(
-  loadings: LoadingPromises,
-): Observable<LoadingActions> {
+function createLoadingActions(loadings: LoadingPromises): Observable<LoadingActions> {
   const loadingActions = new ReplaySubject<LoadingActions>(1);
   const allLoadings = [
     ...loadings.gltfLoadings,
@@ -121,14 +107,13 @@ async function createResources(
   loading: LoadingPromises,
   resourceRoot: ResourceRoot,
 ): Promise<Resources> {
-  const [gltfs, textures, cubeTextures, canvasImages, sounds] =
-    await Promise.all([
-      Promise.all(loading.gltfLoadings),
-      Promise.all(loading.textureLoadings),
-      Promise.all(loading.cubeTextureLoadings),
-      Promise.all(loading.canvasImageLoadings),
-      Promise.all(loading.soundLoadings),
-    ]);
+  const [gltfs, textures, cubeTextures, canvasImages, sounds] = await Promise.all([
+    Promise.all(loading.gltfLoadings),
+    Promise.all(loading.textureLoadings),
+    Promise.all(loading.cubeTextureLoadings),
+    Promise.all(loading.canvasImageLoadings),
+    Promise.all(loading.soundLoadings),
+  ]);
   const paths = getAllPaths(resourceRoot);
   return {
     rootPath: resourceRoot,

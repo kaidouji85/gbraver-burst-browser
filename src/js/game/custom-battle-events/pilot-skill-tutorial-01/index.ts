@@ -11,10 +11,7 @@ import { afterLastState } from "./procedures/after-last-state";
 import { beforeLastState as beforeLastState } from "./procedures/before-last-state";
 import { onBatteryCommandSelected } from "./procedures/on-battery-command-selected";
 import { onStateAnimation } from "./procedures/on-state-animation";
-import {
-  createPilotSkillTutorial01Props,
-  PilotSkillTutorial01Props,
-} from "./props";
+import { createPilotSkillTutorial01Props, PilotSkillTutorial01Props } from "./props";
 
 /** パイロットスキルチュートリアル（前半） */
 class PilotSkillTutorial01 extends EmptyCustomBattleEvent {

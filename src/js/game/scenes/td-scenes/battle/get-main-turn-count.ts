@@ -34,7 +34,5 @@ export const getMainTurnCount = (options: {
     state.effect.name === "TurnChange" &&
     state.effect.reason === "Normal" &&
     state.activePlayerId === playerId;
-  return stateHistory.filter(
-    (s) => isPlayerStartingGame(s) || isPlayerNormalTurnChange(s),
-  ).length;
+  return stateHistory.filter((s) => isPlayerStartingGame(s) || isPlayerNormalTurnChange(s)).length;
 };

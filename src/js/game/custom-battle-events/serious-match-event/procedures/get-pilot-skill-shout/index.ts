@@ -46,8 +46,6 @@ export function getPilotSkillShout(
     return null;
   }
 
-  const shoutFunc = isPilotSkillInvokerActive
-    ? pilotShout.attack
-    : pilotShout.defense;
+  const shoutFunc = isPilotSkillInvokerActive ? pilotShout.attack : pilotShout.defense;
   return shoutFunc(pilotSkillInvoker);
 }

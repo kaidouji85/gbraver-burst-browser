@@ -14,11 +14,7 @@ export function toHUDCoordinate(
   camera: THREE.PerspectiveCamera,
   rendererDOM: HTMLElement,
 ): HUDCoordinate {
-  const origin = new THREE.Vector3(
-    tdCoordinate.x,
-    tdCoordinate.y,
-    tdCoordinate.z,
-  );
+  const origin = new THREE.Vector3(tdCoordinate.x, tdCoordinate.y, tdCoordinate.z);
   origin.project(camera);
   return {
     x: (origin.x * rendererDOM.clientWidth) / 2,

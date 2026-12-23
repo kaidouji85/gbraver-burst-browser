@@ -11,10 +11,7 @@ export const tsubasaFinish: ConditionalAnimation<
 > = (props) => {
   const { stateHistory, currentState, enemyId } = props;
   const { effect } = currentState;
-  const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(
-    stateHistory,
-    enemyId,
-  );
+  const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(stateHistory, enemyId);
 
   if (
     effect.name === "BatteryDeclaration" &&

@@ -1,6 +1,7 @@
+import type { SkyBrightnessModel } from "../model/sky-brightness-model";
+
 import { Animate } from "../../../../animation/animate";
 import { tween } from "../../../../animation/tween";
-import type { SkyBrightnessModel } from "../model/sky-brightness-model";
 
 /**
  * 空の明るさを変更する
@@ -10,11 +11,7 @@ import type { SkyBrightnessModel } from "../model/sky-brightness-model";
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-export function brightness(
-  model: SkyBrightnessModel,
-  value: number,
-  duration: number,
-): Animate {
+export function brightness(model: SkyBrightnessModel, value: number, duration: number): Animate {
   return tween(model, (t) =>
     t.to(
       {

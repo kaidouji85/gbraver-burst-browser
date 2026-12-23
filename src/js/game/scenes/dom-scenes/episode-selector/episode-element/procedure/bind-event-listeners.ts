@@ -9,9 +9,7 @@ import { onRootPush } from "./on-root-push";
  * @param props プロパティ
  * @returns サンサブスクライバ
  */
-export function bindEventListeners(
-  props: Readonly<EpisodeElementProps>,
-): Unsubscribable[] {
+export function bindEventListeners(props: Readonly<EpisodeElementProps>): Unsubscribable[] {
   return [
     domPushStream(props.root).subscribe((action) => {
       onRootPush({ props, action });

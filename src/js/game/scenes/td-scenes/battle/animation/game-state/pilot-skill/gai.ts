@@ -11,8 +11,7 @@ import { PilotSkillAnimationParamX } from "./animation-param";
  * パイロットスキル ガイ アニメーションパラメータ
  * @template SKILL パイロットスキル
  */
-export type GaiAnimationParam<SKILL extends PilotSkill> =
-  PilotSkillAnimationParamX<SKILL, GaiHUD>;
+export type GaiAnimationParam<SKILL extends PilotSkill> = PilotSkillAnimationParamX<SKILL, GaiHUD>;
 
 /** イン アニメーション時間 */
 const inDuration = 400;
@@ -24,9 +23,7 @@ const outDuration = 400;
  * @param param パラメータ
  * @returns アニメーション
  */
-function focusToPilotSkillPlayer(
-  param: GaiAnimationParam<PilotSkill>,
-): Animate {
+function focusToPilotSkillPlayer(param: GaiAnimationParam<PilotSkill>): Animate {
   const x = param.invokerSprite.getObject3D().position.x;
   const z = "-20";
   return all(

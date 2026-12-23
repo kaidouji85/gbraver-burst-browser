@@ -9,11 +9,7 @@ import { decided } from "./procedure/decided";
 import { engageButtonConfig } from "./procedure/engage-button-config";
 import { hidden } from "./procedure/hidden";
 import { show } from "./procedure/show";
-import {
-  createMiniControllerProps,
-  MiniControllerProps,
-  PropsCreatorParams,
-} from "./props";
+import { createMiniControllerProps, MiniControllerProps, PropsCreatorParams } from "./props";
 
 /** コンストラクタのパラメータ */
 export type MiniControllerParams = PropsCreatorParams;

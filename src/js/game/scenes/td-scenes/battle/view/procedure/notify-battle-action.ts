@@ -8,9 +8,7 @@ import { BattleSceneViewProps } from "../props";
  * @param props ビュープロパティ
  * @returns 通知ストリーム
  */
-export function battleActionNotifier(
-  props: BattleSceneViewProps,
-): Observable<BattleSceneAction> {
+export function battleActionNotifier(props: BattleSceneViewProps): Observable<BattleSceneAction> {
   const { hud, dom } = props;
   return merge(hud.notifyBattleAction(), dom.notifyBattleAction());
 }

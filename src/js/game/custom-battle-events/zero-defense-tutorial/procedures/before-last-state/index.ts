@@ -15,9 +15,7 @@ import { executeZeroBatteryChanceIfNeeded } from "./execute-zero-battery-chance-
 export async function beforeLastState(
   props: Readonly<LastStateEventProps & ZeroDefenseTutorialProps>,
 ): Promise<ZeroDefenseTutorialState> {
-  const hasGameEnd = props.update.some(
-    (state) => state.effect.name === "GameEnd",
-  );
+  const hasGameEnd = props.update.some((state) => state.effect.name === "GameEnd");
   if (hasGameEnd) {
     return props.eventState;
   }

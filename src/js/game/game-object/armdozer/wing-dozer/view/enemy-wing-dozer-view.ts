@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../../resource";
 import type { WingDozerModel } from "../model/wing-dozer-model";
+
 import { PlayerWingDozerView } from "./player-wing-dozer-view";
 
 /**

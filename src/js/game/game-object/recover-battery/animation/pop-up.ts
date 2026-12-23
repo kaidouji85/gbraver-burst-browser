@@ -10,10 +10,7 @@ import { RecoverBatteryAnimationProps } from "./animation-props";
  * @param value 回復値
  * @returns アニメーション
  */
-export function popUp(
-  props: RecoverBatteryAnimationProps,
-  value: number,
-): Animate {
+export function popUp(props: RecoverBatteryAnimationProps, value: number): Animate {
   return show(props, value).chain(delay(600)).chain(hidden(props));
 }
 
@@ -23,10 +20,7 @@ export function popUp(
  * @param value 回復値
  * @returns アニメーション
  */
-export function show(
-  props: RecoverBatteryAnimationProps,
-  value: number,
-): Animate {
+export function show(props: RecoverBatteryAnimationProps, value: number): Animate {
   const { model, sounds, se } = props;
   return onStart(() => {
     model.scale = 1.2;

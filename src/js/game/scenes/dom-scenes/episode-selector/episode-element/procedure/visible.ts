@@ -6,9 +6,6 @@ import { EpisodeElementProps } from "../props";
  * @param props プロパティ
  * @param isVisible trueで表示する
  */
-export function visible(
-  props: Readonly<EpisodeElementProps>,
-  isVisible: boolean,
-): void {
+export function visible(props: Readonly<EpisodeElementProps>, isVisible: boolean): void {
   props.root.className = isVisible ? BLOCK : BLOCK_INVISIBLE;
 }

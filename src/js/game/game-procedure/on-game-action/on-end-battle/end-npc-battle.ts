@@ -1,7 +1,4 @@
-import {
-  getNPCBattleResult,
-  NPCBattleResult,
-} from "../../../arcade-mode/npc-battle-result";
+import { getNPCBattleResult, NPCBattleResult } from "../../../arcade-mode/npc-battle-result";
 import { updateNPCBattleState } from "../../../arcade-mode/updated-npc-battle-state";
 import { PostBattleButtonConfig } from "../../../floaters/post-battle/post-battle-button-config";
 import { EndBattle } from "../../../game-actions/end-battle";
@@ -19,9 +16,7 @@ import {
  * @param result NPCバトル結果
  * @returns 表示するアクションボタン
  */
-const postNPCBattleButtons = (
-  result: NPCBattleResult,
-): PostBattleButtonConfig[] => {
+const postNPCBattleButtons = (result: NPCBattleResult): PostBattleButtonConfig[] => {
   switch (result) {
     case "NPCBattleComplete":
       return PostNPCBattleComplete;

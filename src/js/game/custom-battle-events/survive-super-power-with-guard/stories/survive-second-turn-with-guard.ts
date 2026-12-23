@@ -16,9 +16,7 @@ import { RAITO_AKANYARO } from "./raito-akanyaro";
  * 2ターン目でガードして生き残った
  * @param props イベントプロパティ
  */
-export async function surviveSecondTurnWithGuard(
-  props: CustomBattleEventProps,
-) {
+export async function surviveSecondTurnWithGuard(props: CustomBattleEventProps) {
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [
     ["ガイ", `「バカな`],
@@ -29,9 +27,7 @@ export async function surviveSecondTurnWithGuard(
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
     ["ツバサ", `「悪いな ガイ君`],
-    [
-      `${highlight(`攻撃と防御が同じ`)}なら ガードで${wbr}${highlight(`ダメージ半減`)}${wbr}だ」`,
-    ],
+    [`${highlight(`攻撃と防御が同じ`)}なら ガードで${wbr}${highlight(`ダメージ半減`)}${wbr}だ」`],
   ]);
   props.view.dom.rightMessageWindow.darken();
 

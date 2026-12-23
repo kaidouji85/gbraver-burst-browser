@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成されたプロパティ
  */
-export function createShinyaCutInProps(
-  params: PropsCreatorParams,
-): ShinyaCutInProps {
+export function createShinyaCutInProps(params: PropsCreatorParams): ShinyaCutInProps {
   const { resources } = params;
   return {
     ...params,

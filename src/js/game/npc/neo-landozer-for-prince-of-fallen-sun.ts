@@ -1,10 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { findBatteryCommand } from "./find-battery-command";
 import { findBurstCommand } from "./find-burst-command";
@@ -48,13 +42,8 @@ const getAttackRoutineCondition = (data: SimpleRoutineData) => ({
  */
 const attackRoutine: SimpleRoutine = (data) => {
   const { player, enemy } = data;
-  const {
-    battery1,
-    burst,
-    pilot,
-    minimumBeatDownBattery,
-    minimumGuardBattery,
-  } = getAttackRoutineCondition(data);
+  const { battery1, burst, pilot, minimumBeatDownBattery, minimumGuardBattery } =
+    getAttackRoutineCondition(data);
 
   let selectedCommand: Command = ZERO_BATTERY;
   if (pilot) {
@@ -131,8 +120,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function neoLandozerNPCForPrinceOfFallenSun(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.NEO_LANDOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.NEO_LANDOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.GAI) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

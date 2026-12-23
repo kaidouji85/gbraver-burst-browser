@@ -23,9 +23,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createPilotButtonProps(
-  params: PropsCreatorParams,
-): PilotButtonProps {
+export function createPilotButtonProps(params: PropsCreatorParams): PilotButtonProps {
   const { resources, pilotIcon, gameObjectAction } = params;
   return {
     ...params,

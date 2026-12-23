@@ -3,10 +3,7 @@ import { createGameActionNotifier } from "./game-procedure/create-game-action-no
 import { initialize } from "./game-procedure/initialize";
 import { onGameAction } from "./game-procedure/on-game-action";
 import { GameProps } from "./game-props";
-import {
-  GamePropsGeneratorParams,
-  generateGameProps,
-} from "./game-props/generate-game-props";
+import { GamePropsGeneratorParams, generateGameProps } from "./game-props/generate-game-props";
 
 /** コンストラクタのパラメータ */
 type GameParam = GamePropsGeneratorParams;

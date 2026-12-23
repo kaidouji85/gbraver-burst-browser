@@ -12,9 +12,7 @@ import { ROOT_CLASS } from "./class-name";
  * @param selected 選択中の戦闘アニメ再生速度
  * @returns 生成結果
  */
-export const battleAnimationTimeScaleOptions = (
-  selected: BattleAnimationTimeScale,
-) =>
+export const battleAnimationTimeScaleOptions = (selected: BattleAnimationTimeScale) =>
   BattleAnimationTimeScales.map((value) => {
     const checked = value === selected ? "checked" : "";
     const magnification = Math.floor(1 / value);

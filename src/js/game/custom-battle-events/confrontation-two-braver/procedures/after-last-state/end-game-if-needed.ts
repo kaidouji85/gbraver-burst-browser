@@ -22,13 +22,9 @@ type Conditions = {
  * @param props イベントプロパティ
  * @returns 条件判断オブジェクト
  */
-function createDecision(
-  props: Readonly<LastStateEventProps>,
-): Conditions | null {
+function createDecision(props: Readonly<LastStateEventProps>): Conditions | null {
   const effectName = "GameEnd";
-  const gameEnd = props.update.find(
-    (state) => state.effect.name == effectName,
-  )?.effect;
+  const gameEnd = props.update.find((state) => state.effect.name == effectName)?.effect;
   const separatedPlayers = separatePlayersFromLastState(props);
   return gameEnd?.name === effectName && separatedPlayers
     ? { yuuya: separatedPlayers.enemy, gameEnd }
@@ -40,9 +36,7 @@ function createDecision(
  * @param props イベントプロパティ
  * @returns ゲーム終了時のシナリオを再生した場合、trueを返す
  */
-export async function endGameIfNeeded(
-  props: Readonly<LastStateEventProps>,
-): Promise<boolean> {
+export async function endGameIfNeeded(props: Readonly<LastStateEventProps>): Promise<boolean> {
   const decision = createDecision(props);
   if (!decision) {
     return false;
@@ -50,12 +44,10 @@ export async function endGameIfNeeded(
 
   const { yuuya, gameEnd } = decision;
   const isShinyaVictory =
-    gameEnd.result.type === "GameOver" &&
-    gameEnd.result.winner === props.playerId;
+    gameEnd.result.type === "GameOver" && gameEnd.result.winner === props.playerId;
   const isYuuyaCompleteVictory =
     yuuya.armdozer.hp === yuuya.armdozer.maxHp && yuuya.pilot.enableSkill;
-  const isYuuyaNarrowVictory =
-    yuuya.armdozer.hp < yuuya.armdozer.maxHp && !yuuya.pilot.enableSkill;
+  const isYuuyaNarrowVictory = yuuya.armdozer.hp < yuuya.armdozer.maxHp && !yuuya.pilot.enableSkill;
 
   props.view.dom.enemyShoutMessageWindow.visible(false);
   if (isShinyaVictory) {

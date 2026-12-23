@@ -1,7 +1,4 @@
-import {
-  createAbortError,
-  isAbortError,
-} from "../../../src/js/event/abort-controller/abort-error";
+import { createAbortError, isAbortError } from "../../../src/js/event/abort-controller/abort-error";
 
 test("createAbortErrorで生成したものはAbortErrorである", () => {
   const error = createAbortError("test");

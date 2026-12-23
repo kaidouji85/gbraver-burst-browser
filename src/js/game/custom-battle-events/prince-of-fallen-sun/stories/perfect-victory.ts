@@ -24,9 +24,7 @@ export async function perfectVictory(props: CustomBattleEventProps) {
   activeRightMessageWindowWithFace(props, "Yuuya");
   await scrollRightMessages(props, [
     ["ユウヤ", `「生兵法は${wbr}怪我のもと`],
-    [
-      `戦術の${wbr}押し付け${wbr}だけで${wbr}勝てるほど 機動倶楽部は${wbr}甘くない」`,
-    ],
+    [`戦術の${wbr}押し付け${wbr}だけで${wbr}勝てるほど 機動倶楽部は${wbr}甘くない」`],
   ]);
   props.view.dom.easterEgg.hidden();
   invisibleAllMessageWindows(props);

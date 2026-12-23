@@ -14,9 +14,7 @@ const OPACITY = 0.8;
  * @param gameObjectAction ゲームオブジェクトアクション
  * @returns 引き出し線
  */
-export function batterySelectorLeadLine(
-  gameObjectAction: Observable<GameObjectAction>,
-): LeadLine {
+export function batterySelectorLeadLine(gameObjectAction: Observable<GameObjectAction>): LeadLine {
   const view = new LeadLineView(COLOR, 90, OPACITY);
   return new LeadLine(view, gameObjectAction);
 }
@@ -26,9 +24,7 @@ export function batterySelectorLeadLine(
  * @param gameObjectAction ゲームオブジェクトアクション
  * @returns 引き出し線
  */
-export function burstButtonLeadLine(
-  gameObjectAction: Observable<GameObjectAction>,
-): LeadLine {
+export function burstButtonLeadLine(gameObjectAction: Observable<GameObjectAction>): LeadLine {
   const view = new LeadLineView(COLOR, 60, OPACITY);
   return new LeadLine(view, gameObjectAction);
 }
@@ -38,9 +34,7 @@ export function burstButtonLeadLine(
  * @param gameObjectAction ゲームオブジェクトアクション
  * @returns 引き出し線
  */
-export function pilotButtonLeadLine(
-  gameObjectAction: Observable<GameObjectAction>,
-): LeadLine {
+export function pilotButtonLeadLine(gameObjectAction: Observable<GameObjectAction>): LeadLine {
   const view = new LeadLineView(COLOR, 60, OPACITY);
   return new LeadLine(view, gameObjectAction);
 }

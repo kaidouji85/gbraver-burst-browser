@@ -6,10 +6,7 @@ import { MiniControllerProps } from "../props";
  * @param props コンポネントプロパティ
  * @param config ボタン設定
  */
-export function engageButtonConfig(
-  props: MiniControllerProps,
-  config: ButtonConfig,
-): void {
+export function engageButtonConfig(props: MiniControllerProps, config: ButtonConfig): void {
   props.batteryButtons.forEach((batteryButton) => {
     batteryButton.engage(config);
   });

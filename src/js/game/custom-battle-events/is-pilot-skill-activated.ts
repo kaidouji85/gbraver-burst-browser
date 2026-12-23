@@ -10,8 +10,7 @@ import { CustomStateAnimationProps } from "../scenes/td-scenes/battle/custom-bat
  * @returns trueでパイロットスキルを発動した
  */
 const isPilotSkillActivated = (state: GameState, playerId: PlayerId): boolean =>
-  state.effect.name === "PilotSkillEffect" &&
-  state.effect.invokerId === playerId;
+  state.effect.name === "PilotSkillEffect" && state.effect.invokerId === playerId;
 
 /**
  * @deprecated
@@ -19,9 +18,8 @@ const isPilotSkillActivated = (state: GameState, playerId: PlayerId): boolean =>
  * @param props カスタムバトルイベントプロパティ
  * @returns trueでパイロットスキルを発動した
  */
-export const isPlayerPilotSkillActivatedFromCurrentState = (
-  props: CustomStateAnimationProps,
-) => isPilotSkillActivated(props.currentState, props.playerId);
+export const isPlayerPilotSkillActivatedFromCurrentState = (props: CustomStateAnimationProps) =>
+  isPilotSkillActivated(props.currentState, props.playerId);
 
 /**
  * @deprecated
@@ -29,6 +27,5 @@ export const isPlayerPilotSkillActivatedFromCurrentState = (
  * @param props カスタムバトルイベントプロパティ
  * @returns trueでパイロットスキルを発動した
  */
-export const isEnemyPilotSkillActivatedFromCurrentState = (
-  props: CustomStateAnimationProps,
-) => isPilotSkillActivated(props.currentState, props.enemyId);
+export const isEnemyPilotSkillActivatedFromCurrentState = (props: CustomStateAnimationProps) =>
+  isPilotSkillActivated(props.currentState, props.enemyId);

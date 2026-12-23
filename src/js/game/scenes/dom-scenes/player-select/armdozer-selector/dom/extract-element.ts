@@ -4,8 +4,7 @@
  * @returns 抽出結果
  */
 export const extractDummyStatus = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="dummyStatus"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="dummyStatus"]`) ?? document.createElement("div");
 
 /**
  * OKボタンを抽出する
@@ -13,8 +12,7 @@ export const extractDummyStatus = (root: HTMLElement): HTMLElement =>
  * @returns 抽出結果
  */
 export const extractOkButton = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="okButton"]`) ??
-  document.createElement("button");
+  root.querySelector(`[data-id="okButton"]`) ?? document.createElement("button");
 
 /**
  * 戻るボタンを抽出する
@@ -22,8 +20,7 @@ export const extractOkButton = (root: HTMLElement): HTMLElement =>
  * @returns 抽出結果
  */
 export const extractPrevButton = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="prevButton"]`) ??
-  document.createElement("button");
+  root.querySelector(`[data-id="prevButton"]`) ?? document.createElement("button");
 
 /**
  * アイコン集合を抽出する

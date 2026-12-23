@@ -14,10 +14,7 @@ function focusToWingDozer(param: GameOverParamX<WingDozerTD>): Animate {
   const duration = 800;
   const x = param.winnerTdArmdozer.wingDozer.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**

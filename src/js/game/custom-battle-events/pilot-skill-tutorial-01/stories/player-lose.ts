@@ -12,13 +12,9 @@ import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function playerLose(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function playerLose(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「あと少しで${wbr}勝てそう${wbr}だったのに」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「あと少しで${wbr}勝てそう${wbr}だったのに」`]]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
@@ -31,10 +27,7 @@ export async function playerLose(
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「君が${wbr}すべての${wbr}バッテリーを${wbr}防御に${wbr}使っても`,
-    ],
+    ["ツバサ", `「君が${wbr}すべての${wbr}バッテリーを${wbr}防御に${wbr}使っても`],
     [`私の${wbr}攻撃に${wbr}耐える${wbr}ことは${wbr}できない」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
@@ -45,10 +38,7 @@ export async function playerLose(
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「いい発想だが それでも あと一歩で${wbr}私を${wbr}倒し${wbr}きれない」`,
-    ],
+    ["ツバサ", `「いい発想だが それでも あと一歩で${wbr}私を${wbr}倒し${wbr}きれない」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Shinya");
@@ -63,19 +53,14 @@ export async function playerLose(
   ]);
   await refreshConversation(props);
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  await scrollLeftMessages(props, [
-    ["ツバサ", `「ガイ君${wbr} そこに${wbr}居るんだろう」`],
-  ]);
+  await scrollLeftMessages(props, [["ツバサ", `「ガイ君${wbr} そこに${wbr}居るんだろう」`]]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Gai");
   await scrollRightMessages(props, [["ガイ", "「……！！」"]]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「すまないが${wbr} 我々の${wbr}練習に${wbr}協力${wbr}してくれないか」`,
-    ],
+    ["ツバサ", `「すまないが${wbr} 我々の${wbr}練習に${wbr}協力${wbr}してくれないか」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
 }

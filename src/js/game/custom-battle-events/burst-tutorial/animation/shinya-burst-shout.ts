@@ -10,9 +10,5 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  */
 export const shinyaBurstShout = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Shinya",
-      `シンブレイバー${wbr} バーストON！！`,
-    );
+    playerPilotOnlyShout(props, "Shinya", `シンブレイバー${wbr} バーストON！！`);
   });

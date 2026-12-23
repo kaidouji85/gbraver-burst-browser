@@ -1,8 +1,5 @@
 import { delay } from "../src/js/animation/delay";
-import {
-  EnemyShinBraver,
-  PlayerShinBraver,
-} from "../src/js/game/game-object/armdozer/shin-braver";
+import { EnemyShinBraver, PlayerShinBraver } from "../src/js/game/game-object/armdozer/shin-braver";
 import { ShinBraver } from "../src/js/game/game-object/armdozer/shin-braver/shin-braver";
 import { armdozerSpriteStub } from "./stub/armdozer-sprite-stub";
 
@@ -16,12 +13,9 @@ export const playerStand = armdozerSpriteStub(PlayerShinBraver, () => {
 });
 
 /** プレイヤー アクティブ 立ち */
-export const playerActiveStand = armdozerSpriteStub(
-  PlayerShinBraver,
-  (sprite) => {
-    sprite.startActive().play();
-  },
-);
+export const playerActiveStand = armdozerSpriteStub(PlayerShinBraver, (sprite) => {
+  sprite.startActive().play();
+});
 
 /** 敵 立ち */
 export const enemyStand = armdozerSpriteStub(EnemyShinBraver, () => {
@@ -29,12 +23,9 @@ export const enemyStand = armdozerSpriteStub(EnemyShinBraver, () => {
 });
 
 /** 敵 アクティブ 立ち */
-export const enemyActiveStand = armdozerSpriteStub(
-  EnemyShinBraver,
-  (sprite) => {
-    sprite.startActive().play();
-  },
-);
+export const enemyActiveStand = armdozerSpriteStub(EnemyShinBraver, (sprite) => {
+  sprite.startActive().play();
+});
 
 /**
  * ストレートパンチ
@@ -60,40 +51,23 @@ const activeStraightPunch = (sprite: ShinBraver) => {
 };
 
 /** プレイヤー ストレートパンチ */
-export const playerStraightPunch = armdozerSpriteStub(
-  PlayerShinBraver,
-  straightPunch,
-);
+export const playerStraightPunch = armdozerSpriteStub(PlayerShinBraver, straightPunch);
 
 /** プレイヤー アクティブ ストレートパンチ */
-export const playerActiveStraightPunch = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeStraightPunch,
-);
+export const playerActiveStraightPunch = armdozerSpriteStub(PlayerShinBraver, activeStraightPunch);
 
 /** 敵 ストレートパンチ */
-export const enemyStraightPunch = armdozerSpriteStub(
-  EnemyShinBraver,
-  straightPunch,
-);
+export const enemyStraightPunch = armdozerSpriteStub(EnemyShinBraver, straightPunch);
 
 /** 敵 アクティブ ストレートパンチ */
-export const enemyActiveStraightPunch = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeStraightPunch,
-);
+export const enemyActiveStraightPunch = armdozerSpriteStub(EnemyShinBraver, activeStraightPunch);
 
 /**
  * ガッツ
  * @param sprite スプライト
  */
 const guts = (sprite: ShinBraver) => {
-  sprite
-    .guts()
-    .chain(delay(2000))
-    .chain(sprite.gutsToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.guts().chain(delay(2000)).chain(sprite.gutsToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -109,10 +83,7 @@ const activeGuts = (sprite: ShinBraver) => {
 export const playerGuts = armdozerSpriteStub(PlayerShinBraver, guts);
 
 /** プレイヤー アクティブ ガッツ */
-export const playerActiveGuts = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeGuts,
-);
+export const playerActiveGuts = armdozerSpriteStub(PlayerShinBraver, activeGuts);
 
 /** 敵 ガッツ */
 export const enemyGuts = armdozerSpriteStub(EnemyShinBraver, guts);
@@ -125,12 +96,7 @@ export const enemyActiveGuts = armdozerSpriteStub(EnemyShinBraver, activeGuts);
  * @param sprite スプライト
  */
 const burst = (sprite: ShinBraver) => {
-  sprite
-    .burst()
-    .chain(delay(2000))
-    .chain(sprite.burstToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.burst().chain(delay(2000)).chain(sprite.burstToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -146,31 +112,20 @@ const activeBurst = (sprite: ShinBraver) => {
 export const playerBurst = armdozerSpriteStub(PlayerShinBraver, burst);
 
 /** プレイヤー アクティブ バースト */
-export const playerActiveBurst = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeBurst,
-);
+export const playerActiveBurst = armdozerSpriteStub(PlayerShinBraver, activeBurst);
 
 /** 敵 バースト */
 export const enemyBurst = armdozerSpriteStub(EnemyShinBraver, burst);
 
 /** 敵 アクティブ バースト */
-export const enemyActiveBurst = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeBurst,
-);
+export const enemyActiveBurst = armdozerSpriteStub(EnemyShinBraver, activeBurst);
 
 /**
  * ノックバック
  * @param sprite スプライト
  */
 const knockBack = (sprite: ShinBraver) => {
-  sprite
-    .knockBack()
-    .chain(delay(2000))
-    .chain(sprite.knockBackToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.knockBack().chain(delay(2000)).chain(sprite.knockBackToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -186,31 +141,20 @@ const activeKnockBack = (sprite: ShinBraver) => {
 export const playerKnockBack = armdozerSpriteStub(PlayerShinBraver, knockBack);
 
 /** プレイヤー アクティブ ノックバック */
-export const playerActiveKnockBack = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeKnockBack,
-);
+export const playerActiveKnockBack = armdozerSpriteStub(PlayerShinBraver, activeKnockBack);
 
 /** 敵 ノックバック */
 export const enemyKnockBack = armdozerSpriteStub(EnemyShinBraver, knockBack);
 
 /** 敵 アクティブ ノックバック */
-export const enemyActiveKnockBack = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeKnockBack,
-);
+export const enemyActiveKnockBack = armdozerSpriteStub(EnemyShinBraver, activeKnockBack);
 
 /**
  * ガード
  * @param sprite スプライト
  */
 const guard = (sprite: ShinBraver) => {
-  sprite
-    .guard()
-    .chain(delay(2000))
-    .chain(sprite.guardToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.guard().chain(delay(2000)).chain(sprite.guardToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -226,31 +170,20 @@ const activeGuard = (sprite: ShinBraver) => {
 export const playerGuard = armdozerSpriteStub(PlayerShinBraver, guard);
 
 /** プレイヤー アクティブ ガード */
-export const playerActiveGuard = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeGuard,
-);
+export const playerActiveGuard = armdozerSpriteStub(PlayerShinBraver, activeGuard);
 
 /** 敵 ガード */
 export const enemyGuard = armdozerSpriteStub(EnemyShinBraver, guard);
 
 /** 敵 アクティブ ガード */
-export const enemyActiveGuard = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeGuard,
-);
+export const enemyActiveGuard = armdozerSpriteStub(EnemyShinBraver, activeGuard);
 
 /**
  * 回避
  * @param sprite スプライト
  */
 const avoid = (sprite: ShinBraver) => {
-  sprite
-    .avoid()
-    .chain(delay(2000))
-    .chain(sprite.avoidToStand())
-    .chain(delay(2000))
-    .loop();
+  sprite.avoid().chain(delay(2000)).chain(sprite.avoidToStand()).chain(delay(2000)).loop();
 };
 
 /**
@@ -266,19 +199,13 @@ const activeAvoid = (sprite: ShinBraver) => {
 export const playerAvoid = armdozerSpriteStub(PlayerShinBraver, avoid);
 
 /** プレイヤー アクティブ 回避 */
-export const playerActiveAvoid = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeAvoid,
-);
+export const playerActiveAvoid = armdozerSpriteStub(PlayerShinBraver, activeAvoid);
 
 /** 敵 回避 */
 export const enemyAvoid = armdozerSpriteStub(EnemyShinBraver, avoid);
 
 /** 敵 アクティブ 回避 */
-export const enemyActiveAvoid = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeAvoid,
-);
+export const enemyActiveAvoid = armdozerSpriteStub(EnemyShinBraver, activeAvoid);
 
 /**
  * ダウン
@@ -306,10 +233,7 @@ const activeDown = (sprite: ShinBraver) => {
 export const playerDown = armdozerSpriteStub(PlayerShinBraver, down);
 
 /** プレイヤー アクティブ ダウン */
-export const playerActiveDown = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeDown,
-);
+export const playerActiveDown = armdozerSpriteStub(PlayerShinBraver, activeDown);
 
 /** 敵 ダウン */
 export const enemyDown = armdozerSpriteStub(EnemyShinBraver, down);
@@ -334,10 +258,7 @@ const uprightBow = (sprite: ShinBraver) => {
 };
 
 /** プレイヤー 気をつけ、礼 */
-export const playerUprightBow = armdozerSpriteStub(
-  PlayerShinBraver,
-  uprightBow,
-);
+export const playerUprightBow = armdozerSpriteStub(PlayerShinBraver, uprightBow);
 
 /** 敵 気をつけ、礼 */
 export const enemyUprightBow = armdozerSpriteStub(EnemyShinBraver, uprightBow);
@@ -352,13 +273,7 @@ const activeUprightBow = (sprite: ShinBraver) => {
 };
 
 /** プレイヤー アクティブ 気をつけ、礼 */
-export const playerActiveUprightBow = armdozerSpriteStub(
-  PlayerShinBraver,
-  activeUprightBow,
-);
+export const playerActiveUprightBow = armdozerSpriteStub(PlayerShinBraver, activeUprightBow);
 
 /** 敵 アクティブ 気をつけ、礼 */
-export const enemyActiveUprightBow = armdozerSpriteStub(
-  EnemyShinBraver,
-  activeUprightBow,
-);
+export const enemyActiveUprightBow = armdozerSpriteStub(EnemyShinBraver, activeUprightBow);

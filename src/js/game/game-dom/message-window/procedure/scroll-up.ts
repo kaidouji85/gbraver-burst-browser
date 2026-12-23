@@ -6,9 +6,7 @@ import { MessageWindowProps } from "../props";
  * @param props コンポネントプロパティ
  * @returns アニメーションが完了したら発火するPromise
  */
-export async function scrollUp(
-  props: Readonly<MessageWindowProps>,
-): Promise<void> {
+export async function scrollUp(props: Readonly<MessageWindowProps>): Promise<void> {
   await waitFinishAnimation(
     props.messages.animate(
       [

@@ -1,8 +1,4 @@
-import {
-  EMPTY_ARMDOZER_STATE,
-  EMPTY_PLAYER_STATE,
-  PlayerState,
-} from "gbraver-burst-core";
+import { EMPTY_ARMDOZER_STATE, EMPTY_PLAYER_STATE, PlayerState } from "gbraver-burst-core";
 
 import { getMinimumBeatDownBattery } from "../../../src/js/game/npc/get-minimum-beat-down-battery";
 

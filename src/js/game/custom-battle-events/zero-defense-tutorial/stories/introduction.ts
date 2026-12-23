@@ -7,10 +7,7 @@ import {
   activeRightMessageWindowWithFace,
 } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -40,10 +37,7 @@ export const introduction = async (props: CustomBattleEventProps) => {
   await refreshConversation(props);
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
-    [
-      "ツバサ",
-      `「間もなく${wbr} 台東高校${wbr}・大田高校の${wbr}合同練習試合を${wbr}開始する`,
-    ],
+    ["ツバサ", `「間もなく${wbr} 台東高校${wbr}・大田高校の${wbr}合同練習試合を${wbr}開始する`],
   ]);
   props.view.dom.rightMessageWindow.messages(["一同 姿勢を正して"]);
   await playAnimation(synchronizedUpright(props));

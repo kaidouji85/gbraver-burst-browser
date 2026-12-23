@@ -15,9 +15,7 @@ export type EffectClearCreatorOptions = ResourcesContainer &
  * @param options 生成パラメータ
  * @returns 生成結果
  */
-export function playerEffectClear(
-  options: EffectClearCreatorOptions,
-): EffectClear {
+export function playerEffectClear(options: EffectClearCreatorOptions): EffectClear {
   const { resources } = options;
   const view = new PlayerEffectClearView(resources);
   return new EffectClear({ ...options, view });
@@ -28,9 +26,7 @@ export function playerEffectClear(
  * @param options 生成パラメータ
  * @returns 生成結果
  */
-export function enemyEffectClear(
-  options: EffectClearCreatorOptions,
-): EffectClear {
+export function enemyEffectClear(options: EffectClearCreatorOptions): EffectClear {
   const { resources } = options;
   const view = new EnemyEffectClearView(resources);
   return new EffectClear({ ...options, view });

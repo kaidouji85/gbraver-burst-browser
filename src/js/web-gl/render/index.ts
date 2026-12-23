@@ -1,18 +1,16 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import {
-  getViewPortHeight,
-  getViewPortWidth,
-} from "../../dom/view-port/view-port-size";
 import type { Resize } from "../../dom/window/resize";
 import type { RendererDOMEvent } from "./dom-event/dom-event";
-import { createDOMEventStream } from "./dom-event/dom-event";
 import type { OverlapEvent } from "./overlap-event/overlap-event";
-import { toOverlapStream } from "./overlap-event/overlap-event";
 import type { OverlapNotifier } from "./overlap-notifier";
 import type { RendererDomGetter } from "./renderer-dom-getter";
 import type { Rendering } from "./rendering";
+
+import { getViewPortHeight, getViewPortWidth } from "../../dom/view-port/view-port-size";
+import { createDOMEventStream } from "./dom-event/dom-event";
+import { toOverlapStream } from "./overlap-event/overlap-event";
 
 /** レンダラ管理オブジェクト */
 export class Renderer implements OverlapNotifier, RendererDomGetter, Rendering {

@@ -27,10 +27,8 @@ export type RootInnerHTMLParams = ResourcesContainer & {
 export function rootInnerHTML(params: RootInnerHTMLParams): string {
   const { resources, canRetry } = params;
   const battleHamburgerMenuPath =
-    resources.paths.find((p) => p.id === PathIds.BATTLE_HAMBURGER_MENU)?.path ??
-    "";
-  const closerPath =
-    resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
+    resources.paths.find((p) => p.id === PathIds.BATTLE_HAMBURGER_MENU)?.path ?? "";
+  const closerPath = resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
   const retryClass = canRetry ? RETRY : RETRY_DISABLED;
   return Mustache.render(template, {
     ROOT,

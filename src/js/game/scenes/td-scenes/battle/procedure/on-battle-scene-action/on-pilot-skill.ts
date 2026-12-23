@@ -14,20 +14,14 @@ import { progressGame } from "../progress-game";
  * @param action パイロットスキル発動アクション
  * @returns 処理が完了したら発火するPromise
  */
-export function onPilotSkill(
-  props: Readonly<BattleSceneProps>,
-  action: DoPilotSkill,
-): void {
+export function onPilotSkill(props: Readonly<BattleSceneProps>, action: DoPilotSkill): void {
   props.exclusive.execute(async () => {
     action.event.stopPropagation();
     props.view.dom.hamburgerMenu.close();
     const pilotSkillCommand: PilotSkillCommand = {
       type: "PILOT_SKILL_COMMAND",
     };
-    const { isCommandCanceled } = await doPilotSkillEventIfNeeded(
-      props,
-      pilotSkillCommand,
-    );
+    const { isCommandCanceled } = await doPilotSkillEventIfNeeded(props, pilotSkillCommand);
     if (isCommandCanceled) {
       return;
     }

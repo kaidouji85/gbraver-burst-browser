@@ -13,9 +13,7 @@ export type PropsCreatorParams = {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createShinBraverCutInProps(
-  params: PropsCreatorParams,
-): ShinBraverCutInProps {
+export function createShinBraverCutInProps(params: PropsCreatorParams): ShinBraverCutInProps {
   const { view } = params;
   return {
     model: createInitialValue(),

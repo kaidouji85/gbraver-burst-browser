@@ -9,10 +9,7 @@ import { PlayerPickerDialogProps } from "../props";
 export const show = (props: PlayerPickerDialogProps) => {
   return waitFinishAnimation(
     props.dialog.animate(
-      [
-        { transform: "translate(-50%, 50%)" },
-        { transform: "translate(-50%, 0)" },
-      ],
+      [{ transform: "translate(-50%, 50%)" }, { transform: "translate(-50%, 0)" }],
       { duration: 400, fill: "forwards", easing: "ease" },
     ),
   );

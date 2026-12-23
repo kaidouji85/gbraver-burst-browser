@@ -25,10 +25,7 @@ type CutInGenerator = (params: YuuyaCutInCreatorParams) => YuuyaCutIn;
  * @param fn カットイン操作関数
  * @returns ルートHTML要素
  */
-const cutInStory = (
-  generator: CutInGenerator,
-  fn: (cutIn: YuuyaCutIn) => void,
-) =>
+const cutInStory = (generator: CutInGenerator, fn: (cutIn: YuuyaCutIn) => void) =>
   hudGameObjectStory((params) => {
     const cutIn = generator(params);
     fn(cutIn);
@@ -40,12 +37,7 @@ const cutInStory = (
  * @param cutIn カットイン
  */
 const show = (cutIn: YuuyaCutIn) => {
-  cutIn
-    .show()
-    .chain(delay(2000))
-    .chain(cutIn.hidden())
-    .chain(delay(2000))
-    .loop();
+  cutIn.show().chain(delay(2000)).chain(cutIn.hidden()).chain(delay(2000)).loop();
 };
 
 /** プレイヤー側 ユウヤ カットイン */

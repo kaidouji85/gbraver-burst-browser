@@ -1,6 +1,3 @@
-import { Animate } from "../../animation/animate";
-import { empty } from "../../animation/delay";
-import { PathId } from "../../resource/path/resource";
 import type {
   BatteryCommandSelectedEventProps,
   BattleSimulatorEventProps,
@@ -12,6 +9,10 @@ import type {
   PilotSkillSelectedEventProps,
   StateUpdateStartedEventProps,
 } from "../scenes/td-scenes/battle/custom-battle-event";
+
+import { Animate } from "../../animation/animate";
+import { empty } from "../../animation/delay";
+import { PathId } from "../../resource/path/resource";
 
 /**
  * 空のカスタムバトルイベント
@@ -76,9 +77,7 @@ export class EmptyCustomBattleEvent implements CustomBattleEvent {
 
   /** @override */
   /* eslint-disable @typescript-eslint/no-unused-vars */
-  async onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled> {
     /* eslint-enable @typescript-eslint/no-unused-vars */
     return {
       isCommandCanceled: false,
@@ -87,9 +86,7 @@ export class EmptyCustomBattleEvent implements CustomBattleEvent {
 
   /** @override */
   /* eslint-disable @typescript-eslint/no-unused-vars */
-  async onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled> {
     /* eslint-enable @typescript-eslint/no-unused-vars */
     return {
       isCommandCanceled: false,
@@ -98,18 +95,14 @@ export class EmptyCustomBattleEvent implements CustomBattleEvent {
 
   /** @override */
   /* eslint-disable @typescript-eslint/no-unused-vars */
-  async onBattleSimulatorSelected(
-    props: BattleSimulatorEventProps,
-  ): Promise<void> {
+  async onBattleSimulatorSelected(props: BattleSimulatorEventProps): Promise<void> {
     /* eslint-enable @typescript-eslint/no-unused-vars */
     // NOP
   }
 
   /** @override */
   /* eslint-disable @typescript-eslint/no-unused-vars */
-  async afterBattleSimulatorClosed(
-    props: BattleSimulatorEventProps,
-  ): Promise<void> {
+  async afterBattleSimulatorClosed(props: BattleSimulatorEventProps): Promise<void> {
     /* eslint-enable @typescript-eslint/no-unused-vars */
     // NOP
   }

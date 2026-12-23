@@ -31,10 +31,7 @@ const negativeBatteryCorrect = (batteryCorrect: HTMLElement, value: number) => {
  * @param elements 更新対象のプレイヤー関連HTML要素
  * @param value バッテリー補正
  */
-export const updateBatteryCorrect = (
-  elements: PlayerElements,
-  value: number,
-) => {
+export const updateBatteryCorrect = (elements: PlayerElements, value: number) => {
   const { batteryCorrect } = elements;
   if (0 < value) {
     positiveBatteryCorrect(batteryCorrect, value);

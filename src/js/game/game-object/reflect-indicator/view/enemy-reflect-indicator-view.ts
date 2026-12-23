@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../resource";
 import type { ReflectIndocatorModel } from "../model/reflect-indocator-model";
+
 import { PlayerReflectIndicatorView } from "./player-reflect-indicator-view";
 
 /**

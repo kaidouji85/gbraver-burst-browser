@@ -10,9 +10,7 @@ import { DOMLayerProps } from "../props";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createDOMLayerProps(
-  params: BattleViewCreatorParams,
-): DOMLayerProps {
+export function createDOMLayerProps(params: BattleViewCreatorParams): DOMLayerProps {
   const { resources } = params;
   const rightMessageWindow = new MessageWindow({
     resources,

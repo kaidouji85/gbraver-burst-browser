@@ -2,6 +2,7 @@ import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
 import type { GameObjectAction } from "../../action/game-object-action";
+
 import { LightningDozerCutIn } from "./lightning-dozer-cutin";
 import { EnemyLightningDozerCutInView } from "./view/enemy-lightning-dozer-cutin-view";
 import { PlayerLightningDozerCutInView } from "./view/player-lightning-dozer-cutin-view";

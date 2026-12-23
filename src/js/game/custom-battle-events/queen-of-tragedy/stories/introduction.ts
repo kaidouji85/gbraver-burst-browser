@@ -10,10 +10,7 @@ import {
   invisibleAllMessageWindows,
   refreshConversation,
 } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -44,10 +41,7 @@ export async function introduction(props: CustomBattleEventProps) {
 
   await refreshConversation(props);
   activeRightMessageWindowWithFace(props, "Raito");
-  await scrollRightMessages(props, [
-    ["ライト", `「……ガイ`],
-    [`この試合${wbr}よう観とくんやで」`],
-  ]);
+  await scrollRightMessages(props, [["ライト", `「……ガイ`], [`この試合${wbr}よう観とくんやで」`]]);
   props.view.dom.rightMessageWindow.darken();
 
   activeLeftMessageWindowWithFace(props, "Gai");

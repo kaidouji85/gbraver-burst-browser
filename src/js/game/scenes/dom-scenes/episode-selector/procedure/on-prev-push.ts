@@ -7,10 +7,7 @@ import { EpisodeSelectorProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onPrevPush(
-  props: Readonly<EpisodeSelectorProps>,
-  action: Readonly<PushDOM>,
-): void {
+export function onPrevPush(props: Readonly<EpisodeSelectorProps>, action: Readonly<PushDOM>): void {
   action.event.stopPropagation();
   action.event.preventDefault();
   props.exclusive.execute(async () => {

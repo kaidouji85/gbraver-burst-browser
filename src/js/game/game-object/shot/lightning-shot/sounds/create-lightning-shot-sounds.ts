@@ -8,12 +8,9 @@ import { LightningShotSounds } from "./lightning-shot-sounds";
  * @param options オプション
  * @returns 電撃ショットのサウンド
  */
-export function createLightningShotSounds(
-  options: ResourcesContainer,
-): LightningShotSounds {
+export function createLightningShotSounds(options: ResourcesContainer): LightningShotSounds {
   const { resources } = options;
   const lightningAttack =
-    resources.sounds.find((s) => s.id === SOUND_IDS.LIGHTNING_ATTACK) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.LIGHTNING_ATTACK) ?? createEmptySoundResource();
   return { lightningAttack };
 }

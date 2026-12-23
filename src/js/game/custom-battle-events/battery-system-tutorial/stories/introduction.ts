@@ -7,10 +7,7 @@ import {
   activeRightMessageWindowWithFace,
 } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -25,9 +22,7 @@ import { yoroshikuOnegaiShimasu } from "../../yoroshiku-onegai-shimasu";
 export async function introduction(props: CustomBattleEventProps) {
   const playAnimation = createAnimationPlay(props);
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  await scrollLeftMessages(props, [
-    ["ツバサ", `「これより操縦訓練を${wbr}開始する`],
-  ]);
+  await scrollLeftMessages(props, [["ツバサ", `「これより操縦訓練を${wbr}開始する`]]);
   props.view.dom.leftMessageWindow.messages(["姿勢を正して"]);
   await playAnimation(synchronizedUpright(props));
   props.view.dom.leftMessageWindow.nextMessageIconVisible(true);

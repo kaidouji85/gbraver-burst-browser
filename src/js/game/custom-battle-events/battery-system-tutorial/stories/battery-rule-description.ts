@@ -1,6 +1,7 @@
+import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
 import { wbr } from "../../../../dom/wbr";
 import { highlight } from "../../../game-dom/message-window/dom/highlight";
-import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -16,10 +17,7 @@ export const batteryRuleDescription = async (props: CustomBattleEventProps) => {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「……と このように${wbr}攻撃が当たるかは`],
-    [
-      highlight(`互いに出した${wbr}バッテリー${wbr}の大きさ`) +
-        `${wbr}だけで決まるんだ」`,
-    ],
+    [highlight(`互いに出した${wbr}バッテリー${wbr}の大きさ`) + `${wbr}だけで決まるんだ」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Shinya");
@@ -30,9 +28,7 @@ export const batteryRuleDescription = async (props: CustomBattleEventProps) => {
   props.view.dom.leftMessageWindow.lighten();
   await scrollLeftMessages(props, [
     ["ツバサ", `「バッテリーの${wbr}攻防配分${wbr} これが基本かつ${wbr}奥義だ`],
-    [
-      `では 今度は私が${wbr}攻撃を仕掛けるので${wbr} 同じ要領で${wbr}回避してくれ」`,
-    ],
+    [`では 今度は私が${wbr}攻撃を仕掛けるので${wbr} 同じ要領で${wbr}回避してくれ」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
 };

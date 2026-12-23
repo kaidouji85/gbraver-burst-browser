@@ -174,10 +174,7 @@ const rematchPasswordMatchGuest = async (options: {
  * @param options.props ゲームプロパティ
  * @param options.postAction 再戦アクション
  */
-export const rematch = async (options: {
-  props: GameProps;
-  postAction: Readonly<Rematch>;
-}) => {
+export const rematch = async (options: { props: GameProps; postAction: Readonly<Rematch> }) => {
   const { props, postAction } = options;
   const { inProgress } = props;
 

@@ -10,10 +10,7 @@ import {
   invisibleAllMessageWindows,
   refreshConversation,
 } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -58,26 +55,19 @@ export async function introduction(props: CustomBattleEventProps) {
   activeRightMessageWindowWithFace(props, "Raito");
   await scrollRightMessages(props, [
     ["ライト", `「ダメや！！`],
-    [
-      `公式戦の${wbr}前に 対Gブレイバーの${wbr}秘策を${wbr}明かす${wbr}つもりか」`,
-    ],
+    [`公式戦の${wbr}前に 対Gブレイバーの${wbr}秘策を${wbr}明かす${wbr}つもりか」`],
   ]);
   props.view.dom.rightMessageWindow.darken();
 
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [
     ["ガイ", `「それでも${wbr}俺は`],
-    [
-      `宿敵を${wbr}前に${wbr}おめおめと${wbr}逃げ出す${wbr}わけには${wbr}いきません」`,
-    ],
+    [`宿敵を${wbr}前に${wbr}おめおめと${wbr}逃げ出す${wbr}わけには${wbr}いきません」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
 
   activeRightMessageWindowWithFace(props, "Raito");
-  await scrollRightMessages(props, [
-    ["ライト", `「……`],
-    [`分かった 好きに${wbr}せえ」`],
-  ]);
+  await scrollRightMessages(props, [["ライト", `「……`], [`分かった 好きに${wbr}せえ」`]]);
 
   props.view.dom.rightMessageWindow.darken();
 

@@ -15,9 +15,7 @@ function isEpisodeTabSelected(tab: HTMLElement): boolean {
  * @param props 画面プロパティ
  * @returns trueで選択されている
  */
-export function isMainEpisodeTabSelected(
-  props: Readonly<EpisodeSelectorProps>,
-): boolean {
+export function isMainEpisodeTabSelected(props: Readonly<EpisodeSelectorProps>): boolean {
   return isEpisodeTabSelected(props.mainEpisodeTab);
 }
 
@@ -26,8 +24,6 @@ export function isMainEpisodeTabSelected(
  * @param props 画面プロパティ
  * @returns trueで選択されている
  */
-export function isSideEpisodeTabSelected(
-  props: Readonly<EpisodeSelectorProps>,
-): boolean {
+export function isSideEpisodeTabSelected(props: Readonly<EpisodeSelectorProps>): boolean {
   return isEpisodeTabSelected(props.sideEpisodeTab);
 }

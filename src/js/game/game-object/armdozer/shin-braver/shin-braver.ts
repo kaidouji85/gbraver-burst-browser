@@ -27,10 +27,7 @@ import { straightPunch } from "./animation/straight-punch";
 import { upright } from "./animation/upright";
 import { uprightToStand } from "./animation/upright-to-stand";
 import { bindEventListeners } from "./procedure/bind-event-listeners";
-import {
-  createShinBraverProps,
-  PropsCreatorParams,
-} from "./props/create-shin-braver-props";
+import { createShinBraverProps, PropsCreatorParams } from "./props/create-shin-braver-props";
 import { ShinBraverProps } from "./props/shin-braver-props";
 
 /** コンストラクタのパラメータ */

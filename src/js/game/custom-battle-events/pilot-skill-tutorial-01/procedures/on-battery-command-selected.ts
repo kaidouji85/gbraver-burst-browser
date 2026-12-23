@@ -23,11 +23,7 @@ async function executeNoZeroDefenseIfNeeded(
   }
 
   const isEnemyTurn = lastState.activePlayerId !== props.playerId;
-  if (
-    isEnemyTurn &&
-    0 < player.armdozer.battery &&
-    props.battery.battery <= 0
-  ) {
+  if (isEnemyTurn && 0 < player.armdozer.battery && props.battery.battery <= 0) {
     batterySelectorPushBatteryAdjustButtonsSilently(props, 1);
     await noZeroDefense(props);
     invisibleAllMessageWindows(props);

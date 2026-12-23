@@ -1,8 +1,4 @@
-import {
-  EMPTY_ARMDOZER_STATE,
-  EMPTY_PLAYER_STATE,
-  PlayerState,
-} from "gbraver-burst-core";
+import { EMPTY_ARMDOZER_STATE, EMPTY_PLAYER_STATE, PlayerState } from "gbraver-burst-core";
 
 import { isEnemyAdvantage } from "../../../src/js/game/custom-battle-events/is-enemy-advantage";
 

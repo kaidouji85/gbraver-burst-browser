@@ -12,8 +12,7 @@ export async function executeSelfInitiatedPilotSkillIfNeeded(
 ): Promise<void> {
   const hasPlayerPilotSkill = props.update.some(
     (state) =>
-      state.effect.name === "PilotSkillEffect" &&
-      state.effect.invokerId === props.playerId,
+      state.effect.name === "PilotSkillEffect" && state.effect.invokerId === props.playerId,
   );
   if (hasPlayerPilotSkill) {
     await selfInitiatedPilotSkill(props);

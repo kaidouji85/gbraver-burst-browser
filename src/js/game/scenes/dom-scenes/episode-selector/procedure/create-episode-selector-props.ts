@@ -35,25 +35,19 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成したEpisodeSelectorProps
  */
-export function createEpisodeSelectorProps(
-  params: PropsCreatorParams,
-): EpisodeSelectorProps {
+export function createEpisodeSelectorProps(params: PropsCreatorParams): EpisodeSelectorProps {
   const { resources, episodes } = params;
   const root = document.createElement("div");
   root.className = BLOCK;
   root.innerHTML = rootInnerHTML();
 
-  const episodeElements = episodes.map(
-    (episode) => new EpisodeElement(resources, episode),
-  );
+  const episodeElements = episodes.map((episode) => new EpisodeElement(resources, episode));
   const extractedEpisodes = extractEpisodes(root);
   episodeElements.forEach((episodeElement) => {
     extractedEpisodes.appendChild(episodeElement.getRootHTMLElement());
   });
 
-  const episodeImageCuts = episodes.map((v) =>
-    createEpisodeImageCut(resources, v),
-  );
+  const episodeImageCuts = episodes.map((v) => createEpisodeImageCut(resources, v));
   const episodeImageCutContainer = extractEpisodeImageCutContainer(root);
   episodeImageCuts.forEach((episodeImageCut) => {
     episodeImageCutContainer.appendChild(episodeImageCut.image);
@@ -74,13 +68,9 @@ export function createEpisodeSelectorProps(
     prev: new Subject(),
     episodeSelect: new Subject(),
     changeValueSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
     pushButtonSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
-    isImageCutsLoaded: Promise.all(
-      episodeImageCuts.map((v) => v.waitUntilLoaded),
-    ),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
+    isImageCutsLoaded: Promise.all(episodeImageCuts.map((v) => v.waitUntilLoaded)),
   };
 }

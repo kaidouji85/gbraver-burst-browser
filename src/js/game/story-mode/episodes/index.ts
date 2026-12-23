@@ -27,7 +27,4 @@ export const SideEpisodes: Episode[] = [QueenOfTragedy, PrinceOfFallenSun];
 export const Episodes: Episode[] = [...MainEpisodes, ...SideEpisodes];
 
 /** 開発中のエピソードをあつめたもの */
-export const EpisodesInDevelopment: Episode[] = [
-  ...MainEpisodes,
-  ...SideEpisodes,
-];
+export const EpisodesInDevelopment: Episode[] = [...MainEpisodes, ...SideEpisodes];

@@ -16,17 +16,9 @@ export const gaiFirstAttack: ConditionalAnimation<
   const { effect } = currentState;
   const battleCount = getPlayerBattleCount(stateHistory, enemyId);
 
-  if (
-    battleCount === 1 &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId
-  ) {
+  if (battleCount === 1 && effect.name === "BatteryDeclaration" && effect.attacker === enemyId) {
     result = gaiFirstAttackShout(props);
-  } else if (
-    battleCount === 1 &&
-    effect.name === "Battle" &&
-    effect.attacker === enemyId
-  ) {
+  } else if (battleCount === 1 && effect.name === "Battle" && effect.attacker === enemyId) {
     result = empty();
   }
 

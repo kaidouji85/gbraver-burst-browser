@@ -2,14 +2,15 @@ import { Observable, Subject, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
-import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
-import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
 import type { PreRender } from "../../../game-loop/pre-render";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { PushDetector } from "../../push-detector";
+import type { TimeScaleButtonModel } from "../model/time-scale-button-model";
+
+import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
+import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
 import { circlePushDetector } from "../../push-detector/circle-push-detector";
 import { hudUIScale } from "../../scale";
-import type { TimeScaleButtonModel } from "../model/time-scale-button-model";
 
 /** canvasサイズ */
 const CANVAS_SIZE = 256;
@@ -34,16 +35,12 @@ export class TimeScaleButtonView {
    * @param resources リソース管理オブジェクト
    * @param gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    resources: Resources,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) {
+  constructor(resources: Resources, gameObjectAction: Observable<GameObjectAction>) {
     this.#group = new THREE.Group();
     this.#pushButton = new Subject();
     const buttonImage =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_BUTTON,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_BUTTON)?.image ??
+      new Image();
     this.#button = new SimpleImageMesh({
       canvasSize: CANVAS_SIZE,
       meshSize: MESH_SIZE,
@@ -52,9 +49,8 @@ export class TimeScaleButtonView {
     });
     this.#group.add(this.#button.getObject3D());
     const timeScale100 =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_100,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_100)?.image ??
+      new Image();
     this.#timeScale100 = new SimpleImageMesh({
       canvasSize: CANVAS_SIZE,
       meshSize: MESH_SIZE,
@@ -63,9 +59,8 @@ export class TimeScaleButtonView {
     });
     this.#group.add(this.#timeScale100.getObject3D());
     const timeScale050 =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_050,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_050)?.image ??
+      new Image();
     this.#timeScale050 = new SimpleImageMesh({
       canvasSize: CANVAS_SIZE,
       meshSize: MESH_SIZE,
@@ -74,9 +69,8 @@ export class TimeScaleButtonView {
     });
     this.#group.add(this.#timeScale050.getObject3D());
     const timeScale025 =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_025,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.TIME_SCALE_025)?.image ??
+      new Image();
     this.#timeScale025 = new SimpleImageMesh({
       canvasSize: CANVAS_SIZE,
       meshSize: MESH_SIZE,
@@ -155,22 +149,14 @@ export class TimeScaleButtonView {
       },
     ];
     const activeTimeScale =
-      activeTimeScales.find((v) => v.timeScale === model.timeScale)?.sprite ??
-      this.#timeScale100;
-    const timeScales = [
-      this.#timeScale100,
-      this.#timeScale050,
-      this.#timeScale025,
-    ];
+      activeTimeScales.find((v) => v.timeScale === model.timeScale)?.sprite ?? this.#timeScale100;
+    const timeScales = [this.#timeScale100, this.#timeScale050, this.#timeScale025];
     timeScales.forEach((timeScale) => {
       const opacity = timeScale === activeTimeScale ? model.opacity : 0;
       timeScale.setOpacity(opacity);
     });
     this.#button.setOpacity(model.opacity);
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     const groupScale = model.scale * devicePerScale;
     this.#group.scale.set(groupScale, groupScale, groupScale);
     const paddingLeft = 25;

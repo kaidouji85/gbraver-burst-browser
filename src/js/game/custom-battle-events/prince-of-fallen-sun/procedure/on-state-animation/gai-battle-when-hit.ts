@@ -19,17 +19,9 @@ export const gaiBattleWhenHit: ConditionalAnimation<
       s.effect.attacker === enemyId &&
       s.effect.result.name === "NormalHit",
   );
-  if (
-    hasEnemyGuard &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId
-  ) {
+  if (hasEnemyGuard && effect.name === "BatteryDeclaration" && effect.attacker === enemyId) {
     result = gaiBattleShoutWhenHit(props);
-  } else if (
-    hasEnemyGuard &&
-    effect.name === "Battle" &&
-    effect.attacker === enemyId
-  ) {
+  } else if (hasEnemyGuard && effect.name === "Battle" && effect.attacker === enemyId) {
     result = empty();
   }
 

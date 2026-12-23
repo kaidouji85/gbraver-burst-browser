@@ -34,9 +34,7 @@ export type HUDGameObjects = HUDGameObjectsProps & {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createHUDGameObjects(
-  params: HUDLayerObjectCreatorParams,
-): HUDGameObjects {
+export function createHUDGameObjects(params: HUDLayerObjectCreatorParams): HUDGameObjects {
   const props = createHUDGameObjectsProps(params);
   return {
     ...props,
