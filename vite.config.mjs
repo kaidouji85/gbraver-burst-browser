@@ -9,11 +9,20 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import { appDescription } from "./app-description.mjs";
 import { createCriticalCSS } from "./create-critical-css.mjs";
 
+/** プロジェクトルートの絶対パス */
 const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+/** srcフォルダの絶対パス */
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
+/** 出力先フォルダの絶対パス */
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
+/** リソースのハッシュ値 */
 const RESOURCE_HASH = randomUUID();
 
+/**
+ * 環境に応じて使用するアプリアイコンのファイル名を取得する
+ * @param {string} iconType - アイコンの種類（PROD, OFFLINE, DEV）
+ * @returns {string} アプリアイコンのファイル名
+ */
 const getAppIconFilename = (iconType) => {
   switch (iconType) {
     case "PROD":
@@ -26,6 +35,7 @@ const getAppIconFilename = (iconType) => {
   }
 };
 
+/** vite設定 */
 export default async ({ mode }) => {
   const env = loadEnv(mode, PROJECT_ROOT, "");
   const getEnvValue = (envName) => JSON.stringify(env[envName] ?? "");
