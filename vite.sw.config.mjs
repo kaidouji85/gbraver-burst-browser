@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+/** プロジェクトルートの絶対パス */
+const PROJECT_ROOT = import.meta.dirname;
 
+/** vite設定 */
 export default {
   root: PROJECT_ROOT,
   base: "./",
