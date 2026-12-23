@@ -8,7 +8,7 @@ import {
 } from "../../scenes/td-scenes/battle/custom-battle-event";
 import { EmptyCustomBattleEvent } from "../empty-custom-battle-event";
 import { afterLastState } from "./procedures/after-last-state";
-import { beforeLastState as beforeLastState } from "./procedures/before-last-state";
+import { beforeLastState } from "./procedures/before-last-state";
 import { onBatteryCommandSelected } from "./procedures/on-battery-command-selected";
 import { onStateAnimation } from "./procedures/on-state-animation";
 import { createPilotSkillTutorial01Props, PilotSkillTutorial01Props } from "./props";
