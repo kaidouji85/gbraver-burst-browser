@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import Mustache from "mustache";
 import { loadEnv } from "vite";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
@@ -12,13 +13,6 @@ const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_ROOT = path.join(PROJECT_ROOT, "src");
 const OUTPUT_ROOT = path.join(PROJECT_ROOT, "build/production");
 const RESOURCE_HASH = randomUUID();
-
-const escapeHTML = (value) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
 
 const getAppIconFilename = (iconType) => {
   switch (iconType) {
@@ -112,17 +106,14 @@ export default async ({ mode }) => {
             const firstViewCSS = await createCriticalCSS(
               path.join(SOURCE_ROOT, "first-view.css"),
             );
-            return html
-              .replaceAll("__APP_DESCRIPTION__", escapeHTML(appDescription))
-              .replaceAll("__OWN_ROOT_URL__", escapeHTML(ownRootUrl))
-              .replaceAll("__TWITTER_SITE__", escapeHTML(twitterSite))
-              .replaceAll("__FIRST_VIEW_CSS__", firstViewCSS)
-              .replace(
-                "<!-- SEARCH_ENGINE_NO_INDEX -->",
-                env.IS_SEARCH_ENGINE_NO_INDEX === "true"
-                  ? '<meta name="robots" content="noindex" />'
-                  : "",
-              );
+            return Mustache.render(html, {
+              APP_DESCRIPTION: appDescription,
+              OWN_ROOT_URL: ownRootUrl,
+              TWITTER_SITE: twitterSite,
+              FIRST_VIEW_CSS: firstViewCSS,
+              IS_SEARCH_ENGINE_NO_INDEX:
+                env.IS_SEARCH_ENGINE_NO_INDEX === "true",
+            });
           },
         },
       },
