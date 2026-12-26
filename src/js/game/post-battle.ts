@@ -20,7 +20,7 @@ export type GotoEpisodeSelect = {
 
 /**
  * リトライ
- * お互いにまったく同じキャラクターでバトルする
+ * 主にシングルプレイで使用される
  */
 export type Retry = {
   type: "Retry";
@@ -28,7 +28,7 @@ export type Retry = {
 
 /**
  * 再戦
- * お互いにキャラクターを選び直して再戦する
+ * 主に通信対戦で利用される
  */
 export type Rematch = {
   type: "Rematch";
