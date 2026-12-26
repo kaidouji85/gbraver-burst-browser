@@ -23,12 +23,12 @@ const createPlayerPickerDialog = (props: Readonly<GameProps>, action: Readonly<E
   });
 
 /**
- * プレイヤーピッカーダイアログを表示するヘルパー関数
+ * 通信対戦系「再戦」のためにプレイヤーピッカーダイアログを表示する
  * @param props ゲームプロパティ
  * @param action 戦闘終了アクション
  * @returns ダイアログ表示が完了したら発火するPromise
  */
-export const showPlayerPickerDialog = async (
+export const showPlayerPickerDialogForRematch = async (
   props: Readonly<GameProps>,
   action: Readonly<EndBattle>,
 ) => {
