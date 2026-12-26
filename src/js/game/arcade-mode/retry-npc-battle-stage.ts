@@ -12,8 +12,8 @@ import { NPCBattleState } from "./npc-battle-state";
  */
 export const retryNPCBattleStage = (options: {
   state: NPCBattleState;
-  armdozerId?: ArmdozerId;
-  pilotId?: PilotId;
+  armdozerId: ArmdozerId;
+  pilotId: PilotId;
 }) => {
   const { state, armdozerId, pilotId } = options;
   const armdozer = Armdozers.find((v) => v.id === armdozerId) ?? state.player.armdozer;

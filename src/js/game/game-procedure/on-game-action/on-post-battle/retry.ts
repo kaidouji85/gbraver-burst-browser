@@ -19,7 +19,8 @@ async function retryNPCBattle(
   const { inProgress } = props;
   const { npcBattle } = inProgress;
   const { state } = npcBattle;
-  const { armdozerId, pilotId } = action;
+  const armdozerId = action.armdozerId ?? state.player.armdozer.id;
+  const pilotId = action.pilotId ?? state.player.pilot.id;
   const updatedState = retryNPCBattleStage({ state, armdozerId, pilotId });
   const updatedInProgress = { ...inProgress, npcBattle: { ...npcBattle, state: updatedState } };
   await gotoNPCBattleStage({ ...props, inProgress: updatedInProgress });
