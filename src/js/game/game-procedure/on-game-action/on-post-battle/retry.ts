@@ -16,13 +16,10 @@ async function retryNPCBattle(
   action: Readonly<Retry>,
 ): Promise<void> {
   const { inProgress } = props;
-  const { npcBattle } = props.inProgress;
+  const { npcBattle } = inProgress;
+  const { state } = npcBattle;
   const { armdozerId, pilotId } = action;
-  const updatedState = retryNPCBattleStage({
-    state: npcBattle.state,
-    armdozerId,
-    pilotId,
-  });
+  const updatedState = retryNPCBattleStage({ state, armdozerId, pilotId });
   await gotoNPCBattleStage({
     ...props,
     inProgress: { ...inProgress, npcBattle: { ...npcBattle, state: updatedState } },
