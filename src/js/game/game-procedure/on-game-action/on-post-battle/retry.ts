@@ -1,5 +1,6 @@
 import { retryNPCBattleStage } from "../../../arcade-mode/retry-npc-battle-stage";
 import { GameProps } from "../../../game-props";
+import { InProgress } from "../../../in-progress";
 import { NPCBattle, PlayingNPCBattle } from "../../../in-progress/npc-battle";
 import { PlayingEpisode, Story } from "../../../in-progress/story";
 import { Retry } from "../../../post-battle";
@@ -14,16 +15,15 @@ import { gotoNPCBattleStage } from "./goto-npc-battle-stage";
 async function retryNPCBattle(
   props: Readonly<GameProps & { inProgress: NPCBattle & { npcBattle: PlayingNPCBattle } }>,
   action: Readonly<Retry>,
-): Promise<void> {
+): Promise<InProgress> {
   const { inProgress } = props;
   const { npcBattle } = inProgress;
   const { state } = npcBattle;
   const { armdozerId, pilotId } = action;
   const updatedState = retryNPCBattleStage({ state, armdozerId, pilotId });
-  await gotoNPCBattleStage({
-    ...props,
-    inProgress: { ...inProgress, npcBattle: { ...npcBattle, state: updatedState } },
-  });
+  const updatedInProgress = { ...inProgress, npcBattle: { ...npcBattle, state: updatedState } };
+  await gotoNPCBattleStage({ ...props, inProgress: updatedInProgress });
+  return updatedInProgress;
 }
 
 /**
@@ -39,7 +39,8 @@ async function retryEpisode(
 }
 
 /**
- * リトライ
+ * リトライ処理
+ * 本関数はprops.inProgressを変更する副作用を持つ
  * @param options オプション
  * @param options.props ゲームプロパティ
  * @param options.postAction リトライアクション
@@ -47,7 +48,7 @@ async function retryEpisode(
  */
 export async function retry(options: {
   /** ゲームプロパティ */
-  props: Readonly<GameProps>;
+  props: GameProps;
   /** アクション */
   postAction: Readonly<Retry>;
 }) {
@@ -55,7 +56,11 @@ export async function retry(options: {
   const { inProgress } = props;
   if (inProgress.type === "NPCBattle" && inProgress.npcBattle.type === "PlayingNPCBattle") {
     const { npcBattle } = inProgress;
-    await retryNPCBattle({ ...props, inProgress: { ...inProgress, npcBattle } }, postAction);
+    const updatedInProgress = await retryNPCBattle(
+      { ...props, inProgress: { ...inProgress, npcBattle } },
+      postAction,
+    );
+    props.inProgress = updatedInProgress;
   } else if (inProgress.type === "Story" && inProgress.story.type === "PlayingEpisode") {
     const { story } = inProgress;
     await retryEpisode({ ...props, inProgress: { ...inProgress, story } });
