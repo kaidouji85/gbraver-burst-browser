@@ -3,7 +3,7 @@ import { ArmdozerId, Armdozers, PilotId, Pilots } from "gbraver-burst-core";
 import { NPCBattleState } from "./npc-battle-state";
 
 /**
- * NPCバトルのリトラリ
+ * NPCバトルのリトライ
  * @param options オプション
  * @param options.state NPCバトルの状態
  * @param options.armdozerId 選択するアームドーザID
