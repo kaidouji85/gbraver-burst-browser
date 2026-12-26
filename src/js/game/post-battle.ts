@@ -24,6 +24,10 @@ export type GotoEpisodeSelect = {
  */
 export type Retry = {
   type: "Retry";
+  /** 再選択したアームドーザID */
+  armdozerId?: ArmdozerId;
+  /** 再選択したパイロットID */
+  pilotId?: PilotId;
 };
 
 /**
