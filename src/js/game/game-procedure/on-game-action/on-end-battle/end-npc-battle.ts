@@ -1,9 +1,9 @@
-import { getNPCBattleResult, NPCBattleResult } from "../../../arcade-mode/npc-battle-result";
-import { updateNPCBattleState } from "../../../arcade-mode/updated-npc-battle-state";
-import { PostBattleButtonConfig } from "../../../floaters/post-battle/post-battle-button-config";
+import { advanceToNextStage } from "../../../arcade-mode/advance-to-next-stage";
+import { getNPCBattleResult } from "../../../arcade-mode/npc-battle-result";
 import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
+import { NPCBattleX, PlayingNPCBattle } from "../../../in-progress/npc-battle";
 import { NPCBattle } from "../../../in-progress/npc-battle";
 import {
   PostNPCBattleComplete,
@@ -12,20 +12,46 @@ import {
 } from "../../../post-battle-buttons";
 
 /**
- * NPCバトル終了後に表示するアクションボタンを求める
- * @param result NPCバトル結果
- * @returns 表示するアクションボタン
+ * 完全クリア時の処理
+ * @param props プロパティ
+ * @returns 更新後のステート
  */
-const postNPCBattleButtons = (result: NPCBattleResult): PostBattleButtonConfig[] => {
-  switch (result) {
-    case "NPCBattleComplete":
-      return PostNPCBattleComplete;
-    case "StageClear":
-      return PostNPCBattleWinButtons;
-    case "StageMiss":
-    default:
-      return PostNPCBattleLoseButtons;
-  }
+const onNPCBattleComplete = async (
+  props: Readonly<GameProps & { inProgress: NPCBattle }>,
+): Promise<InProgress> => {
+  const { postBattle, inProgress } = props;
+  await postBattle.show({ ...props, buttons: PostNPCBattleComplete });
+  return inProgress;
+};
+
+/**
+ * ステージクリア時の処理
+ * @param props プロパティ
+ * @returns 更新後のステート
+ */
+const onStageClear = async (
+  props: Readonly<GameProps & { inProgress: NPCBattleX<PlayingNPCBattle> }>,
+): Promise<InProgress> => {
+  const { inProgress, postBattle } = props;
+  const updatedNpcBattle = advanceToNextStage(inProgress.npcBattle.state);
+  await postBattle.show({ ...props, buttons: PostNPCBattleWinButtons });
+  return {
+    ...inProgress,
+    npcBattle: { ...inProgress.npcBattle, state: updatedNpcBattle },
+  };
+};
+
+/**
+ * ステージ失敗時の処理
+ * @param props プロパティ
+ * @returns 更新後のステート
+ */
+const onStageMiss = async (
+  props: Readonly<GameProps & { inProgress: NPCBattle }>,
+): Promise<InProgress> => {
+  const { postBattle, inProgress } = props;
+  await postBattle.show({ ...props, buttons: PostNPCBattleLoseButtons });
+  return inProgress;
 };
 
 /**
@@ -38,7 +64,7 @@ export async function endNPCBattle(
   props: Readonly<GameProps & { inProgress: NPCBattle }>,
   action: Readonly<EndBattle>,
 ): Promise<InProgress> {
-  const { inProgress, postBattle } = props;
+  const { inProgress } = props;
   const { gameEnd } = action;
   if (inProgress.npcBattle.type !== "PlayingNPCBattle") {
     return inProgress;
@@ -46,11 +72,16 @@ export async function endNPCBattle(
 
   const { npcBattle } = inProgress;
   const npcBattleResult = getNPCBattleResult(npcBattle.state, gameEnd.result);
-  const updatedState = updateNPCBattleState(npcBattle.state, npcBattleResult);
-  const buttons = postNPCBattleButtons(npcBattleResult);
-  await postBattle.show({ ...props, buttons });
-  return {
-    ...inProgress,
-    npcBattle: { ...inProgress.npcBattle, state: updatedState },
-  };
+  switch (npcBattleResult) {
+    case "NPCBattleComplete":
+      return onNPCBattleComplete(props);
+    case "StageClear":
+      return onStageClear({
+        ...props,
+        inProgress: { ...inProgress, npcBattle: { ...inProgress.npcBattle } },
+      });
+    case "StageMiss":
+    default:
+      return onStageMiss(props);
+  }
 }
