@@ -5,11 +5,7 @@ import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { NPCBattleX, PlayingNPCBattle } from "../../../in-progress/npc-battle";
 import { NPCBattle } from "../../../in-progress/npc-battle";
-import {
-  PostNPCBattleComplete,
-  PostNPCBattleLoseButtons,
-  PostNPCBattleWinButtons,
-} from "../../../post-battle-buttons";
+import { PostNPCBattleComplete, PostNPCBattleWinButtons } from "../../../post-battle-buttons";
 import { showPlayerPickerDialogWhenRetry } from "./show-player-picker-dialog-when-retry";
 
 /**
@@ -51,8 +47,7 @@ const onStageMiss = async (
   props: Readonly<GameProps & { inProgress: NPCBattle }>,
   action: Readonly<EndBattle>,
 ): Promise<InProgress> => {
-  const { postBattle, inProgress } = props;
-  await postBattle.show({ ...props, buttons: PostNPCBattleLoseButtons });
+  const { inProgress } = props;
   await showPlayerPickerDialogWhenRetry(props, action);
   return inProgress;
 };
