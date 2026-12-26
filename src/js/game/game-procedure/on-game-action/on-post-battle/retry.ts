@@ -1,5 +1,4 @@
-import { Armdozers, Pilots } from "gbraver-burst-core";
-
+import { retryNPCBattleStage } from "../../../arcade-mode/retry-npc-battle-stage";
 import { GameProps } from "../../../game-props";
 import { NPCBattle, PlayingNPCBattle } from "../../../in-progress/npc-battle";
 import { PlayingEpisode, Story } from "../../../in-progress/story";
@@ -18,18 +17,15 @@ async function retryNPCBattle(
 ): Promise<void> {
   const { inProgress } = props;
   const { npcBattle } = props.inProgress;
-  const armdozer =
-    Armdozers.find((v) => v.id === action.armdozerId) ?? npcBattle.state.player.armdozer;
-  const pilot = Pilots.find((v) => v.id === action.pilotId) ?? npcBattle.state.player.pilot;
+  const { armdozerId, pilotId } = action;
+  const updatedState = retryNPCBattleStage({
+    state: npcBattle.state,
+    armdozerId,
+    pilotId,
+  });
   await gotoNPCBattleStage({
     ...props,
-    inProgress: {
-      ...inProgress,
-      npcBattle: {
-        ...npcBattle,
-        state: { ...npcBattle.state, player: { ...npcBattle.state.player, armdozer, pilot } },
-      },
-    },
+    inProgress: { ...inProgress, npcBattle: { ...npcBattle, state: updatedState } },
   });
 }
 
