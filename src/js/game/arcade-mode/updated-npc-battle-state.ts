@@ -2,6 +2,7 @@ import { NPCBattleResult } from "./npc-battle-result";
 import { NPCBattleState } from "./npc-battle-state";
 
 /**
+ * @deprecated
  * NPCバトルステートを更新する
  * @param origin 更新前のステート
  * @param npcBattleResult NPCバトル結果
