@@ -2,7 +2,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { PasswordMatchHost } from "../../../in-progress/password-match-host";
-import { showPlayerPickerDialog } from "./show-player-picker-dialog";
+import { showPlayerPickerDialogWhenRematch } from "./show-player-picker-dialog-when-rematch";
 
 /**
  * あいことば対戦（ホスト）を終了する
@@ -27,6 +27,6 @@ export async function endPasswordMatchHost(
 
   props.suddenlyBattleEnd.unbind();
   props.rematchCancelled.bind(rematchRoom);
-  await showPlayerPickerDialog(props, action);
+  await showPlayerPickerDialogWhenRematch(props, action);
   return { ...inProgress, passwordMatchHost: { type: "Rematch", rematchRoom } };
 }

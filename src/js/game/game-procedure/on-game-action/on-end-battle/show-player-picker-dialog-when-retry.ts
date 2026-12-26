@@ -3,7 +3,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { getPlayableArmdozers } from "../../../playable-amdozers";
 import { getPlayablePilots } from "../../../playable-pilots";
-import { switchPlayerPickerDialog } from "../../switch-dialog/switch-player-picker-dialog";
+import { switchPlayerPickerDialogWhenRetry } from "../../switch-dialog/switch-player-picker-dialog-when-retry";
 
 /**
  * プレイヤーピッカーダイアログを生成するヘルパー関数
@@ -18,21 +18,21 @@ const createPlayerPickerDialog = (props: Readonly<GameProps>, action: Readonly<E
     initialPilotId: action.player.pilotId,
     armdozerIds: getPlayableArmdozers(props),
     pilotIds: getPlayablePilots(props),
-    confirmLabel: "🌟再戦(β)",
+    confirmLabel: "🌟リトライ",
     closeLabel: "タイトルへ",
   });
 
 /**
- * プレイヤーピッカーダイアログを表示するヘルパー関数
+ * アーケード「リトライ」のためにプレイヤーピッカーダイアログを表示する
  * @param props ゲームプロパティ
  * @param action 戦闘終了アクション
  * @returns ダイアログ表示が完了したら発火するPromise
  */
-export const showPlayerPickerDialog = async (
+export const showPlayerPickerDialogWhenRetry = async (
   props: Readonly<GameProps>,
   action: Readonly<EndBattle>,
 ) => {
   const dialog = createPlayerPickerDialog(props, action);
-  switchPlayerPickerDialog(props, dialog);
+  switchPlayerPickerDialogWhenRetry(props, dialog);
   await dialog.show();
 };
