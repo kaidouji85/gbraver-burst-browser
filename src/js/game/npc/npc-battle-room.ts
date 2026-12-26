@@ -34,7 +34,7 @@ export class NPCBattleRoom {
       armdozer: npc.armdozer,
       pilot: npc.pilot,
     };
-    this.#core = startGBraverBurst([player, this.enemy]);
+    this.#core = startGBraverBurst([player, this.enemy], () => player.playerId);
   }
 
   /**
