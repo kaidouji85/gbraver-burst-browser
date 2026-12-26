@@ -78,7 +78,7 @@ export async function endNPCBattle(
     case "StageClear":
       return onStageClear({
         ...props,
-        inProgress: { ...inProgress, npcBattle: { ...inProgress.npcBattle } },
+        inProgress: { ...inProgress, npcBattle },
       });
     case "StageMiss":
     default:
