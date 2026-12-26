@@ -4,11 +4,11 @@ import { PlayerPickerDialog } from "../../dialogs/player-picker";
 import { GameProps } from "../../game-props";
 
 /**
- * プレイヤーピッカーダイアログに切り替える
+ * 通信対戦系「再戦」のためにプレイヤーピッカーダイアログに切り替える
  * @param props プロパティ
  * @param dialog ダイアログ
  */
-export const switchPlayerPickerDialog = (props: GameProps, dialog: PlayerPickerDialog) =>
+export const switchPlayerPickerDialogWhenRematch = (props: GameProps, dialog: PlayerPickerDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([

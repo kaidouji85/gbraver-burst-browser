@@ -2,7 +2,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { PrivateMatchHost } from "../../../in-progress/private-match-host";
-import { showPlayerPickerDialogForRematch } from "./show-player-picker-dialog-for-rematch";
+import { showPlayerPickerDialogWhenRematch } from "./show-player-picker-dialog-when-rematch";
 
 /**
  * プライベートマッチ（ホスト）を終了する
@@ -27,6 +27,6 @@ export async function endPrivateMatchHost(
 
   props.suddenlyBattleEnd.unbind();
   props.rematchCancelled.bind(rematchRoom);
-  await showPlayerPickerDialogForRematch(props, action);
+  await showPlayerPickerDialogWhenRematch(props, action);
   return { ...inProgress, privateMatchHost: { type: "Rematch", rematchRoom } };
 }

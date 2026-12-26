@@ -2,7 +2,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { PrivateMatchGuest } from "../../../in-progress/private-match-guest";
-import { showPlayerPickerDialogForRematch } from "./show-player-picker-dialog-for-rematch";
+import { showPlayerPickerDialogWhenRematch } from "./show-player-picker-dialog-when-rematch";
 
 /**
  * プライベートマッチ（ゲスト）を終了する
@@ -27,6 +27,6 @@ export async function endPrivateMatchGuest(
 
   props.suddenlyBattleEnd.unbind();
   props.rematchCancelled.bind(rematchRoom);
-  await showPlayerPickerDialogForRematch(props, action);
+  await showPlayerPickerDialogWhenRematch(props, action);
   return { ...inProgress, privateMatchGuest: { type: "Rematch", rematchRoom } };
 }

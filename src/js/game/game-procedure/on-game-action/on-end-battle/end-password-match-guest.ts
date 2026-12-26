@@ -2,7 +2,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { PasswordMatchGuest } from "../../../in-progress/password-match-guest";
-import { showPlayerPickerDialogForRematch } from "./show-player-picker-dialog-for-rematch";
+import { showPlayerPickerDialogWhenRematch } from "./show-player-picker-dialog-when-rematch";
 
 /**
  * あいことば対戦（ゲスト）を終了する
@@ -27,7 +27,7 @@ export async function endPasswordMatchGuest(
 
   props.suddenlyBattleEnd.unbind();
   props.rematchCancelled.bind(rematchRoom);
-  await showPlayerPickerDialogForRematch(props, action);
+  await showPlayerPickerDialogWhenRematch(props, action);
   return {
     ...inProgress,
     passwordMatchGuest: { type: "Rematch", rematchRoom },
