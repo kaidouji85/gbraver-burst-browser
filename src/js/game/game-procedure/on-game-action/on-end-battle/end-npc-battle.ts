@@ -10,6 +10,7 @@ import {
   PostNPCBattleLoseButtons,
   PostNPCBattleWinButtons,
 } from "../../../post-battle-buttons";
+import { showPlayerPickerDialogWhenRetry } from "./show-player-picker-dialog-when-retry";
 
 /**
  * 完全クリア時の処理
@@ -48,9 +49,11 @@ const onStageClear = async (
  */
 const onStageMiss = async (
   props: Readonly<GameProps & { inProgress: NPCBattle }>,
+  action: Readonly<EndBattle>,
 ): Promise<InProgress> => {
   const { postBattle, inProgress } = props;
   await postBattle.show({ ...props, buttons: PostNPCBattleLoseButtons });
+  await showPlayerPickerDialogWhenRetry(props, action);
   return inProgress;
 };
 
@@ -82,6 +85,6 @@ export async function endNPCBattle(
       });
     case "StageMiss":
     default:
-      return onStageMiss(props);
+      return onStageMiss(props, action);
   }
 }
