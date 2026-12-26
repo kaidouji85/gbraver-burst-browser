@@ -66,7 +66,7 @@
     "@gbraver-burst-network/browser-sdk": "4.0.0",
     "@gbraver-burst-network/offline-browser-sdk": "4.0.0",
     "@tweenjs/tween.js": "^25.0.0",
-    "gbraver-burst-core": "2.0.0",
+    "gbraver-burst-core": "3.0.0-beta.2",
     "howler": "^2.2.4",
     "jsqr": "^1.4.0",
     "mustache": "^4.2.0",
