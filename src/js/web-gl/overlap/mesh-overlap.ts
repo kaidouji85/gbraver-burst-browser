@@ -7,10 +7,7 @@ import * as THREE from "three";
  * @param mesh メッシュ
  * @returns 判定結果
  */
-export function isMeshOverlap(
-  raycaster: THREE.Raycaster,
-  mesh: THREE.Mesh,
-): boolean {
+export function isMeshOverlap(raycaster: THREE.Raycaster, mesh: THREE.Mesh): boolean {
   const intersects = raycaster.intersectObjects([mesh]);
   return intersects.length > 0;
 }

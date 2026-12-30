@@ -1,8 +1,9 @@
 import { Unsubscribable } from "rxjs";
 
+import type { ConfigProps } from "../props";
+
 import { inputDOMStream } from "../../../../../dom/input-dom";
 import { domPushStream } from "../../../../../dom/push-dom";
-import type { ConfigProps } from "../props";
 import { onAcceptConfigChange } from "./on-accept-config-change";
 import { onBGMVolumeChange } from "./on-bgm-volume-change";
 import { onConfigChangeButtonPush } from "./on-config-change-button-push";

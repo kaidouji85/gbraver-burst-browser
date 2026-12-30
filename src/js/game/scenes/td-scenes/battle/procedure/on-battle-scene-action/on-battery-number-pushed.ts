@@ -1,5 +1,6 @@
-import { BatteryNumberPushed } from "../../actions/battery-number-pushed";
 import type { BattleSceneProps } from "../../props";
+
+import { BatteryNumberPushed } from "../../actions/battery-number-pushed";
 import { updatePredicatedDamage } from "../predicated-damage";
 
 /**

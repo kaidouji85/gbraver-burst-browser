@@ -1,9 +1,5 @@
 import { PushDOM } from "../../../../dom/push-dom";
-import {
-  BACKGROUND,
-  END_BATTLE_CONFIRM_DIALOG,
-  MENU_HIDDEN,
-} from "../dom/class-name";
+import { BACKGROUND, END_BATTLE_CONFIRM_DIALOG, MENU_HIDDEN } from "../dom/class-name";
 import { BattleHamburgerMenuProps } from "../props";
 
 /**
@@ -11,10 +7,7 @@ import { BattleHamburgerMenuProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onEndBattlePush(
-  props: BattleHamburgerMenuProps,
-  action: PushDOM,
-): void {
+export function onEndBattlePush(props: BattleHamburgerMenuProps, action: PushDOM): void {
   action.event.stopPropagation();
   action.event.preventDefault();
 

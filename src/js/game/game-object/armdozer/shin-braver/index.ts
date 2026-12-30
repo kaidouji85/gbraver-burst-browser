@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { ShinBraver } from "./shin-braver";
 import { EnemyShinBraverView } from "./view/enemy-shin-braver-view";
 import { PlayerShinBraverView } from "./view/player-shin-braver-view";

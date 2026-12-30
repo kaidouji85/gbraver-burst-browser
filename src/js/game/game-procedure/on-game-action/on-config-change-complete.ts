@@ -23,10 +23,7 @@ export async function onConfigChangeComplete(options: Options): Promise<void> {
   const { props, action } = options;
   await props.fader.fadeOut();
   await applySoundVolume(props, action.config);
-  applyPerformanceStatsVisibility(
-    props,
-    action.config.performanceStatsVisibility,
-  );
+  applyPerformanceStatsVisibility(props, action.config.performanceStatsVisibility);
   applyBattleWindowFontSize(action.config.battleWindowFontSize);
   saveBrowserConfig(action.config);
   const title = await startTitle(props);

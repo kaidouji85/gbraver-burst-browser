@@ -1,9 +1,10 @@
+import type { WingDozerModel } from "./wing-dozer-model";
+
 import {
   ARMDOZER_SPRITE_STANDARD_X,
   ARMDOZER_SPRITE_STANDARD_Y,
   ARMDOZER_SPRITE_STANDARD_Z,
 } from "../../../td-position";
-import type { WingDozerModel } from "./wing-dozer-model";
 
 /**
  * 初期値を生成する

@@ -11,10 +11,8 @@ import { onBattleSceneAction } from "./on-battle-scene-action";
 export function bindEventListeners(props: BattleSceneProps): Unsubscribable[] {
   const { view, battleSceneAction } = props;
   return [
-    merge(view.notifyBattleAction(), battleSceneAction.notify()).subscribe(
-      (action) => {
-        onBattleSceneAction(props, action);
-      },
-    ),
+    merge(view.notifyBattleAction(), battleSceneAction.notify()).subscribe((action) => {
+      onBattleSceneAction(props, action);
+    }),
   ];
 }

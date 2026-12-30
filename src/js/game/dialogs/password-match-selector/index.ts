@@ -9,8 +9,7 @@ import {
 import { PasswordMatchSelectorDialogProps } from "./props";
 
 /** コンストラクタのオプション */
-export type PasswordMatchSelectorDialogOptions =
-  CreatePasswordMatchSelectorPropsOptions;
+export type PasswordMatchSelectorDialogOptions = CreatePasswordMatchSelectorPropsOptions;
 
 /** あいことば対戦セレクターダイアログ */
 export class PasswordMatchSelectorDialog implements DOMDialog {

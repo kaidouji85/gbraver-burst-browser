@@ -36,10 +36,7 @@
     transform: translate(-50%, 0);
     width: var(--window-width);
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--invisible {
@@ -50,20 +47,14 @@
     left: var(--margin-x);
     width: var(--window-width);
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--right {
     right: var(--margin-x);
     width: var(--window-width);
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--near-battery-selector {
@@ -77,10 +68,7 @@
      */
     width: auto;
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--near-burst-button {
@@ -94,10 +82,7 @@
      */
     width: auto;
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--near-pilot-button {
@@ -111,10 +96,7 @@
      */
     width: auto;
     min-height: var(--window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--near-player-battle-simulator-button {
@@ -126,20 +108,14 @@
     right: var(--margin-x);
     width: var(--window-width);
     height: var(--shout-window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window--enemy-shout {
     left: var(--margin-x);
     width: var(--window-width);
     height: var(--shout-window-height);
-    bottom: max(
-      calc(var(--battle-window-font-size) * 1),
-      var(--safe-area-bottom)
-    );
+    bottom: max(calc(var(--battle-window-font-size) * 1), var(--safe-area-bottom));
   }
 
   .message-window__messages-wrapper {

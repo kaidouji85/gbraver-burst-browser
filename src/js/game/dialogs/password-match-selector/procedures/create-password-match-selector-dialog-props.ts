@@ -15,8 +15,7 @@ import { rootInnerHTML, RootInnerHTMLOptions } from "../dom/root-inner-html";
 import { PasswordMatchSelectorDialogProps } from "../props";
 
 /** あいことば対戦セレクターダイアログのプロパティ作成オプション */
-export type CreatePasswordMatchSelectorPropsOptions = RootInnerHTMLOptions &
-  SEPlayerContainer;
+export type CreatePasswordMatchSelectorPropsOptions = RootInnerHTMLOptions & SEPlayerContainer;
 
 /**
  * あいことば対戦セレクターダイアログのプロパティを作成する
@@ -38,11 +37,9 @@ export const createPasswordMatchSelectorDialogProps = (
   const guestButton = extractGuest(root);
 
   const pushButtonSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   const closeButtonSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
 
   const hostSelection = new Subject<void>();
   const guestSelection = new Subject<void>();

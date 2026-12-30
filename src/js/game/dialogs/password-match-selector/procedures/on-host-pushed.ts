@@ -7,10 +7,7 @@ import { PasswordMatchSelectorDialogProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export const onHostPushed = (
-  props: PasswordMatchSelectorDialogProps,
-  action: PushDOM,
-): void => {
+export const onHostPushed = (props: PasswordMatchSelectorDialogProps, action: PushDOM): void => {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

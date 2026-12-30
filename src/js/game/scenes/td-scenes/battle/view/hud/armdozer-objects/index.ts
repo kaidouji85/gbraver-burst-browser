@@ -2,16 +2,10 @@ import { ArmdozerIds } from "gbraver-burst-core";
 
 import { HUDLayerObjectCreatorParams } from "../creator-params";
 import { EmptyHUDArmdozer } from "./empty";
-import {
-  enemyGenesisBraverHUD,
-  playerGenesisBraverHUD,
-} from "./genesis-braver";
+import { enemyGenesisBraverHUD, playerGenesisBraverHUD } from "./genesis-braver";
 import { enemyGranDozerHUD, playerGranDozerHUD } from "./gran-dozer";
 import { HUDArmdozerObjects } from "./hud-armdozer-objects";
-import {
-  enemyLightningDozerHUD,
-  playerLightningDozerHUD,
-} from "./lightning-dozer";
+import { enemyLightningDozerHUD, playerLightningDozerHUD } from "./lightning-dozer";
 import { enemyNeoLandozerHUD, playerNeoLandozerHUD } from "./neo-landozer";
 import { enemyShinBraverHUD, playerShinBraverHUD } from "./shin-braver";
 import { enemyWingDozerHUD, playerWingDozerHUD } from "./wing-dozer";
@@ -21,9 +15,7 @@ import { enemyWingDozerHUD, playerWingDozerHUD } from "./wing-dozer";
  * @param params 生成パラメータ
  * @returns HUDアームドーザ
  */
-export function playerArmdozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function playerArmdozerHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { player } = params;
   switch (player.armdozer.id) {
     case ArmdozerIds.SHIN_BRAVER:
@@ -48,9 +40,7 @@ export function playerArmdozerHUD(
  * @param params 生成パラメータ
  * @returns HUDアームドーザ
  */
-export function enemyArmdozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function enemyArmdozerHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { enemy } = params;
   switch (enemy.armdozer.id) {
     case ArmdozerIds.SHIN_BRAVER:

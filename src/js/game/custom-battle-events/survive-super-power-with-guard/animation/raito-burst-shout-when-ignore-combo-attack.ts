@@ -8,13 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const raitoBurstShoutWhenIgnoreComboAttack = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const raitoBurstShoutWhenIgnoreComboAttack = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Raito",
-      `どや これで${wbr}2回行動は${wbr}できひんで`,
-    );
+    enemyPilotOnlyShout(props, "Raito", `どや これで${wbr}2回行動は${wbr}できひんで`);
   });

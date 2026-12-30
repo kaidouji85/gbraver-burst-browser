@@ -28,10 +28,7 @@ export class PlayerDamageHalvedView implements DamageHalvedView {
    * @param resources リソース管理オブジェクト
    */
   constructor(resources: Resources) {
-    const playerTurn = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.DAMAGE_HALVED,
-    ).texture;
+    const playerTurn = findTextureOrThrow(resources, TEXTURE_IDS.DAMAGE_HALVED).texture;
     this.#mesh = new HorizontalAnimationMesh({
       texture: playerTurn,
       maxAnimation: 1,

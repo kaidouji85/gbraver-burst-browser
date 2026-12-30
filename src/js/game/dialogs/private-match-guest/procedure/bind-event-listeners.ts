@@ -14,9 +14,7 @@ import { onRoomIDFormSubmit } from "./on-room-id-form-submit";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: PrivateMatchGuestDialogProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: PrivateMatchGuestDialogProps): Unsubscribable[] {
   return [
     domPushStream(props.closer).subscribe((action) => {
       onCloserPush(props, action);

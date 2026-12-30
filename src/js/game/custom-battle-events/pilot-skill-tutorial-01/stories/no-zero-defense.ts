@@ -8,14 +8,9 @@ import { scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export async function noZeroDefense(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function noZeroDefense(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「0防御は${wbr}即死${wbr} 瞬殺${wbr}される${wbr}ところ${wbr}だったッス」`,
-    ],
+    ["シンヤ", `「0防御は${wbr}即死${wbr} 瞬殺${wbr}される${wbr}ところ${wbr}だったッス」`],
   ]);
 }

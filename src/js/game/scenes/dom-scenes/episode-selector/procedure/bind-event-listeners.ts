@@ -13,9 +13,7 @@ import { onSideEpisodeTabSelected } from "./on-side-episode-tab-selected";
  * @param props 画面プロパティ
  * @returns バインドしたイベントリスナのアンサブスクライバ
  */
-export function bindEventListeners(
-  props: Readonly<EpisodeSelectorProps>,
-): Unsubscribable[] {
+export function bindEventListeners(props: Readonly<EpisodeSelectorProps>): Unsubscribable[] {
   return [
     domPushStream(props.prevButton).subscribe((action) => {
       onPrevPush(props, action);

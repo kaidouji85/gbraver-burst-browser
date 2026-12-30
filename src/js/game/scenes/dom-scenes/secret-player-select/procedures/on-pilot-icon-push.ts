@@ -10,10 +10,7 @@ import { enableOKButtonIfNeeded } from "./enable-ok-button-if-needed";
  * @param props プロパティ
  * @param pilotId パイロットID
  */
-export function onPilotIconPush(
-  props: SecretPlayerSelectProps,
-  pilotId: PilotId,
-): void {
+export function onPilotIconPush(props: SecretPlayerSelectProps, pilotId: PilotId): void {
   props.pilotSelection = { type: "PilotSelectionComplete", pilotId };
   props.pilotSelectionIndicator.className = PILOT_SELECTION_COMPLETE;
   props.pilotSelectionDetail.innerText = "選択完了";

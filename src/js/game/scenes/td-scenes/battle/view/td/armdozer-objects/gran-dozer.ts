@@ -2,10 +2,7 @@ import { PlayerId } from "gbraver-burst-core";
 import * as THREE from "three";
 
 import { ArmdozerSprite } from "../../../../../../game-object/armdozer/armdozer-sprite";
-import {
-  EnemyGranDozer,
-  PlayerGranDozer,
-} from "../../../../../../game-object/armdozer/gran-dozer";
+import { EnemyGranDozer, PlayerGranDozer } from "../../../../../../game-object/armdozer/gran-dozer";
 import { GranDozer } from "../../../../../../game-object/armdozer/gran-dozer/gran-dozer";
 import {
   enemyLightningShot,
@@ -51,15 +48,9 @@ export class GranDozerTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerGranDozerTD(
-  params: TDLayerObjectCreatorParams,
-): GranDozerTD {
+export function playerGranDozerTD(params: TDLayerObjectCreatorParams): GranDozerTD {
   const { player } = params;
-  return new GranDozerTD(
-    player.playerId,
-    PlayerGranDozer(params),
-    playerLightningShot(params),
-  );
+  return new GranDozerTD(player.playerId, PlayerGranDozer(params), playerLightningShot(params));
 }
 
 /**
@@ -67,13 +58,7 @@ export function playerGranDozerTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyGranDozerTD(
-  params: TDLayerObjectCreatorParams,
-): GranDozerTD {
+export function enemyGranDozerTD(params: TDLayerObjectCreatorParams): GranDozerTD {
   const { enemy } = params;
-  return new GranDozerTD(
-    enemy.playerId,
-    EnemyGranDozer(params),
-    enemyLightningShot(params),
-  );
+  return new GranDozerTD(enemy.playerId, EnemyGranDozer(params), enemyLightningShot(params));
 }

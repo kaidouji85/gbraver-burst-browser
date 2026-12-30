@@ -2,10 +2,7 @@ import { PlayerId } from "gbraver-burst-core";
 import * as THREE from "three";
 
 import { ArmdozerSprite } from "../../../../../../game-object/armdozer/armdozer-sprite";
-import {
-  EnemyWingDozer,
-  PlayerWingDozer,
-} from "../../../../../../game-object/armdozer/wing-dozer";
+import { EnemyWingDozer, PlayerWingDozer } from "../../../../../../game-object/armdozer/wing-dozer";
 import { WingDozer } from "../../../../../../game-object/armdozer/wing-dozer/wing-dozer";
 import { TDLayerObjectCreatorParams } from "../creator-params";
 import { TDArmdozerObjects } from "./armdozer-objects";
@@ -43,9 +40,7 @@ export class WingDozerTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerWingDozerTD(
-  params: TDLayerObjectCreatorParams,
-): WingDozerTD {
+export function playerWingDozerTD(params: TDLayerObjectCreatorParams): WingDozerTD {
   const { player } = params;
   return new WingDozerTD(player.playerId, PlayerWingDozer(params));
 }
@@ -55,9 +50,7 @@ export function playerWingDozerTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyWingDozerTD(
-  params: TDLayerObjectCreatorParams,
-): WingDozerTD {
+export function enemyWingDozerTD(params: TDLayerObjectCreatorParams): WingDozerTD {
   const { enemy } = params;
   return new WingDozerTD(enemy.playerId, EnemyWingDozer(params));
 }

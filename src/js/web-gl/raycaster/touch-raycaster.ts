@@ -59,10 +59,7 @@ export function createTouchEventRaycaster(
  * @param touch タッチ情報
  * @param rendererDOM レンダラがバインドされているHTML要素
  */
-export function getTouchPosition(
-  touch: Touch,
-  rendererDOM: HTMLElement,
-): THREE.Vector2 {
+export function getTouchPosition(touch: Touch, rendererDOM: HTMLElement): THREE.Vector2 {
   return getScreenPosition(
     touch.clientX,
     touch.clientY,

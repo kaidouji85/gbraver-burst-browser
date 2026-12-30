@@ -10,9 +10,7 @@ import {
  * 全ての叫びウインドウを非表示にする
  * @param props イベントプロパティ
  */
-function invisibleShoutMessageWindow(
-  props: Readonly<CustomBattleEventProps>,
-): void {
+function invisibleShoutMessageWindow(props: Readonly<CustomBattleEventProps>): void {
   props.view.dom.playerShoutMessageWindow.visible(false);
   props.view.dom.enemyShoutMessageWindow.visible(false);
 }
@@ -63,9 +61,7 @@ export function invisibleShoutMessageWindowWhenInputCommand(
  * 本関数はafterLastStateで呼び出す想定である
  * @param props イベントプロパティ
  */
-export function invisibleShoutMessageWindowWhenGameEnd(
-  props: Readonly<LastStateEventProps>,
-): void {
+export function invisibleShoutMessageWindowWhenGameEnd(props: Readonly<LastStateEventProps>): void {
   const { lastState } = props;
   if (lastState.effect.name === "GameEnd") {
     invisibleShoutMessageWindow(props);

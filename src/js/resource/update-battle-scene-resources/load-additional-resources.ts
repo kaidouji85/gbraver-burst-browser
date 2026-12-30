@@ -24,8 +24,7 @@ export const loadAdditionalResources = (options: {
 }): Promise<Resources> => {
   const { resources, additionalArmdozerIds, additionalPilotIds } = options;
   const shouldLoad = (t: ResourceType) =>
-    (t.type === "DynamicArmdozer" &&
-      additionalArmdozerIds.includes(t.armdozerId)) ||
+    (t.type === "DynamicArmdozer" && additionalArmdozerIds.includes(t.armdozerId)) ||
     (t.type === "DynamicPilot" && additionalPilotIds.includes(t.pilotId));
   const additionalLoading = loadResources({
     resourceRoot: resources.rootPath,

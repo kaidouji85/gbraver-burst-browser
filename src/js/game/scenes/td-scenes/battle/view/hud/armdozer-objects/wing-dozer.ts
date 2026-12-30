@@ -37,9 +37,7 @@ export class WingDozerHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns ウィングドーザHUD
  */
-export function playerWingDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): WingDozerHUD {
+export function playerWingDozerHUD(params: HUDLayerObjectCreatorParams): WingDozerHUD {
   const { player } = params;
   return new WingDozerHUD(player.playerId, playerWingDozerCutIn(params));
 }
@@ -49,9 +47,7 @@ export function playerWingDozerHUD(
  * @param params 生成パラメータ
  * @returns ウィングドーザHUD
  */
-export function enemyWingDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): WingDozerHUD {
+export function enemyWingDozerHUD(params: HUDLayerObjectCreatorParams): WingDozerHUD {
   const { enemy } = params;
   return new WingDozerHUD(enemy.playerId, enemyWingDozerCutIn(params));
 }

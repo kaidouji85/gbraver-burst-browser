@@ -12,9 +12,5 @@ export const yuuyaShout1WhenYuuyaActivateSkillToSurvive = (
   props: Readonly<CustomBattleEventProps>,
 ) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Yuuya",
-      `俺に${wbr}パイロットスキルを${wbr}使わせる${wbr}とは`,
-    );
+    enemyPilotOnlyShout(props, "Yuuya", `俺に${wbr}パイロットスキルを${wbr}使わせる${wbr}とは`);
   });

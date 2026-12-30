@@ -33,9 +33,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createPilotSelectorProps(
-  params: PropsCreatorParams,
-): PilotSelectorProps {
+export function createPilotSelectorProps(params: PropsCreatorParams): PilotSelectorProps {
   const { resources, pilotIds, initialPilotId } = params;
   const root = document.createElement("div");
   root.className = BLOCK;
@@ -63,11 +61,9 @@ export function createPilotSelectorProps(
     okButton: extractOkButton(root),
     prevButton: extractPrevButton(root),
     changeValueSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
     decideSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
     change: new Subject(),
     decide: new Subject(),
     prev: new Subject(),

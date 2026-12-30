@@ -17,8 +17,5 @@ type Players = {
  */
 export function isEnemyAdvantage(players: Players): boolean {
   const { player, enemy } = players;
-  return (
-    !isAllPlayerNoDamage([player, enemy]) &&
-    player.armdozer.hp < enemy.armdozer.hp
-  );
+  return !isAllPlayerNoDamage([player, enemy]) && player.armdozer.hp < enemy.armdozer.hp;
 }

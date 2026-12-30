@@ -9,8 +9,7 @@ import { PilotSkillTutorial02Props } from "../../props";
 export const tsubasaShout: ConditionalAnimation<
   CustomStateAnimationProps & PilotSkillTutorial02Props
 >[] = [
-  (props) =>
-    isEnemyBurstActivatedFromCurrentState(props) ? tsubasaBurst(props) : null,
+  (props) => (isEnemyBurstActivatedFromCurrentState(props) ? tsubasaBurst(props) : null),
   (props) => {
     const { currentState } = props;
     return currentState.effect.name === "BatteryDeclaration" &&

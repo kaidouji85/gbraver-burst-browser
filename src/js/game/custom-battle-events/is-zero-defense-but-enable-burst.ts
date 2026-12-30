@@ -32,14 +32,8 @@ export function isZeroDefenseButEnableBurstFromLastState(
   const isGameOver = props.update.some(
     (s) => s.effect.name === "GameEnd" && s.effect.result.type === "GameOver",
   );
-  const batteryDeclaration = props.update.find(
-    (s) => s.effect.name === "BatteryDeclaration",
-  );
-  if (
-    isGameOver &&
-    batteryDeclaration &&
-    batteryDeclaration.effect.name === "BatteryDeclaration"
-  ) {
+  const batteryDeclaration = props.update.find((s) => s.effect.name === "BatteryDeclaration");
+  if (isGameOver && batteryDeclaration && batteryDeclaration.effect.name === "BatteryDeclaration") {
     return isZeroDefenseButEnableBurst({
       ...batteryDeclaration,
       effect: batteryDeclaration.effect,

@@ -42,10 +42,7 @@ export class BatterySelector {
    */
   constructor(param: BatterySelectorParam) {
     this.#props = createBatterySelectorProps(param);
-    this.#unsubscribers = bindEventListeners(
-      this.#props,
-      param.gameObjectAction,
-    );
+    this.#unsubscribers = bindEventListeners(this.#props, param.gameObjectAction);
   }
 
   /**
@@ -113,10 +110,7 @@ export class BatterySelector {
    * @param options オプション
    * @returns 処理が完了したら発火するPromise
    */
-  async toBattery(
-    value: number,
-    options?: Partial<SignalContainer>,
-  ): Promise<void> {
+  async toBattery(value: number, options?: Partial<SignalContainer>): Promise<void> {
     await toBattery(this.#props, value, options);
   }
 

@@ -26,14 +26,9 @@ export class DeathAlert {
    * @param options.se SEプレイヤー
    * @param options.gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    options: DeathAlertPropsCreatorOptions & GameObjectActionContainer,
-  ) {
+  constructor(options: DeathAlertPropsCreatorOptions & GameObjectActionContainer) {
     this.#props = createDeathAlertProps(options);
-    this.#unsubscribers = bindEventListeners(
-      this.#props,
-      options.gameObjectAction,
-    );
+    this.#unsubscribers = bindEventListeners(this.#props, options.gameObjectAction);
   }
 
   /**

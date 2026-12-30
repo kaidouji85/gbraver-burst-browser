@@ -30,9 +30,7 @@ function buffPowerSkillDetail(skill: BuffPowerSkill): string[] {
  * @param skill スキル情報
  * @returns 説明文
  */
-function batteryEnhancementSkillDetail(
-  skill: BatteryEnhancementSkill,
-): string[] {
+function batteryEnhancementSkillDetail(skill: BatteryEnhancementSkill): string[] {
   return [
     `${skill.duration}ターンだけ、0より大きいバッテリーを出した場合にバッテリー+${skill.batteryEnhancement}する。`,
     `ただしバーストによって攻撃アップの効果を得ている場合、その効果は半分になる。`,

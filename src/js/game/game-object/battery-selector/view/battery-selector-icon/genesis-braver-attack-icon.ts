@@ -18,15 +18,10 @@ const OUTLINE_SIZE = MESH_SIZE + 60;
  * @param options オプション
  * @returns 生成結果
  */
-export const genesisBraverAttackIcon = (
-  resources: Resources,
-): BatterySelectorIcon => {
+export const genesisBraverAttackIcon = (resources: Resources): BatterySelectorIcon => {
   const group = new THREE.Group();
 
-  const texture = findTextureOrThrow(
-    resources,
-    TEXTURE_IDS.GENESIS_BRAVER_SP_ATTACK,
-  ).texture;
+  const texture = findTextureOrThrow(resources, TEXTURE_IDS.GENESIS_BRAVER_SP_ATTACK).texture;
   const mesh = new HorizontalAnimationMesh({
     texture,
     maxAnimation: 4,

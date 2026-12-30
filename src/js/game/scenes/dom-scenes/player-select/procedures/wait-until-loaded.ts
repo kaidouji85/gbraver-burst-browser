@@ -5,9 +5,7 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @returns 読み込み完了したら発火するPromise
  */
-export async function waitUntilLoaded(
-  props: Readonly<PlayerSelectProps>,
-): Promise<void> {
+export async function waitUntilLoaded(props: Readonly<PlayerSelectProps>): Promise<void> {
   await Promise.all([
     props.armdozerBustShot.waitUntilLoaded(),
     props.armdozerSelector.waitUntilLoaded(),

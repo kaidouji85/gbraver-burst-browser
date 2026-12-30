@@ -1,7 +1,8 @@
+import type { TurnIndicatorModel } from "../model/turn-indicator-model";
+
 import { Animate } from "../../../../animation/animate";
 import { delay } from "../../../../animation/delay";
 import { tween } from "../../../../animation/tween";
-import type { TurnIndicatorModel } from "../model/turn-indicator-model";
 
 /**
  * 待ちアニメ

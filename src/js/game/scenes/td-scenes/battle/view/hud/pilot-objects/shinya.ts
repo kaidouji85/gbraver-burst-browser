@@ -1,10 +1,7 @@
 import { PlayerId } from "gbraver-burst-core";
 import * as THREE from "three";
 
-import {
-  enemyShinyaCutIn,
-  playerShinyaCutIn,
-} from "../../../../../../game-object/cut-in/shinya";
+import { enemyShinyaCutIn, playerShinyaCutIn } from "../../../../../../game-object/cut-in/shinya";
 import { ShinyaCutIn } from "../../../../../../game-object/cut-in/shinya/shinya";
 import { HUDLayerObjectCreatorParams } from "../creator-params";
 import { HUDPilotObjects } from "./hud-pilot-objects";
@@ -43,9 +40,7 @@ export class ShinyaHUD implements HUDPilotObjects {
  * @param params 生成パラメータ
  * @returns シンヤHUD
  */
-export function playerShinyaHUD(
-  params: HUDLayerObjectCreatorParams,
-): ShinyaHUD {
+export function playerShinyaHUD(params: HUDLayerObjectCreatorParams): ShinyaHUD {
   const { player } = params;
   return new ShinyaHUD(player.playerId, playerShinyaCutIn(params));
 }

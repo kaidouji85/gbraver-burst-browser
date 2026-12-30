@@ -24,9 +24,7 @@ type CirclePushDetectorParam = {
  * @param param パラメータ
  * @returns プッシュ検出
  */
-export function circlePushDetector(
-  param: CirclePushDetectorParam,
-): PushDetector {
+export function circlePushDetector(param: CirclePushDetectorParam): PushDetector {
   const { radius, segments } = param;
   const geometry = new THREE.CircleGeometry(radius, segments);
   return createPushDetector({

@@ -5,10 +5,7 @@ import { Resources } from "../../../../resource";
 import { findTextureOrThrow } from "../../../../resource/find-texture-or-throw";
 import { TEXTURE_IDS } from "../../../../resource/texture/ids";
 import { HorizontalAnimationMesh } from "../../../../web-gl/mesh/horizontal-animation";
-import {
-  ARMDOZER_EFFECT_STANDARD_X,
-  ARMDOZER_EFFECT_STANDARD_Z,
-} from "../../td-position";
+import { ARMDOZER_EFFECT_STANDARD_X, ARMDOZER_EFFECT_STANDARD_Z } from "../../td-position";
 import { DamageIndicatorModel } from "../model/damage-indicator-model";
 import { DamageIndicatorView } from "./damage-indicator-view";
 
@@ -31,10 +28,7 @@ export class PlayerDamageIndicatorView implements DamageIndicatorView {
 
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const damageNumber = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.DAMAGE_NUMBER,
-    ).texture;
+    const damageNumber = findTextureOrThrow(resources, TEXTURE_IDS.DAMAGE_NUMBER).texture;
     this.#numbers = R.times(
       () =>
         new HorizontalAnimationMesh({

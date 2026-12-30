@@ -3,10 +3,7 @@ import { Command, Player } from "gbraver-burst-core";
 import { waitAnimationFrame } from "../../event/wait/wait-animation-frame";
 import { waitTime } from "../../event/wait/wait-time";
 import { waitUntilWindowPushWithStream } from "../../event/wait/wait-until-window-push-with-stream";
-import {
-  preloadBattleSceneImages,
-  preloadImages,
-} from "../../resource/preload-images";
+import { preloadBattleSceneImages, preloadImages } from "../../resource/preload-images";
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";
 import { NPCBattleStage } from "../arcade-mode/stages/npc-battle-stage";
@@ -84,10 +81,7 @@ export async function startNPCBattleStage(
   bindBattleScene(props, battleScene);
   await waitAnimationFrame();
   const latency = Date.now() - startNPCStageTitleTime;
-  await Promise.race([
-    waitTime(3000 - latency),
-    waitUntilWindowPushWithStream(props.pushWindow),
-  ]);
+  await Promise.race([waitTime(3000 - latency), waitUntilWindowPushWithStream(props.pushWindow)]);
   await props.fader.fadeOut();
   props.domSceneBinder.dispose();
   await props.fader.fadeIn();

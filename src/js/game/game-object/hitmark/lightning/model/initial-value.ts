@@ -1,9 +1,10 @@
+import type { LightningModel } from "./lightning-model";
+
 import {
   ARMDOZER_EFFECT_STANDARD_X,
   ARMDOZER_EFFECT_STANDARD_Y,
   ARMDOZER_EFFECT_STANDARD_Z,
 } from "../../../td-position";
-import type { LightningModel } from "./lightning-model";
 
 /**
  * 電撃ヒットマークモデルの初期値を生成する

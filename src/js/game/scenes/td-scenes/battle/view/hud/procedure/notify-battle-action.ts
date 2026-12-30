@@ -8,12 +8,7 @@ import { HUDLayerProps } from "../props";
  * @param props レイヤープロパティ
  * @returns 通知ストリーム
  */
-export function battleActionNotifier(
-  props: HUDLayerProps,
-): Observable<BattleSceneAction> {
+export function battleActionNotifier(props: HUDLayerProps): Observable<BattleSceneAction> {
   const { gameObjects, players } = props;
-  return merge(
-    gameObjects.notifyBattleAction(),
-    ...players.map((p) => p.notifyBattleAction()),
-  );
+  return merge(gameObjects.notifyBattleAction(), ...players.map((p) => p.notifyBattleAction()));
 }

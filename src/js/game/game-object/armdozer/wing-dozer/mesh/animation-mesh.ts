@@ -1,4 +1,5 @@
 import type { ArmdozerAnimation } from "../../mesh/armdozer-animation";
+
 import { AnimationType } from "../model/wing-dozer-model";
 
 /** メッシュタイプ */

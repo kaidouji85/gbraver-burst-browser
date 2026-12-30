@@ -1,6 +1,7 @@
 import type { ArmdozerId } from "gbraver-burst-core";
 
 import type { Resources } from "../../../../../resource";
+
 import { ArmdozerBustShot } from "./amrodzer-bust-shot";
 
 /** アームドーザバストショット */
@@ -16,16 +17,10 @@ export class ArmdozerBustShotContainer {
    * @param armdozerIds アームドーザIDリスト
    * @param initialArmdozerId アームドーザIDの初期値
    */
-  constructor(
-    resources: Resources,
-    armdozerIds: ArmdozerId[],
-    initialArmdozerId: ArmdozerId,
-  ) {
+  constructor(resources: Resources, armdozerIds: ArmdozerId[], initialArmdozerId: ArmdozerId) {
     this.#root = document.createElement("div");
     this.#root.className = "player-select__armdozer-bust-shot-container";
-    this.#bustShots = armdozerIds.map(
-      (id) => new ArmdozerBustShot(resources, id),
-    );
+    this.#bustShots = armdozerIds.map((id) => new ArmdozerBustShot(resources, id));
     this.#bustShots.forEach((bustShot) => {
       this.#root.appendChild(bustShot.getRootHTMLElement());
     });
@@ -49,9 +44,7 @@ export class ArmdozerBustShotContainer {
    * @returns 待機結果
    */
   async waitUntilLoaded(): Promise<void> {
-    await Promise.all(
-      this.#bustShots.map((bustShot) => bustShot.waitUntilLoaded()),
-    );
+    await Promise.all(this.#bustShots.map((bustShot) => bustShot.waitUntilLoaded()));
   }
 
   /**

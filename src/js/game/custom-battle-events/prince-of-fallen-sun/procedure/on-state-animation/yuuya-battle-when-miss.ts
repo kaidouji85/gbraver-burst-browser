@@ -20,17 +20,9 @@ export const yuuyaBattleWhenMiss: ConditionalAnimation<
       s.effect.result.name === "Miss",
   );
 
-  if (
-    hasPlayerMiss &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (hasPlayerMiss && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     result = yuuyaBattleShoutWhenMiss(props);
-  } else if (
-    hasPlayerMiss &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (hasPlayerMiss && effect.name === "Battle" && effect.attacker === playerId) {
     result = empty();
   }
 

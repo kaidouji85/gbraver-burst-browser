@@ -16,13 +16,8 @@ export const tsubasaShout: ConditionalAnimation<
   CustomStateAnimationProps & PilotSkillTutorial01Props
 >[] = [
   (props) =>
-    isEnemyPilotSkillActivatedFromCurrentState(props)
-      ? tsubasaVictoryDeclaration(props)
-      : null,
-  (props) =>
-    isEnemyBurstActivatedFromCurrentState(props)
-      ? tsubasaBurstShout(props)
-      : null,
+    isEnemyPilotSkillActivatedFromCurrentState(props) ? tsubasaVictoryDeclaration(props) : null,
+  (props) => (isEnemyBurstActivatedFromCurrentState(props) ? tsubasaBurstShout(props) : null),
   (props) => {
     const players = separatePlayersFromCurrentState(props);
     if (!players) {
@@ -43,10 +38,7 @@ export const tsubasaShout: ConditionalAnimation<
     }
 
     const { enemy } = players;
-    const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(
-      props.stateHistory,
-      enemy.playerId,
-    );
+    const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(props.stateHistory, enemy.playerId);
     return props.currentState.effect.name === "BatteryDeclaration" &&
       props.currentState.effect.attacker === enemy.playerId &&
       hasEnemyDeliveredFinishBlow

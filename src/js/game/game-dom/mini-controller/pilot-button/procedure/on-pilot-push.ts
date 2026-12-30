@@ -6,10 +6,7 @@ import { PilotButtonProps } from "../props";
  * @param props コンポネントプロパティ
  * @param action アクション
  */
-export function onPilotPush(
-  props: Readonly<PilotButtonProps>,
-  action: Readonly<PushDOM>,
-): void {
+export function onPilotPush(props: Readonly<PilotButtonProps>, action: Readonly<PushDOM>): void {
   const { push } = props;
   const { event } = action;
   event.preventDefault();

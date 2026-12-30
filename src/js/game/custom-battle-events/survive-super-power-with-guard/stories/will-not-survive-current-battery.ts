@@ -25,18 +25,15 @@ export async function willNotSurviveCurrentBattery(
     enemy.armdozer.battery,
   );
   if (minimumSurvivableBattery.isExist) {
-    batterySelectorPushBatteryAdjustButtonsSilently(
-      props,
-      minimumSurvivableBattery.value,
-      { interval: 50, timeScale: 0.5 },
-    );
+    batterySelectorPushBatteryAdjustButtonsSilently(props, minimumSurvivableBattery.value, {
+      interval: 50,
+      timeScale: 0.5,
+    });
   }
   activeRightMessageWindowWithFace(props, "Tsubasa");
   await scrollRightMessages(props, [
     ["ツバサ", `「危ないところだった`],
-    [
-      `ライトが${wbr}全力攻撃した${wbr}場合 もっと${wbr}バッテリーを${wbr}出さない${wbr}と負ける」`,
-    ],
+    [`ライトが${wbr}全力攻撃した${wbr}場合 もっと${wbr}バッテリーを${wbr}出さない${wbr}と負ける」`],
   ]);
   props.view.dom.rightMessageWindow.darken();
   invisibleAllMessageWindows(props);

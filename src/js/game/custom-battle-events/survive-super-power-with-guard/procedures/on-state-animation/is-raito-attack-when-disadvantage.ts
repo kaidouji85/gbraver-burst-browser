@@ -6,9 +6,7 @@ import { isPlayerAdvantage } from "../../../is-player-advantage";
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「raitoAttackWhenDisadvantage」
  */
-export function isRaitoAttackWhenDisadvantage(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isRaitoAttackWhenDisadvantage(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, enemy, player } = props;
   const isRaitoDisadvantage = isPlayerAdvantage({ player, enemy });
   return (

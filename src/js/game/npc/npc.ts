@@ -1,10 +1,4 @@
-import {
-  Armdozer,
-  Command,
-  GameState,
-  Pilot,
-  PlayerId,
-} from "gbraver-burst-core";
+import { Armdozer, Command, GameState, Pilot, PlayerId } from "gbraver-burst-core";
 
 /** NPCルーチン関数のパラメータ */
 export type NPCRoutineParams = {

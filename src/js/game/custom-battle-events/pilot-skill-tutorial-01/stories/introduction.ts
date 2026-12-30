@@ -7,10 +7,7 @@ import {
   activeRightMessageWindowWithFace,
 } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -22,9 +19,7 @@ import { yoroshikuOnegaiShimasu } from "../../yoroshiku-onegai-shimasu";
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export async function introduction(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function introduction(props: Readonly<CustomBattleEventProps>): Promise<void> {
   const playAnimation = createAnimationPlay(props);
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [["ツバサ", `「これより${wbr}摸擬戦を行う`]]);
@@ -45,15 +40,9 @@ export async function introduction(
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「気合い${wbr}十分だな${wbr} シンヤ`],
-    [
-      `それでは${wbr}早速だが${wbr} パイロットスキルに${wbr}ついて${wbr}レクチャーする`,
-    ],
-    [
-      `ロボと${wbr}パイロットは${wbr}自由に${wbr}組み合わせる${wbr}ことが${wbr}できるが`,
-    ],
-    [
-      `この相性で${wbr}勝負が${wbr}決まると${wbr}言っても${wbr}過言では${wbr}ない`,
-    ],
+    [`それでは${wbr}早速だが${wbr} パイロットスキルに${wbr}ついて${wbr}レクチャーする`],
+    [`ロボと${wbr}パイロットは${wbr}自由に${wbr}組み合わせる${wbr}ことが${wbr}できるが`],
+    [`この相性で${wbr}勝負が${wbr}決まると${wbr}言っても${wbr}過言では${wbr}ない`],
     [`……と言われても${wbr}実感が${wbr}湧かないと${wbr}思うので`],
     [`まずは${wbr}試合を${wbr}進めて${wbr}みよう」`],
   ]);

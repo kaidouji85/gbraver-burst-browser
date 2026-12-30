@@ -9,10 +9,7 @@ import { PredicatedDamageAnimationProps } from "./animation-props";
  * @param damage ダメージ
  * @returns アニメーション
  */
-export function show(
-  props: PredicatedDamageAnimationProps,
-  damage: number,
-): Animate {
+export function show(props: PredicatedDamageAnimationProps, damage: number): Animate {
   const { model } = props;
   return onStart(() => {
     model.damage = damage;

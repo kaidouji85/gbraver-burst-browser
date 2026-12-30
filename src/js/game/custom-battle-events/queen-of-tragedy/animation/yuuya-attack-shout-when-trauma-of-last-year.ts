@@ -8,13 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const yuuyaAttackShoutWhenTraumaOfLastYear = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const yuuyaAttackShoutWhenTraumaOfLastYear = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Yuuya",
-      `去年と${wbr}同じ手を${wbr}出すと${wbr}思ったか`,
-    );
+    playerPilotOnlyShout(props, "Yuuya", `去年と${wbr}同じ手を${wbr}出すと${wbr}思ったか`);
   });

@@ -18,9 +18,7 @@ export default {
  * @returns story
  */
 const continuousAttackStory = (
-  generator: (
-    params: ContinuousAttackCreatorParams,
-  ) => ContinuousAttackIndicator,
+  generator: (params: ContinuousAttackCreatorParams) => ContinuousAttackIndicator,
   fn: (continuousAttack: ContinuousAttackIndicator) => void,
 ) =>
   tdGameObjectStory((params) => {

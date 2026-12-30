@@ -8,6 +8,4 @@ import { QueenOfTragedyProps } from "../../props";
 export const tsubasaPilotSkill: ConditionalAnimation<
   CustomStateAnimationProps & QueenOfTragedyProps
 > = (props) =>
-  isEnemyPilotSkillActivatedFromCurrentState(props)
-    ? tsubasaPilotSkillShout(props)
-    : null;
+  isEnemyPilotSkillActivatedFromCurrentState(props) ? tsubasaPilotSkillShout(props) : null;

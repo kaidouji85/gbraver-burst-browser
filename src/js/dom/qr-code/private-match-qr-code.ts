@@ -14,10 +14,7 @@ export const createPrivateMatchQRCodeText = (roomID: string): string =>
  * @param roomID ルームID
  * @returns 処理結果
  */
-export const drawPrivateMatchQRCode = async (
-  img: HTMLImageElement,
-  roomID: string,
-) => {
+export const drawPrivateMatchQRCode = async (img: HTMLImageElement, roomID: string) => {
   const svg = await QRCode.toString(createPrivateMatchQRCodeText(roomID), {
     type: "svg",
   });
@@ -31,9 +28,7 @@ export const drawPrivateMatchQRCode = async (
  * @param qrCodeStr QRコード文字列
  * @returns 抽出結果
  */
-export const extractRoomIDFromPrivateMatchQRCodeText = (
-  qrCodeStr: string,
-): string | null => {
+export const extractRoomIDFromPrivateMatchQRCodeText = (qrCodeStr: string): string | null => {
   const regExp = /^gbraver-burst-private-match:([ぁ-ん]{5})$/;
   const matched = qrCodeStr.match(regExp);
   return matched?.at(1) ?? null;

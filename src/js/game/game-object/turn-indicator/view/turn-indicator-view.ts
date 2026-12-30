@@ -1,13 +1,11 @@
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
+import type { TurnIndicatorModel } from "../model/turn-indicator-model";
+
 import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
 import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
-import {
-  ARMDOZER_EFFECT_STANDARD_Y,
-  ARMDOZER_EFFECT_STANDARD_Z,
-} from "../../td-position";
-import type { TurnIndicatorModel } from "../model/turn-indicator-model";
+import { ARMDOZER_EFFECT_STANDARD_Y, ARMDOZER_EFFECT_STANDARD_Z } from "../../td-position";
 
 /** ターンインジケータービュー */
 export class TurnIndicatorView {
@@ -15,9 +13,8 @@ export class TurnIndicatorView {
 
   constructor(resources: Resources) {
     const turnIndicator =
-      resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.TURN_INDICATOR,
-      )?.image ?? new Image();
+      resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.TURN_INDICATOR)?.image ??
+      new Image();
     this.#mesh = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 200,

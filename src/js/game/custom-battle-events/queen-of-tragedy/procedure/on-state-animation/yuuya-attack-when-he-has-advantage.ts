@@ -13,21 +13,11 @@ export const yuuyaAttackWhenHeHasAdvantage: ConditionalAnimation<
   const { playerId } = props;
   const { effect } = props.currentState;
   const separatedPlayers = separatePlayersFromCurrentState(props);
-  const isYuuyaAdvantage = separatedPlayers
-    ? isPlayerAdvantage(separatedPlayers)
-    : false;
+  const isYuuyaAdvantage = separatedPlayers ? isPlayerAdvantage(separatedPlayers) : false;
 
-  if (
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId &&
-    isYuuyaAdvantage
-  ) {
+  if (effect.name === "BatteryDeclaration" && effect.attacker === playerId && isYuuyaAdvantage) {
     return yuuyaAttackShoutWhenHeHasAdvantage(props);
-  } else if (
-    effect.name === "Battle" &&
-    effect.attacker === playerId &&
-    isYuuyaAdvantage
-  ) {
+  } else if (effect.name === "Battle" && effect.attacker === playerId && isYuuyaAdvantage) {
     return empty();
   }
 

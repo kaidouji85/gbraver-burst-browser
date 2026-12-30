@@ -22,10 +22,7 @@ export class ShockWaveLineView {
 
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.HITMARK_SHOCK_WAVE_LINE,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.HITMARK_SHOCK_WAVE_LINE);
     const material = new THREE.MeshBasicMaterial({
       side: THREE.FrontSide,
       blending: THREE.AdditiveBlending,

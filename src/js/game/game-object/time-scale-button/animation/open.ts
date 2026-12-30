@@ -1,4 +1,5 @@
 import type { Animate } from "../../../../animation/animate";
+
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
 import { TimeScaleAnimationProps } from "./animation-props";
@@ -9,10 +10,7 @@ import { TimeScaleAnimationProps } from "./animation-props";
  * @param timeScale タイムスケール値
  * @returns アニメーション
  */
-export function open(
-  props: TimeScaleAnimationProps,
-  timeScale: number,
-): Animate {
+export function open(props: TimeScaleAnimationProps, timeScale: number): Animate {
   const { model } = props;
   return onStart(() => {
     model.shouldPushNotifierStop = true;

@@ -1,8 +1,5 @@
 import { delay } from "../src/js/animation/delay";
-import {
-  enemyRaitoCutIn,
-  playerRaitoCutIn,
-} from "../src/js/game/game-object/cut-in/raito";
+import { enemyRaitoCutIn, playerRaitoCutIn } from "../src/js/game/game-object/cut-in/raito";
 import { RaitoCutIn } from "../src/js/game/game-object/cut-in/raito/raito";
 import { hudGameObjectStory } from "./stub/hud-game-object-stub";
 
@@ -16,12 +13,7 @@ export default {
  * @return アニメーション
  */
 const cutinAnimation = (pilot: RaitoCutIn) => {
-  pilot
-    .show()
-    .chain(delay(2000))
-    .chain(pilot.hidden())
-    .chain(delay(2000))
-    .loop();
+  pilot.show().chain(delay(2000)).chain(pilot.hidden()).chain(delay(2000)).loop();
 };
 
 /** ライト カットイン プレイヤー側 */

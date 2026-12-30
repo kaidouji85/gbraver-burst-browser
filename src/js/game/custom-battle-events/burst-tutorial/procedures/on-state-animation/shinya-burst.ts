@@ -6,9 +6,7 @@ import { shinyaShoutWhenSelfInitiatedBurst } from "../../animation/shinya-shout-
 import { BurstTutorialProps } from "../../props";
 
 /** シンヤ バースト発動 */
-export const shinyaBurst: ConditionalAnimation<
-  CustomStateAnimationProps & BurstTutorialProps
->[] = [
+export const shinyaBurst: ConditionalAnimation<CustomStateAnimationProps & BurstTutorialProps>[] = [
   (props) => {
     if (!isPlayerBurstActivatedFromCurrentState(props)) {
       return null;

@@ -129,8 +129,6 @@ type PushDetectorCreatorParams = SimplePushDetectorParam;
  * @param param パラメータ
  * @returns 生成結果
  */
-export function createPushDetector(
-  param: PushDetectorCreatorParams,
-): PushDetector {
+export function createPushDetector(param: PushDetectorCreatorParams): PushDetector {
   return new SimplePushDetector(param);
 }

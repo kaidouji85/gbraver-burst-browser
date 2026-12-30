@@ -1,7 +1,8 @@
+import type { GaugeModel } from "../model/gauge-model";
+
 import { all } from "../../../../animation/all";
 import { Animate } from "../../../../animation/animate";
 import { tween } from "../../../../animation/tween";
-import type { GaugeModel } from "../model/gauge-model";
 import { getBatteryGaugeUnitBrightness } from "../model/get-battery-gauge-unit-brightness";
 
 /**
@@ -14,10 +15,7 @@ export function battery(model: GaugeModel, value: number): Animate {
   return all(
     ...model.batteryList.map((gaugeUnit) => {
       return tween(gaugeUnit, (t) =>
-        t.to(
-          { brightness: getBatteryGaugeUnitBrightness(gaugeUnit.value, value) },
-          300,
-        ),
+        t.to({ brightness: getBatteryGaugeUnitBrightness(gaugeUnit.value, value) }, 300),
       );
     }),
   );

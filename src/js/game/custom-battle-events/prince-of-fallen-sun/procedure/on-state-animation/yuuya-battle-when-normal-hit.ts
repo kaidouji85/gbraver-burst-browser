@@ -20,17 +20,9 @@ export const yuuyaBattleWhenNormalHit: ConditionalAnimation<
       s.effect.result.name === "NormalHit",
   );
 
-  if (
-    hasPlayerNormalHit &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (hasPlayerNormalHit && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     result = yuuyaBattleShoutWhenNormalHit(props);
-  } else if (
-    hasPlayerNormalHit &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (hasPlayerNormalHit && effect.name === "Battle" && effect.attacker === playerId) {
     result = empty();
   }
 

@@ -15,11 +15,7 @@ export default {
  * @param cutIn カットイン
  */
 function loopAnimation(cutIn: LightningDozerCutIn): void {
-  const animation = cutIn
-    .show()
-    .chain(delay(2000))
-    .chain(cutIn.hidden())
-    .chain(delay(1000));
+  const animation = cutIn.show().chain(delay(2000)).chain(cutIn.hidden()).chain(delay(1000));
   animation.loop();
 }
 

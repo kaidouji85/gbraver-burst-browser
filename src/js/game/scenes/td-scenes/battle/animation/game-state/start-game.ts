@@ -1,9 +1,10 @@
 import type { GameStateX, StartGame } from "gbraver-burst-core";
 
+import type { StateAnimationProps } from "./state-animation-props";
+
 import { Animate } from "../../../../../../animation/animate";
 import { delay, empty } from "../../../../../../animation/delay";
 import { onStart } from "../../../../../../animation/on-start";
-import type { StateAnimationProps } from "./state-animation-props";
 
 /**
  * ゲーム開始時のアニメーション
@@ -32,10 +33,7 @@ export function startGameAnimation(
     onStart(() => {
       props.se.play(props.sounds.batteryRecover);
     }),
-    activeHUDPlayer.turnStart
-      .show()
-      .chain(delay(400))
-      .chain(activeHUDPlayer.turnStart.hidden()),
+    activeHUDPlayer.turnStart.show().chain(delay(400)).chain(activeHUDPlayer.turnStart.hidden()),
     activeTDArmdozer.sprite().startActive(),
   );
 }

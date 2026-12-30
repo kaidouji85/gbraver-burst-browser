@@ -1,9 +1,8 @@
-import {
-  ImageResolution,
-  ImageResolutions,
-} from "../../../../config/browser-config";
+import Mustache from "mustache";
+
+import { ImageResolution, ImageResolutions } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import imageResolutionTemplate from "./image-resolution.hbs";
+import template from "./image-resolution.mustache?raw";
 
 /** 画像解像度オプション */
 type ImageResolutionOption = {
@@ -22,8 +21,7 @@ const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
   },
   high: {
     label: "高解像度",
-    description:
-      "PC、タブレットなどの高性能端末向けに、高解像度の画像を使用します。",
+    description: "PC、タブレットなどの高性能端末向けに、高解像度の画像を使用します。",
   },
   low: {
     label: "軽量",
@@ -39,7 +37,7 @@ const ImageResolutionOptions: Record<ImageResolution, ImageResolutionOption> = {
 export const imageResolutionOptions = (selected: ImageResolution) =>
   ImageResolutions.map((value) => {
     const { label, description } = ImageResolutionOptions[value];
-    return imageResolutionTemplate({
+    return Mustache.render(template, {
       ROOT_CLASS,
       value,
       label,

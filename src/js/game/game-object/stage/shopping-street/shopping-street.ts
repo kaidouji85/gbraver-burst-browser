@@ -1,10 +1,11 @@
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
+import type { Stage } from "../stage";
+
 import { disposeGltfModel } from "../../../../resource/gltf/dispose-gltf-model";
 import { GLTF_IDS } from "../../../../resource/gltf/ids";
 import { GlTFResource } from "../../../../resource/gltf/resource";
-import type { Stage } from "../stage";
 
 /** 商店街 */
 export default class ShoppingStreet implements Stage {
@@ -16,9 +17,7 @@ export default class ShoppingStreet implements Stage {
    * @param resources リソース管理オブジェクト
    */
   constructor(resources: Resources) {
-    const resource = resources.gltfs.find(
-      (v) => v.id === GLTF_IDS.SHOPPING_STREET,
-    );
+    const resource = resources.gltfs.find((v) => v.id === GLTF_IDS.SHOPPING_STREET);
     this.#gltf = resource
       ? resource
       : {

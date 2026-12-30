@@ -11,18 +11,12 @@ import { HUDPlayer } from "../../../view/hud/player";
  * @param players プレイヤーステート
  * @returns アニメーション
  */
-export const updateGauge = (
-  hudPlayers: HUDPlayer[],
-  players: PlayerState[],
-): Animate =>
+export const updateGauge = (hudPlayers: HUDPlayer[], players: PlayerState[]): Animate =>
   all(
     ...hudPlayers.map((hud) => {
       const player = players.find((p) => p.playerId === hud.playerId);
       return player
-        ? all(
-            hud.gauge.hp(player.armdozer.hp),
-            hud.gauge.battery(player.armdozer.battery),
-          )
+        ? all(hud.gauge.hp(player.armdozer.hp), hud.gauge.battery(player.armdozer.battery))
         : empty();
     }),
   );

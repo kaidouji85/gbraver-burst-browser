@@ -9,9 +9,7 @@ import { playZeroDefenseButPositiveBatteryIfNeeded } from "./play-zero-defense-b
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export async function afterLastState(
-  props: Readonly<LastStateEventProps>,
-): Promise<void> {
+export async function afterLastState(props: Readonly<LastStateEventProps>): Promise<void> {
   invisibleShoutMessageWindowWhenGameEnd(props);
   if (await playZeroDefenseButPositiveBatteryIfNeeded(props)) {
     return;

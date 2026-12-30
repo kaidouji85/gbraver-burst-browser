@@ -23,10 +23,7 @@ export function onDecideBatteryByMiniController(
       type: "BATTERY_COMMAND",
       battery: action.battery,
     };
-    const { isCommandCanceled } = await doBatteryEventIfNeeded(
-      props,
-      batteryCommand,
-    );
+    const { isCommandCanceled } = await doBatteryEventIfNeeded(props, batteryCommand);
     if (isCommandCanceled) {
       return;
     }

@@ -13,17 +13,12 @@ import { progressGame } from "../progress-game";
  * @param action アクション
  * @returns 処理が完了したら発火するPromise
  */
-export function onPilotSkillByMiniController(
-  props: Readonly<BattleSceneProps>,
-): void {
+export function onPilotSkillByMiniController(props: Readonly<BattleSceneProps>): void {
   props.exclusive.execute(async () => {
     const pilotSkillCommand: PilotSkillCommand = {
       type: "PILOT_SKILL_COMMAND",
     };
-    const { isCommandCanceled } = await doPilotSkillEventIfNeeded(
-      props,
-      pilotSkillCommand,
-    );
+    const { isCommandCanceled } = await doPilotSkillEventIfNeeded(props, pilotSkillCommand);
     if (isCommandCanceled) {
       return;
     }

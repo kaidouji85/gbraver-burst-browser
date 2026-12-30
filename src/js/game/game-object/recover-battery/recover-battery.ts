@@ -1,9 +1,10 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { GameObjectAction } from "../action/game-object-action";
+
+import { Animate } from "../../../animation/animate";
 import { hidden, popUp, show } from "./animation/pop-up";
 import {
   createRecoverBatteryProps,

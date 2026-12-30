@@ -24,8 +24,8 @@
   position: absolute;
   z-index: var(--zindex-dialog);
   box-sizing: border-box;
-  padding: max(var(--dialog-padding), calc(var(--closer-height)))
-    var(--dialog-padding) var(--dialog-padding) var(--dialog-padding);
+  padding: max(var(--dialog-padding), calc(var(--closer-height))) var(--dialog-padding)
+    var(--dialog-padding) var(--dialog-padding);
   display: grid;
   grid-template-rows: 1fr auto auto auto auto 1fr;
   justify-items: center;

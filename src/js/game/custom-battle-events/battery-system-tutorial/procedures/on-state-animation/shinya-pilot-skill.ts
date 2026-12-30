@@ -9,7 +9,5 @@ export const shinyaPilotSkill: ConditionalAnimation<
   CustomStateAnimationProps & BatterySystemTutorialProps
 >[] = [
   (props) =>
-    isPlayerPilotSkillActivatedFromCurrentState(props)
-      ? shinyaPilotSkillShout(props)
-      : null,
+    isPlayerPilotSkillActivatedFromCurrentState(props) ? shinyaPilotSkillShout(props) : null,
 ];

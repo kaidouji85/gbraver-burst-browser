@@ -22,9 +22,7 @@ export type PilotButtonCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns パイロットボタン
  */
-export function shinyaPilotButton(
-  params: PilotButtonCreatorParams,
-): PilotButton {
+export function shinyaPilotButton(params: PilotButtonCreatorParams): PilotButton {
   const { resources } = params;
   const pilotIcon = new ShinyaIcon(resources);
   return new PilotButton({ ...params, pilotIcon });
@@ -46,9 +44,7 @@ export function gaiPilotButton(params: PilotButtonCreatorParams): PilotButton {
  * @param params 生成パラメータ
  * @returns パイロットボタン
  */
-export function raitoPilotButton(
-  params: PilotButtonCreatorParams,
-): PilotButton {
+export function raitoPilotButton(params: PilotButtonCreatorParams): PilotButton {
   const { resources } = params;
   const pilotIcon = new RaitoIcon(resources);
   return new PilotButton({ ...params, pilotIcon });
@@ -59,9 +55,7 @@ export function raitoPilotButton(
  * @param params 生成パラメータ
  * @returns パイロットボタン
  */
-export function tsubasaPilotButton(
-  params: PilotButtonCreatorParams,
-): PilotButton {
+export function tsubasaPilotButton(params: PilotButtonCreatorParams): PilotButton {
   const { resources } = params;
   const pilotIcon = new TsubasaIcon(resources);
   return new PilotButton({ ...params, pilotIcon });
@@ -72,9 +66,7 @@ export function tsubasaPilotButton(
  * @param params 生成パラメータ
  * @returns パイロットボタン
  */
-export function yuuyaPilotButton(
-  params: PilotButtonCreatorParams,
-): PilotButton {
+export function yuuyaPilotButton(params: PilotButtonCreatorParams): PilotButton {
   const { resources } = params;
   const pilotIcon = new YuuyaIcon(resources);
   return new PilotButton({ ...params, pilotIcon });

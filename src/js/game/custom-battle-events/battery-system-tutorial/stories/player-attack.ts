@@ -1,7 +1,8 @@
 import type { BattleResult } from "gbraver-burst-core";
 
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -21,9 +22,7 @@ export async function playerAttackHit(props: CustomBattleEventProps) {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", "「見事な攻撃だな シンヤ"],
-    [
-      `君が私よりも${wbr}大きいバッテリー${wbr}を出したので${wbr}攻撃がヒット${wbr}したぞ」`,
-    ],
+    [`君が私よりも${wbr}大きいバッテリー${wbr}を出したので${wbr}攻撃がヒット${wbr}したぞ」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
 }
@@ -72,14 +71,8 @@ export async function playerAttackMiss(props: CustomBattleEventProps) {
  * @param battleResult 戦闘結果
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function playerAttack(
-  props: CustomBattleEventProps,
-  battleResult: BattleResult,
-) {
-  if (
-    battleResult.name === "NormalHit" ||
-    battleResult.name === "CriticalHit"
-  ) {
+export async function playerAttack(props: CustomBattleEventProps, battleResult: BattleResult) {
+  if (battleResult.name === "NormalHit" || battleResult.name === "CriticalHit") {
     await playerAttackHit(props);
   } else if (battleResult.name === "Guard") {
     await playerAttackGuarded(props);

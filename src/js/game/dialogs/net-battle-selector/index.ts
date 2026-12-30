@@ -39,9 +39,7 @@ export class NetBattleSelectorDialog implements DOMDialog {
       domPushStream(this.#props.privateMatchGuestButton).subscribe((action) =>
         onPrivateMatchGuestSelect(this.#props, action),
       ),
-      domPushStream(this.#props.closer).subscribe((action) =>
-        onCloserPush(this.#props, action),
-      ),
+      domPushStream(this.#props.closer).subscribe((action) => onCloserPush(this.#props, action)),
       domPushStream(this.#props.backGround).subscribe((action) =>
         onBackgroundPush(this.#props, action),
       ),

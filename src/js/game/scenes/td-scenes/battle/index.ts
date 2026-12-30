@@ -35,10 +35,7 @@ export class BattleScene implements TDScene {
           }),
         ]
       : [];
-    this.#unSubscribers = [
-      ...bindEventListeners(this.#props),
-      ...emergencyStopUnSubscriber,
-    ];
+    this.#unSubscribers = [...bindEventListeners(this.#props), ...emergencyStopUnSubscriber];
   }
 
   /** @override */

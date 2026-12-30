@@ -3,11 +3,7 @@ import { Observable, Unsubscribable } from "rxjs";
 import { BatteryButtonConfig } from "./config";
 import { bindEventListeners } from "./procedure/bind-event-lisnters";
 import { engage } from "./procedure/engage";
-import {
-  BatteryButtonProps,
-  BatteryPush,
-  createBatteryButtonProps,
-} from "./props";
+import { BatteryButtonProps, BatteryPush, createBatteryButtonProps } from "./props";
 
 /** バッテリーボタン */
 export class BatteryButton {

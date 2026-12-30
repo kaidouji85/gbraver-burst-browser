@@ -8,9 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const yuuyaShout1WhenEvenMatch = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const yuuyaShout1WhenEvenMatch = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
     enemyPilotOnlyShout(props, "Yuuya", `それは${wbr}どうかな${wbr} シンヤ`);
   });

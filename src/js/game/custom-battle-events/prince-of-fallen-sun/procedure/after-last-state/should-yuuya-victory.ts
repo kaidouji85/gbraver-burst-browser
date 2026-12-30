@@ -7,9 +7,5 @@ import { Conditions } from "./conditions";
  */
 export function shouldYuuyaVictory(conditions: Conditions) {
   const { gameEnd, playerId } = conditions;
-  return (
-    gameEnd &&
-    gameEnd.result.type === "GameOver" &&
-    gameEnd.result.winner === playerId
-  );
+  return gameEnd && gameEnd.result.type === "GameOver" && gameEnd.result.winner === playerId;
 }

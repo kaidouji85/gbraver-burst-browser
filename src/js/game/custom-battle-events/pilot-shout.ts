@@ -8,11 +8,7 @@ import { CustomBattleEventProps } from "../scenes/td-scenes/battle/custom-battle
  * @param face 顔グラフィック
  * @param message メッセージ
  */
-function pilotShout(
-  messageWindow: MessageWindow,
-  face: FaceType,
-  message: string,
-): void {
+function pilotShout(messageWindow: MessageWindow, face: FaceType, message: string): void {
   messageWindow.visible(true);
   messageWindow.lighten();
   messageWindow.face(face);
@@ -65,11 +61,7 @@ export function playerPilotShoutInInnerHTML(
   face: FaceType,
   innerHTML: string,
 ): void {
-  pilotShoutInInnerHTML(
-    props.view.dom.playerShoutMessageWindow,
-    face,
-    innerHTML,
-  );
+  pilotShoutInInnerHTML(props.view.dom.playerShoutMessageWindow, face, innerHTML);
 }
 
 /**
@@ -112,11 +104,7 @@ export function enemyPilotShoutInInnerHTML(
   face: FaceType,
   innerHTML: string,
 ): void {
-  pilotShoutInInnerHTML(
-    props.view.dom.enemyShoutMessageWindow,
-    face,
-    innerHTML,
-  );
+  pilotShoutInInnerHTML(props.view.dom.enemyShoutMessageWindow, face, innerHTML);
 }
 
 /**

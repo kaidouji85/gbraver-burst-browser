@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createShinBraverProps(
-  params: PropsCreatorParams,
-): ShinBraverProps {
+export function createShinBraverProps(params: PropsCreatorParams): ShinBraverProps {
   return {
     ...params,
     model: createInitialValue(),

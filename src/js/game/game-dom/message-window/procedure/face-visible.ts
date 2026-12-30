@@ -6,10 +6,7 @@ import { getTargetFaceGraphic } from "./get-target-face-graphic";
  * @param props メッセージウインドウプロパティ
  * @param isVisible 顔画像表示フラグ、trueで表示する
  */
-export function faceVisible(
-  props: Readonly<MessageWindowProps>,
-  isVisible: boolean,
-): void {
+export function faceVisible(props: Readonly<MessageWindowProps>, isVisible: boolean): void {
   const target = getTargetFaceGraphic(props);
   target.visible(isVisible);
 }

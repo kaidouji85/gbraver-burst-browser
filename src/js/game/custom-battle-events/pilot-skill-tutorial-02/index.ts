@@ -13,10 +13,7 @@ import { beforeLastState } from "./procedures/before-last-state";
 import { onBatteryCommandSelected } from "./procedures/on-battery-command-selected";
 import { onPilotSkillCommandSelected } from "./procedures/on-pilot-skill-command-selected";
 import { onStateAnimation } from "./procedures/on-state-animation";
-import {
-  createPilotSkillTutorial02Props,
-  PilotSkillTutorial02Props,
-} from "./props";
+import { createPilotSkillTutorial02Props, PilotSkillTutorial02Props } from "./props";
 
 /** パイロットスキルチュートリアル（後半）イベント */
 class PilotSkillTutorial02 extends EmptyCustomBattleEvent {
@@ -65,9 +62,7 @@ class PilotSkillTutorial02 extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onPilotSkillCommandSelected({
       ...props,
       ...this.#eventProps,

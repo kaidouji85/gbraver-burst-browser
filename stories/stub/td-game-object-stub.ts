@@ -2,17 +2,11 @@ import React from "react";
 import { Observable, Subject } from "rxjs";
 import * as THREE from "three";
 
-import {
-  createSafeAreaInset,
-  SafeAreaInset,
-} from "../../src/js/dom/safe-area/safe-area-inset";
+import { createSafeAreaInset, SafeAreaInset } from "../../src/js/dom/safe-area/safe-area-inset";
 import { Resize, resizeStream } from "../../src/js/dom/window/resize";
 import { AbortManager } from "../../src/js/event/abort-controller/abort-manager";
 import { AbortManagerContainer } from "../../src/js/event/abort-controller/abort-manager-container";
-import {
-  createGameLoop,
-  GameLoop,
-} from "../../src/js/game/game-loop/game-loop";
+import { createGameLoop, GameLoop } from "../../src/js/game/game-loop/game-loop";
 import { PreRender } from "../../src/js/game/game-loop/pre-render";
 import { Update } from "../../src/js/game/game-loop/update";
 import {
@@ -23,10 +17,7 @@ import { GameObjectActionContainer } from "../../src/js/game/game-object/action/
 import { TDCamera } from "../../src/js/game/game-object/camera/td";
 import { ResourcesContainer } from "../../src/js/resource";
 import { loadFullResources } from "../../src/js/resource/loading/load-full-resources";
-import {
-  createSEPlayer,
-  SEPlayerContainer,
-} from "../../src/js/sounds/se/se-player";
+import { createSEPlayer, SEPlayerContainer } from "../../src/js/sounds/se/se-player";
 import { Renderer } from "../../src/js/web-gl/render";
 import { OverlapEvent } from "../../src/js/web-gl/render/overlap-event/overlap-event";
 import { StorybookResourceRoot } from "../storybook-resource-root";
@@ -94,14 +85,8 @@ export class TDGameObjectStub {
     this.#renderer = new Renderer({ resize: this.#resize });
     this.#scene = new THREE.Scene();
     this.#camera = new TDCamera(this.#update, this.#resize);
-    this.#overlap = this.#renderer.createOverlapNotifier(
-      this.#camera.getCamera(),
-    );
-    this.#gameObjectAction = gameObjectStream(
-      this.#update,
-      this.#preRender,
-      this.#overlap,
-    );
+    this.#overlap = this.#renderer.createOverlapNotifier(this.#camera.getCamera());
+    this.#gameObjectAction = gameObjectStream(this.#update, this.#preRender, this.#overlap);
     this.#gameLoop.subscribe((v) => {
       this.#onGameLoop(v);
     });

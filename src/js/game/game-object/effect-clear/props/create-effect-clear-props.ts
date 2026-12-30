@@ -13,9 +13,7 @@ export type PropsCreatorOptions = {
  * @param options 生成オプション
  * @returns 生成したEffectClearProps
  */
-export function createEffectClearProps(
-  options: PropsCreatorOptions,
-): EffectClearProps {
+export function createEffectClearProps(options: PropsCreatorOptions): EffectClearProps {
   return {
     ...options,
     model: createInitialValue(),

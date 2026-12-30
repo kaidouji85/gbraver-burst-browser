@@ -1,6 +1,7 @@
+import type { ResultIndicatorModel } from "../model/result-indicator-model";
+
 import { Animate } from "../../../../animation/animate";
 import { onStart } from "../../../../animation/on-start";
-import type { ResultIndicatorModel } from "../model/result-indicator-model";
 
 /**
  * 非表示

@@ -4,9 +4,7 @@
  * @returns 抽出結果
  */
 export function extractCaption(root: HTMLElement): HTMLElement {
-  return (
-    root.querySelector(`[data-id="caption"]`) ?? document.createElement("div")
-  );
+  return root.querySelector(`[data-id="caption"]`) ?? document.createElement("div");
 }
 
 /**

@@ -125,6 +125,19 @@ export type BurstSelectedEventProps = CustomBattleEventProps &
   LastStateContainer & {
     /** プレイヤーが選択したバーストコマンド */
     readonly burst: BurstCommand;
+
+    /** メインターン数 */
+    readonly mainTurnCount: number;
+
+    /** プレイヤーのステート */
+    readonly player: PlayerState;
+    /** プレイヤーのメインターン数 */
+    readonly playerMainTurnCount: number;
+
+    /** 敵のステート */
+    readonly enemy: PlayerState;
+    /** 敵のメインターン数 */
+    readonly enemyMainTurnCount: number;
   };
 
 /** パイロットスキル選択イベントのプロパティ */
@@ -213,27 +226,21 @@ export interface CustomBattleEvent {
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onBatteryCommandSelected(
-    props: BatteryCommandSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onBatteryCommandSelected(props: BatteryCommandSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * バーストコマンド選択イベント
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * パイロットスキルコマンド選択イベント
    * @param props イベントプロパティ
    * @returns コマンドキャンセル情報
    */
-  onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled>;
+  onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled>;
 
   /**
    * バトルシミュレーターが選択された

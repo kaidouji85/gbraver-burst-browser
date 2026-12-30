@@ -24,8 +24,7 @@ function updateImages(
     return;
   }
 
-  image.className =
-    faceOrientation === "Right" ? config.rightwardClassName : config.className;
+  image.className = faceOrientation === "Right" ? config.rightwardClassName : config.className;
 }
 
 /**

@@ -46,15 +46,12 @@ class SimpleEpisodeImageCut implements EpisodeImageCut {
     this.id = config.id;
     this.image = document.createElement("img");
     this.waitUntilLoaded = waitElementLoaded(this.image);
-    this.image.src =
-      resources.paths.find((v) => v.id === config.imageCutPathId)?.path ?? "";
+    this.image.src = resources.paths.find((v) => v.id === config.imageCutPathId)?.path ?? "";
   }
 
   /** @override */
   visible(isVisible: boolean): void {
-    this.image.className = isVisible
-      ? EPISODE_IMAGE_CUT
-      : EPISODE_IMAGE_CUT_INVISIBLE;
+    this.image.className = isVisible ? EPISODE_IMAGE_CUT : EPISODE_IMAGE_CUT_INVISIBLE;
   }
 }
 

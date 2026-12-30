@@ -26,8 +26,7 @@ export async function onTutorialStart(options: Options): Promise<void> {
   await waitUntilSharedResourcesLoaded(props);
 
   const episodes = getEpisodes(props);
-  const episode =
-    episodes.filter((e) => e.isTutorial).at(0) ?? batterySystemTutorial;
+  const episode = episodes.filter((e) => e.isTutorial).at(0) ?? batterySystemTutorial;
   props.inProgress = {
     type: "Story",
     isTutorial: true,

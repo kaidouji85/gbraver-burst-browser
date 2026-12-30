@@ -14,9 +14,7 @@ import { shinyaMonologueWhenEvenMatch } from "../../stories/shinya-monologue-whe
  * @returns チャプターを開始した場合、trueを返す
  */
 export async function startEvenMatchIfNeeded(
-  props: Readonly<
-    CustomBattleEventProps & LastStateContainer & ConfrontationTwoBraverProps
-  >,
+  props: Readonly<CustomBattleEventProps & LastStateContainer & ConfrontationTwoBraverProps>,
 ): Promise<boolean> {
   const separatedPlayers = separatePlayersFromLastState(props);
   if (!separatedPlayers) {

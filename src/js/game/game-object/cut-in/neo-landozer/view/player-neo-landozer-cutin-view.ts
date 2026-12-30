@@ -7,10 +7,7 @@ import { HorizontalAnimationMesh } from "../../../../../web-gl/mesh/horizontal-a
 import { PreRender } from "../../../../game-loop/pre-render";
 import { HUD_CUT_IN_Z } from "../../../hud-position";
 import { hudScale } from "../../../scale";
-import {
-  AnimationType,
-  NeoLandozerCutInModel,
-} from "../model/neo-landozer-cutin-model";
+import { AnimationType, NeoLandozerCutInModel } from "../model/neo-landozer-cutin-model";
 import { NeoLandozerCutInView } from "./neo-landozer-cutin-view";
 
 /** アニメーション枚数 */
@@ -29,20 +26,14 @@ export class PlayerNeoLandozerCutInView implements NeoLandozerCutInView {
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
     this.#group.position.z = HUD_CUT_IN_Z;
-    const cutInUp = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.NEO_LANDOZER_CUTIN_UP,
-    ).texture;
+    const cutInUp = findTextureOrThrow(resources, TEXTURE_IDS.NEO_LANDOZER_CUTIN_UP).texture;
     this.#cutInUp = new HorizontalAnimationMesh({
       texture: cutInUp,
       maxAnimation: MAX_ANIMATION,
       width: WIDTH,
       height: HEIGHT,
     });
-    const cutInDown = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.NEO_LANDOZER_CUTIN_DOWN,
-    ).texture;
+    const cutInDown = findTextureOrThrow(resources, TEXTURE_IDS.NEO_LANDOZER_CUTIN_DOWN).texture;
     this.#cutInDown = new HorizontalAnimationMesh({
       texture: cutInDown,
       maxAnimation: MAX_ANIMATION,
@@ -78,8 +69,7 @@ export class PlayerNeoLandozerCutInView implements NeoLandozerCutInView {
       .forEach((v) => {
         v.opacity(0);
       });
-    const scale =
-      model.scale * hudScale(preRender.rendererDOM, preRender.safeAreaInset);
+    const scale = model.scale * hudScale(preRender.rendererDOM, preRender.safeAreaInset);
     this.#group.scale.set(scale, scale, scale);
     this.#group.position.x = model.tracking.x;
     this.#group.position.y = model.tracking.y;

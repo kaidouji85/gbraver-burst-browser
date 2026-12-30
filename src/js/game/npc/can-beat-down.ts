@@ -16,12 +16,7 @@ export function canBeatDown(
   defender: PlayerState,
   defenseBattery: number,
 ): boolean {
-  const result = getBattleResult(
-    attacker,
-    attackBattery,
-    defender,
-    defenseBattery,
-  );
+  const result = getBattleResult(attacker, attackBattery, defender, defenseBattery);
   const updatedDefender = updateDefender(result, defender);
   return isPlayerDeath(updatedDefender);
 }

@@ -10,9 +10,5 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  */
 export const raitoBurstShout = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Raito",
-      `ほないくで${wbr} 大田高校の${wbr}エース君`,
-    );
+    enemyPilotOnlyShout(props, "Raito", `ほないくで${wbr} 大田高校の${wbr}エース君`);
   });

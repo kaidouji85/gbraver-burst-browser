@@ -1,7 +1,8 @@
 import { Subject } from "rxjs";
 
-import { Exclusive } from "../../../event/exclusive/exclusive";
 import type { ResourcesContainer } from "../../../resource";
+
+import { Exclusive } from "../../../event/exclusive/exclusive";
 import { createEmptySoundResource } from "../../../resource/sound/empty-sound-resource";
 import { SOUND_IDS } from "../../../resource/sound/ids";
 import { SoundResource } from "../../../resource/sound/resource";
@@ -67,9 +68,7 @@ export type PropsCreatorParams = ResourcesContainer & SEPlayerContainer;
  * @param params 生成パラメータ
  * @returns 生成したプロパティ
  */
-export function createDifficultyDialogProps(
-  params: PropsCreatorParams,
-): DifficultyDialogProps {
+export function createDifficultyDialogProps(params: PropsCreatorParams): DifficultyDialogProps {
   const { resources } = params;
   const ids = {
     backGround: domUuid(),
@@ -100,11 +99,9 @@ export function createDifficultyDialogProps(
   const closeDialog = new Subject<void>();
   const exclusive = new Exclusive();
   const changeValue =
-    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
   const pushButton =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   return {
     ...params,
     root,

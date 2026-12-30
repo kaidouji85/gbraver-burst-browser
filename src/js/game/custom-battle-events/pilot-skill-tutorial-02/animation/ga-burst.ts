@@ -10,9 +10,5 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  */
 export const gaiBurst = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    playerPilotOnlyShout(
-      props,
-      "Gai",
-      `これが${wbr}シンブレイバーの${wbr}バースト${wbr}……`,
-    );
+    playerPilotOnlyShout(props, "Gai", `これが${wbr}シンブレイバーの${wbr}バースト${wbr}……`);
   });

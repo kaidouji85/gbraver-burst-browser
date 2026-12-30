@@ -1,13 +1,14 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { GameObjectAction } from "../action/game-object-action";
-import { popUp } from "./animation/pop-up";
-import { createInitialValue } from "./model/initial-value";
 import type { ReflectIndocatorModel } from "./model/reflect-indocator-model";
 import type { ReflectIndicatorView } from "./view/reflect-indicator-view";
+
+import { Animate } from "../../../animation/animate";
+import { popUp } from "./animation/pop-up";
+import { createInitialValue } from "./model/initial-value";
 
 /**
  * ダメージ反射
@@ -23,10 +24,7 @@ export class ReflectIndicator {
    * @param view ビュー
    * @param gameObjectAction ゲームオブジェクトアクション
    */
-  constructor(
-    view: ReflectIndicatorView,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) {
+  constructor(view: ReflectIndicatorView, gameObjectAction: Observable<GameObjectAction>) {
     this.#model = createInitialValue();
     this.#view = view;
     this.#unsubscriber = gameObjectAction.subscribe((action) => {

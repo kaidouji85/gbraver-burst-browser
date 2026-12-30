@@ -10,8 +10,7 @@ import { SurviveSuperPowerWithGuardProps } from "../props";
 export function willPlayerDieWithCurrentBattery(
   props: Readonly<BattleSimulatorEventProps & SurviveSuperPowerWithGuardProps>,
 ): boolean {
-  const currentBattery =
-    props.view.hud.gameObjects.batterySelector.getBattery();
+  const currentBattery = props.view.hud.gameObjects.batterySelector.getBattery();
   const { player, enemy } = props;
   return canBeatDown(enemy, enemy.armdozer.battery, player, currentBattery);
 }

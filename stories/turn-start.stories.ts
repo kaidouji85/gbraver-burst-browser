@@ -2,10 +2,7 @@ import { Observable } from "rxjs";
 
 import { delay } from "../src/js/animation/delay";
 import { GameObjectAction } from "../src/js/game/game-object/action/game-object-action";
-import {
-  enemyTurnStart,
-  playerTurnStart,
-} from "../src/js/game/game-object/turn-start";
+import { enemyTurnStart, playerTurnStart } from "../src/js/game/game-object/turn-start";
 import { TurnStart } from "../src/js/game/game-object/turn-start/turn-start";
 import { Resources } from "../src/js/resource";
 import { hudGameObjectStory } from "./stub/hud-game-object-stub";
@@ -21,10 +18,7 @@ export default {
  * @returns story
  */
 const turnStartStory = (
-  generator: (
-    resources: Resources,
-    gameObjectAction: Observable<GameObjectAction>,
-  ) => TurnStart,
+  generator: (resources: Resources, gameObjectAction: Observable<GameObjectAction>) => TurnStart,
   fn: (turnStart: TurnStart) => void,
 ) =>
   hudGameObjectStory(({ resources, gameObjectAction }) => {
@@ -38,11 +32,7 @@ const turnStartStory = (
  * @param turnStart ターンスタート
  */
 const popUp = (turnStart: TurnStart) => {
-  delay(1000)
-    .chain(turnStart.show())
-    .chain(delay(2000))
-    .chain(turnStart.hidden())
-    .loop();
+  delay(1000).chain(turnStart.show()).chain(delay(2000)).chain(turnStart.hidden()).loop();
 };
 
 /** プレイヤー ターンスタート ポップアップ */

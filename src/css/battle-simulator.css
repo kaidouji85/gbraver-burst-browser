@@ -47,8 +47,8 @@
   border-radius: var(--dialog-border-radius);
   z-index: var(--zindex-dialog);
   box-sizing: border-box;
-  padding: max(var(--closer-height) / 2, var(--responsive-font-size) * 3)
-    var(--dialog-padding) var(--dialog-padding) var(--dialog-padding);
+  padding: max(var(--closer-height) / 2, var(--responsive-font-size) * 3) var(--dialog-padding)
+    var(--dialog-padding) var(--dialog-padding);
   display: grid;
   grid-template-areas:
     "enemy-state      a      player-state"

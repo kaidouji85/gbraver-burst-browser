@@ -7,15 +7,9 @@ import type { SafeAreaInset } from "../../dom/safe-area/safe-area-inset";
  * @param safeAreaInset セーフエリア情報
  * @returns スケール
  */
-export function hudScale(
-  rendererDOM: HTMLElement,
-  safeAreaInset: SafeAreaInset,
-): number {
+export function hudScale(rendererDOM: HTMLElement, safeAreaInset: SafeAreaInset): number {
   const iPhoneXLandscapeHeight = 375;
-  return Math.max(
-    (rendererDOM.clientHeight - safeAreaInset.bottom) / iPhoneXLandscapeHeight,
-    1,
-  );
+  return Math.max((rendererDOM.clientHeight - safeAreaInset.bottom) / iPhoneXLandscapeHeight, 1);
 }
 
 /**
@@ -25,15 +19,10 @@ export function hudScale(
  * @param safeAreaInset セーフエリア情報
  * @returns スケール
  */
-export function hudUIScale(
-  rendererDOM: HTMLElement,
-  safeAreaInset: SafeAreaInset,
-): number {
+export function hudUIScale(rendererDOM: HTMLElement, safeAreaInset: SafeAreaInset): number {
   const batterySelectorOriginHeight = 234;
   return Math.max(
-    ((rendererDOM.clientHeight - safeAreaInset.bottom) /
-      batterySelectorOriginHeight) *
-      0.45,
+    ((rendererDOM.clientHeight - safeAreaInset.bottom) / batterySelectorOriginHeight) * 0.45,
     1,
   );
 }

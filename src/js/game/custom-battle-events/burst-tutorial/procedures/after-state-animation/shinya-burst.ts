@@ -5,9 +5,7 @@ import { isPlayerBurstActivatedFromCurrentState } from "../../../is-burst-activa
 import { BurstTutorialProps } from "../../props";
 
 /** シンヤ バースト発動 */
-export const shinyaBurst: ConditionalAnimation<
-  CustomStateAnimationProps & BurstTutorialProps
->[] = [
+export const shinyaBurst: ConditionalAnimation<CustomStateAnimationProps & BurstTutorialProps>[] = [
   (props) =>
     isPlayerBurstActivatedFromCurrentState(props)
       ? onStart(() => {

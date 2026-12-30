@@ -12,9 +12,7 @@ import { onHostPushed } from "./on-host-pushed";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export const bindEventListeners = (
-  props: PasswordMatchSelectorDialogProps,
-): Unsubscribable[] => {
+export const bindEventListeners = (props: PasswordMatchSelectorDialogProps): Unsubscribable[] => {
   return [
     domPushStream(props.hostButton).subscribe((action) => {
       onHostPushed(props, action);

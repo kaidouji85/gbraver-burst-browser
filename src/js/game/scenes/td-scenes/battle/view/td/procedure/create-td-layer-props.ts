@@ -29,9 +29,7 @@ export type TDLayerPropsCreatorParams = BattleViewCreatorParams & {
  * @params params 生成パラメータ
  * @returns 生成結果
  */
-export function createTDLayerProps(
-  params: TDLayerPropsCreatorParams,
-): TDLayerProps {
+export function createTDLayerProps(params: TDLayerPropsCreatorParams): TDLayerProps {
   const { resources, update, preRender, resize, renderer } = params;
 
   const scene = new THREE.Scene();
@@ -47,10 +45,7 @@ export function createTDLayerProps(
     gameObjectAction,
   };
 
-  const players = [
-    playerTDObjects(creatorParams),
-    enemyTDObject(creatorParams),
-  ];
+  const players = [playerTDObjects(creatorParams), enemyTDObject(creatorParams)];
   players
     .map((v) => v.getObject3Ds())
     .flat()
@@ -58,10 +53,7 @@ export function createTDLayerProps(
       scene.add(v);
     });
 
-  const armdozers = [
-    playerTDArmdozer(creatorParams),
-    enemyTDArmdozer(creatorParams),
-  ];
+  const armdozers = [playerTDArmdozer(creatorParams), enemyTDArmdozer(creatorParams)];
   armdozers
     .map((v) => v.getObject3Ds())
     .flat()

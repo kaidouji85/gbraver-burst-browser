@@ -60,9 +60,7 @@ export class DisActiveBatteryNumber {
     const scale = getBatteryNumberScale(model.maxBattery);
     this.#numberMesh.getObject3D().scale.set(scale, scale, 1);
     const opacity =
-      model.enableMaxBattery < this.value && this.value <= model.maxBattery
-        ? model.opacity
-        : 0;
+      model.enableMaxBattery < this.value && this.value <= model.maxBattery ? model.opacity : 0;
     this.#numberMesh.opacity(opacity);
   }
 }

@@ -61,8 +61,7 @@ export async function onBatteryCommandSelected(
     enemy.armdozer.battery === enemy.armdozer.maxBattery &&
     props.battery.battery !== 5 &&
     player.armdozer.hp <= enemy.armdozer.power;
-  const isPlayerFullBattery =
-    player.armdozer.battery === player.armdozer.maxBattery;
+  const isPlayerFullBattery = player.armdozer.battery === player.armdozer.maxBattery;
 
   if (willPlayerDeath && !isPlayerFullBattery && player.armdozer.enableBurst) {
     await defense5(props);

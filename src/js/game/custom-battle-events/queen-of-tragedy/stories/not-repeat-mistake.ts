@@ -9,9 +9,7 @@ import { QueenOfTragedyProps } from "../props";
  * 同じ轍は踏まない
  * @param props イベントプロパティ
  */
-export async function notRepeatMistake(
-  props: CustomBattleEventProps & QueenOfTragedyProps,
-) {
+export async function notRepeatMistake(props: CustomBattleEventProps & QueenOfTragedyProps) {
   props.view.dom.easterEgg.show();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [

@@ -22,9 +22,7 @@ type Options = {
  * @param options オプション
  * @returns 処理が完了したら発火するPromise
  */
-export async function onPrivateMatchGuestStart(
-  options: Options,
-): Promise<void> {
+export async function onPrivateMatchGuestStart(options: Options): Promise<void> {
   const { props } = options;
   props.domDialogBinder.hidden();
   await waitUntilSharedResourcesLoaded(props);
@@ -39,11 +37,7 @@ export async function onPrivateMatchGuestStart(
   const config = loadBrowserConfig();
   await Promise.race([
     Promise.all([
-      bindPlayerSelectAccordingToConfig(
-        props,
-        config.playerSelectorType,
-        "🙋ルーム参加",
-      ),
+      bindPlayerSelectAccordingToConfig(props, config.playerSelectorType, "🙋ルーム参加"),
       preloadImages(props.resources, [PathIds.CAMERA_ICON]),
     ]),
     waitTime(MAX_LOADING_TIME),

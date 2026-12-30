@@ -9,9 +9,7 @@ import { scrollLeftMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function zeroDefenseButPositiveBattery(
-  props: CustomBattleEventProps,
-) {
+export async function zeroDefenseButPositiveBattery(props: CustomBattleEventProps) {
   activeLeftMessageWindowWithFace(props, "Gai");
   await scrollLeftMessages(props, [
     ["ガイ", `「バッテリーが${wbr}残っているのに なぜ${wbr}0防御した`],

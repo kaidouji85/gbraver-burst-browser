@@ -19,10 +19,7 @@ export class HpNumber {
 
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const hpNumber = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.HP_NUMBER,
-    ).texture;
+    const hpNumber = findTextureOrThrow(resources, TEXTURE_IDS.HP_NUMBER).texture;
     this.#meshList = R.times((v) => {
       const mesh = new HorizontalAnimationMesh({
         texture: hpNumber,

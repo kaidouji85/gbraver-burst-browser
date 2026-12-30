@@ -13,8 +13,6 @@ export async function shinyaMonologueWhenEvenMatch(
   props: Readonly<CustomBattleEventProps>,
 ): Promise<void> {
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「状況は${wbr}五分${wbr} まだ${wbr}いけるッス」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「状況は${wbr}五分${wbr} まだ${wbr}いけるッス」`]]);
   invisibleAllMessageWindows(props);
 }

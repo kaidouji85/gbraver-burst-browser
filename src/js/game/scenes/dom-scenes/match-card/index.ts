@@ -1,8 +1,6 @@
 import type { DOMScene } from "../dom-scene";
-import {
-  createMatchCardProps,
-  PropsCreatorParams,
-} from "./procedures/create-match-card-props";
+
+import { createMatchCardProps, PropsCreatorParams } from "./procedures/create-match-card-props";
 import { MatchCardProps } from "./props";
 
 /** コンストラクタのパラメータ */

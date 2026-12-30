@@ -24,9 +24,7 @@ export function popBatteryButtonSilently(
  * @param props アニメーションプロパティ
  * @returns アニメーション
  */
-export function popBatteryButton(
-  props: BatterySelectorAnimationProps,
-): Animate {
+export function popBatteryButton(props: BatterySelectorAnimationProps): Animate {
   const { sounds, se } = props;
   return onStart(() => {
     se.play(sounds.pushButtonSound);

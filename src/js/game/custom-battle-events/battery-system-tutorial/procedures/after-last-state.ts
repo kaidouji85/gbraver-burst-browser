@@ -1,13 +1,14 @@
 import type { GameEnd, GameStateX } from "gbraver-burst-core";
 
 import type { LastStateEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+import type { BatterySystemTutorialState } from "../state";
+
 import { extractGameEnd } from "../../game-state-extractor";
 import {
   invisibleAllMessageWindows,
   refreshConversation,
 } from "../../invisible-all-message-windows";
 import { BatterySystemTutorialProps } from "../props";
-import type { BatterySystemTutorialState } from "../state";
 import { lose } from "../stories/lose";
 import { tutorialEnd } from "../stories/tutorial-end";
 import { victory } from "../stories/victory";
@@ -29,8 +30,7 @@ export async function afterLastState(
 
   const gameEnd: GameStateX<GameEnd> = extractedGameEnd;
   const result = gameEnd.effect.result;
-  const isVictory =
-    result.type === "GameOver" && result.winner === props.playerId;
+  const isVictory = result.type === "GameOver" && result.winner === props.playerId;
   if (isVictory) {
     await victory(props);
   } else {

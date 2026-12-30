@@ -1,10 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { getMinimumBatteryToHitOrCritical } from "./get-minimum-battery-to-hit-or-critical";
 import { getMinimumBeatDownBattery } from "./get-minimum-beat-down-battery";
@@ -27,12 +21,8 @@ const attackRoutine: SimpleRoutine = (data) => {
   const battery5 = data.commands.find(
     (command) => command.type === "BATTERY_COMMAND" && command.battery === 5,
   );
-  const burst = data.commands.find(
-    (command) => command.type === "BURST_COMMAND",
-  );
-  const pilot = data.commands.find(
-    (command) => command.type === "PILOT_SKILL_COMMAND",
-  );
+  const burst = data.commands.find((command) => command.type === "BURST_COMMAND");
+  const pilot = data.commands.find((command) => command.type === "PILOT_SKILL_COMMAND");
   const minimumBeatDownBattery = getMinimumBeatDownBattery(
     data.enemy,
     data.player,
@@ -84,9 +74,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
   const battery1 = data.commands.find(
     (command) => command.type === "BATTERY_COMMAND" && command.battery === 1,
   );
-  const burst = data.commands.find(
-    (command) => command.type === "BURST_COMMAND",
-  );
+  const burst = data.commands.find((command) => command.type === "BURST_COMMAND");
   const minimumSurvivableBattery = getMinimumSurvivableBattery(
     data.enemy,
     data.player,
@@ -112,8 +100,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function wingDozerNPCForQueenOfTragedy(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.TSUBASA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

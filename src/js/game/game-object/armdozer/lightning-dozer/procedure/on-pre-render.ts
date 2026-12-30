@@ -6,10 +6,7 @@ import { LightningDozerProps } from "../props/lightning-dozer-props";
  * @param props ゲームオブジェクトプロパティ
  * @param action アクション
  */
-export function onPreRender(
-  props: LightningDozerProps,
-  action: PreRender,
-): void {
+export function onPreRender(props: LightningDozerProps, action: PreRender): void {
   const { view } = props;
   view.lookAt(action.camera);
 }

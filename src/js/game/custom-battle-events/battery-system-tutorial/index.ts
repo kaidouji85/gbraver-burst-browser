@@ -20,10 +20,7 @@ import { onBurstCommandSelected } from "./procedures/on-burst-command-selected";
 import { onLastState } from "./procedures/on-last-state";
 import { onPilotSkillCommandSelected } from "./procedures/on-pilot-skill-command-selected";
 import { onStateAnimation } from "./procedures/on-state-animation";
-import {
-  BatterySystemTutorialProps,
-  createBatterySystemTutorialProps,
-} from "./props";
+import { BatterySystemTutorialProps, createBatterySystemTutorialProps } from "./props";
 
 /** バッテリーシステムチュートリアル用のカスタムバトルイベント */
 class BatterySystemTutorialEvent extends EmptyCustomBattleEvent {
@@ -94,9 +91,7 @@ class BatterySystemTutorialEvent extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onBurstCommandSelected({
       ...props,
       ...this.#eventProps,
@@ -106,9 +101,7 @@ class BatterySystemTutorialEvent extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onPilotSkillCommandSelected({
       ...props,
       ...this.#eventProps,
@@ -123,8 +116,6 @@ class BatterySystemTutorialEvent extends EmptyCustomBattleEvent {
  * @param resources リソース管理オブジェクト
  * @returns 生成したカスタムバトルイベント
  */
-export function createBatterySystemTutorialEvent(
-  resources: Resources,
-): CustomBattleEvent {
+export function createBatterySystemTutorialEvent(resources: Resources): CustomBattleEvent {
   return new BatterySystemTutorialEvent(resources);
 }

@@ -1,8 +1,9 @@
 import { Observable, Unsubscribable } from "rxjs";
 
 import type { SafeAreaInset } from "../dom/safe-area/safe-area-inset";
-import { createSafeAreaInset } from "../dom/safe-area/safe-area-inset";
 import type { Resize } from "../dom/window/resize";
+
+import { createSafeAreaInset } from "../dom/safe-area/safe-area-inset";
 import { hudUIScale } from "../game/game-object/scale";
 
 /** cssカスタムプロパティ --hud-ui-scale */

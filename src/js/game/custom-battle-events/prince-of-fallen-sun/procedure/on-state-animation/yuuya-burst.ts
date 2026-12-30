@@ -11,8 +11,7 @@ export const yuuyaBurst: ConditionalAnimation<
   let result: Animate | null = null;
   const { currentState, playerId } = props;
   const isYuuyaBurst =
-    currentState.effect.name === "BurstEffect" &&
-    currentState.effect.burstPlayer === playerId;
+    currentState.effect.name === "BurstEffect" && currentState.effect.burstPlayer === playerId;
   if (isYuuyaBurst) {
     result = yuuyaBurstShout(props);
   }

@@ -1,11 +1,4 @@
-import {
-  Armdozer,
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { Armdozer, ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { findBatteryCommand } from "./find-battery-command";
 import { findBurstCommand } from "./find-burst-command";
@@ -50,13 +43,8 @@ const getDefenseRoutineCondition = (data: SimpleRoutineData) => ({
  */
 const defenseRoutine: SimpleRoutine = (data) => {
   const { enemy } = data;
-  const {
-    burst,
-    pilot,
-    battery1,
-    minimumSurvivalBattery,
-    optimalDefenseBattery,
-  } = getDefenseRoutineCondition(data);
+  const { burst, pilot, battery1, minimumSurvivalBattery, optimalDefenseBattery } =
+    getDefenseRoutineCondition(data);
   let selectedCommand: Command = ZERO_BATTERY;
 
   if (minimumSurvivalBattery.isExist) {
@@ -80,8 +68,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function granDozerForSurviveSuperPowerWithGuardNPC(): NPC {
-  const originArmdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.GRAN_DOZER) ?? Armdozers[0];
+  const originArmdozer = Armdozers.find((v) => v.id === ArmdozerIds.GRAN_DOZER) ?? Armdozers[0];
   const armdozer: Armdozer = {
     ...originArmdozer,
     batteryAutoRecovery: 2,

@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
-import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import type { GameObjectAction } from "../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import { BatteryEnhancement } from "./battery-enhancement";
 import { EnemyBatteryEnhancementView } from "./view/enemy-battery-enhancement-view";
 import { PlayerBatteryEnhancementView } from "./view/player-battery-enhancement-view";

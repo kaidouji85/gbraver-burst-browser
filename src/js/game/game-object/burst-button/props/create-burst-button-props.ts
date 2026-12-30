@@ -24,9 +24,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createBurstButtonProps(
-  params: PropsCreatorParams,
-): BurstButtonProps {
+export function createBurstButtonProps(params: PropsCreatorParams): BurstButtonProps {
   const { resources } = params;
   return {
     ...params,
@@ -34,7 +32,6 @@ export function createBurstButtonProps(
     model: createInitialValue(),
     view: new BurstButtonView(params),
     pushButtonSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
   };
 }

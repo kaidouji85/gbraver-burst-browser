@@ -5,6 +5,6 @@ import { ArmdozerId, Player } from "gbraver-burst-core";
  * @param players バトルに参加している全プレイヤー
  * @returns 抽出したアームドーザID
  */
-export const getPlayerArmdozerIds = (
-  players: [Player, Player],
-): ArmdozerId[] => [...new Set(players.map((p) => p.armdozer.id))];
+export const getPlayerArmdozerIds = (players: [Player, Player]): ArmdozerId[] => [
+  ...new Set(players.map((p) => p.armdozer.id)),
+];

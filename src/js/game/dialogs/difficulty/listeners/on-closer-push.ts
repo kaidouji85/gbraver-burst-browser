@@ -1,6 +1,7 @@
+import type { DifficultyDialogProps } from "../props";
+
 import { pop } from "../../../../dom/pop";
 import { PushDOM } from "../../../../dom/push-dom";
-import type { DifficultyDialogProps } from "../props";
 
 /**
  * 閉じるボタンが押された際の処理
@@ -8,10 +9,7 @@ import type { DifficultyDialogProps } from "../props";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onCloserPush(
-  props: DifficultyDialogProps,
-  action: PushDOM,
-): void {
+export function onCloserPush(props: DifficultyDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

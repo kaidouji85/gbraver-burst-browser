@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { GenesisBraver } from "./genesis-braver";
 import { EnemyGenesisBraverView } from "./view/enemy-genesis-braver-view";
 import { PlayerGenesisBraverView } from "./view/player-genesis-braver-view";
@@ -19,9 +20,7 @@ type GenesisBraverCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function PlayerGenesisBraver(
-  params: GenesisBraverCreatorParams,
-): GenesisBraver {
+export function PlayerGenesisBraver(params: GenesisBraverCreatorParams): GenesisBraver {
   const { resources } = params;
   const view = new PlayerGenesisBraverView(resources);
   return new GenesisBraver({ ...params, view });
@@ -32,9 +31,7 @@ export function PlayerGenesisBraver(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function EnemyGenesisBraver(
-  params: GenesisBraverCreatorParams,
-): GenesisBraver {
+export function EnemyGenesisBraver(params: GenesisBraverCreatorParams): GenesisBraver {
   const { resources } = params;
   const view = new EnemyGenesisBraverView(resources);
   return new GenesisBraver({ ...params, view });

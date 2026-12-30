@@ -34,9 +34,7 @@ type BattleSceneSoundsCreatorParams = ResourcesContainer & {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createBattleSceneSounds(
-  params: BattleSceneSoundsCreatorParams,
-): BattleSceneSounds {
+export function createBattleSceneSounds(params: BattleSceneSoundsCreatorParams): BattleSceneSounds {
   const { resources, playingBGM } = params;
   return {
     batteryDeclaration:
@@ -46,22 +44,14 @@ export function createBattleSceneSounds(
       resources.sounds.find((v) => v.id === SOUND_IDS.BATTERY_RECOVER) ??
       createEmptySoundResource(),
     sendMessage:
-      resources.sounds.find((v) => v.id === SOUND_IDS.SEND_MESSAGE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.SEND_MESSAGE) ?? createEmptySoundResource(),
     bigExplosion:
-      resources.sounds.find((v) => v.id === SOUND_IDS.BIG_EXPLOSION) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.BIG_EXPLOSION) ?? createEmptySoundResource(),
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
-    bgm:
-      resources.sounds.find((v) => v.id === playingBGM) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
+    bgm: resources.sounds.find((v) => v.id === playingBGM) ?? createEmptySoundResource(),
     victory:
-      resources.sounds.find((v) => v.id === SOUND_IDS.VICTORY_BGM) ??
-      createEmptySoundResource(),
-    lose:
-      resources.sounds.find((v) => v.id === SOUND_IDS.LOSE_BGM) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.VICTORY_BGM) ?? createEmptySoundResource(),
+    lose: resources.sounds.find((v) => v.id === SOUND_IDS.LOSE_BGM) ?? createEmptySoundResource(),
   };
 }

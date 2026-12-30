@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
-import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import type { GameObjectAction } from "../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import { RecoverBattery } from "./recover-battery";
 import { EnemyRecoverBatteryView } from "./view/enemy-recover-battery-view";
 import { PlayerRecoverBatteryView } from "./view/player-recover-battery-view";
@@ -19,9 +20,7 @@ export type RecoverBatteryCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns バッテリー回復
  */
-export function playerRecoverBattery(
-  params: RecoverBatteryCreatorParams,
-): RecoverBattery {
+export function playerRecoverBattery(params: RecoverBatteryCreatorParams): RecoverBattery {
   const { resources } = params;
   const view = new PlayerRecoverBatteryView(resources);
   return new RecoverBattery({ ...params, view });
@@ -32,9 +31,7 @@ export function playerRecoverBattery(
  * @param params 生成パラメータ
  * @returns バッテリー回復
  */
-export function enemyRecoverBattery(
-  params: RecoverBatteryCreatorParams,
-): RecoverBattery {
+export function enemyRecoverBattery(params: RecoverBatteryCreatorParams): RecoverBattery {
   const { resources } = params;
   const view = new EnemyRecoverBatteryView(resources);
   return new RecoverBattery({ ...params, view });

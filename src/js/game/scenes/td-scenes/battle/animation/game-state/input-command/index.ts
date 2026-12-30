@@ -6,10 +6,7 @@ import { empty } from "../../../../../../../animation/delay";
 import { onStart } from "../../../../../../../animation/on-start";
 import { getEnableMaxBattery } from "../../../get-enable-max-battery";
 import { getInitialBattery } from "../../../get-initial-battery";
-import {
-  startEnemyDeathAlert,
-  startPlayerDeathAlert,
-} from "../../../procedure/death-alert";
+import { startEnemyDeathAlert, startPlayerDeathAlert } from "../../../procedure/death-alert";
 import { createPredicatedDamageData } from "../../../procedure/predicated-damage";
 import { StateAnimationProps } from "../state-animation-props";
 import { activeArmdozerSprite } from "./active-armdozer-sprite";
@@ -31,9 +28,7 @@ export function inputCommandAnimation(
 
   const player = players.find((v) => v.playerId === playerId);
   const playerCommand = effect.players.find((v) => v.playerId === playerId);
-  const defenderHUD = view.hud.players.find(
-    (h) => h.playerId !== activePlayerId,
-  );
+  const defenderHUD = view.hud.players.find((h) => h.playerId !== activePlayerId);
   if (!player || !playerCommand || !defenderHUD) {
     return empty();
   }
@@ -45,9 +40,7 @@ export function inputCommandAnimation(
   const isPlayerTurn = playerId === activePlayerId;
   const enableMaxBattery = getEnableMaxBattery(playerCommand.command);
   const playerBattery =
-    controllerType === "BigButton"
-      ? getInitialBattery(enableMaxBattery)
-      : player.armdozer.battery;
+    controllerType === "BigButton" ? getInitialBattery(enableMaxBattery) : player.armdozer.battery;
   const predicatedDamageData = createPredicatedDamageData({
     gameState,
     playerId,

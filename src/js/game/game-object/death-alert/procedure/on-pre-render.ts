@@ -6,9 +6,6 @@ import { DeathAlertProps } from "../props/death-alert-props";
  * @param props プロパティ
  * @param action アクション
  */
-export const onPreRender = (
-  props: DeathAlertProps,
-  action: PreRender,
-): void => {
+export const onPreRender = (props: DeathAlertProps, action: PreRender): void => {
   props.view.engage(props.model, action);
 };

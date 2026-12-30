@@ -1,10 +1,11 @@
 import { ArmdozerId } from "gbraver-burst-core";
 import { Observable, tap } from "rxjs";
 
+import type { Resources } from "../../../../../resource";
+
 import { pop } from "../../../../../dom/pop";
 import { domPushStream, PushDOM } from "../../../../../dom/push-dom";
 import { waitElementLoaded } from "../../../../../event/wait/wait-element-loaded";
-import type { Resources } from "../../../../../resource";
 import { PathIds } from "../../../../../resource/path/ids";
 import { getArmdozerIconPathId } from "../../../../path/armdozer-icon-path";
 
@@ -47,16 +48,14 @@ export class ArmdozerIcon {
     this.#image.className = IMAGE_CLASS_NAME;
     this.#isImageLoaded = waitElementLoaded(this.#image);
     this.#image.src =
-      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))
-        ?.path ?? "";
+      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))?.path ?? "";
     this.#image.alt = `アームドーザアイコン ${armdozerId}`;
     this.#root.appendChild(this.#image);
 
     this.#check = document.createElement("img");
     this.#check.className = CHECK_CLASS_NAME;
     this.#isCheckLoaded = waitElementLoaded(this.#check);
-    this.#check.src =
-      resources.paths.find((v) => v.id === PathIds.CHECK)?.path ?? "";
+    this.#check.src = resources.paths.find((v) => v.id === PathIds.CHECK)?.path ?? "";
     this.#check.hidden = true;
     this.#root.appendChild(this.#check);
 
@@ -106,9 +105,7 @@ export class ArmdozerIcon {
    * @param isSelected 選択されたか否かのフラグ、trueで選択された
    */
   selected(isSelected: boolean): void {
-    this.#image.className = isSelected
-      ? `${IMAGE_CLASS_NAME}--selected`
-      : IMAGE_CLASS_NAME;
+    this.#image.className = isSelected ? `${IMAGE_CLASS_NAME}--selected` : IMAGE_CLASS_NAME;
     this.#check.hidden = !isSelected;
   }
 }

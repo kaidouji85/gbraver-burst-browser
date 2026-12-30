@@ -1,10 +1,11 @@
 import { Easing } from "@tweenjs/tween.js";
 
+import type { ResultIndicatorModel } from "../model/result-indicator-model";
+
 import { all } from "../../../../animation/all";
 import { Animate } from "../../../../animation/animate";
 import { onStart } from "../../../../animation/on-start";
 import { tween } from "../../../../animation/tween";
-import type { ResultIndicatorModel } from "../model/result-indicator-model";
 
 /**
  * 画面中央にスライドイン表示
@@ -26,9 +27,7 @@ export function slideInToCenter(model: ResultIndicatorModel): Animate {
       tween(model.localCoordinate, (t) =>
         t.to({ x: `+${distance}` }, duration).easing(Easing.Quadratic.InOut),
       ),
-      tween(model, (t) =>
-        t.to({ opacity: 1 }, duration).easing(Easing.Quadratic.InOut),
-      ),
+      tween(model, (t) => t.to({ opacity: 1 }, duration).easing(Easing.Quadratic.InOut)),
     ),
   );
 }

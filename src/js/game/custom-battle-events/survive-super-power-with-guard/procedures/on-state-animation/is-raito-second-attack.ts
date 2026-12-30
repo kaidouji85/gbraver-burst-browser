@@ -5,9 +5,7 @@ import { CustomStateAnimationProps } from "../../../../scenes/td-scenes/battle/c
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「raitoSecondAttack」
  */
-export function isRaitoSecondAttack(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isRaitoSecondAttack(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, enemy, enemyMainTurnCount } = props;
   return (
     currentState.effect.name === "BatteryDeclaration" &&

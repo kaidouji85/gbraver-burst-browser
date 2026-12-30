@@ -14,10 +14,7 @@ import { progressGame } from "../progress-game";
  * @param action バッテリー決定アクション
  * @returns 処理が完了したら発火するPromise
  */
-export function onDecideBattery(
-  props: Readonly<BattleSceneProps>,
-  action: DecideBattery,
-): void {
+export function onDecideBattery(props: Readonly<BattleSceneProps>, action: DecideBattery): void {
   props.exclusive.execute(async (): Promise<void> => {
     action.event.stopPropagation();
     props.view.dom.hamburgerMenu.close();
@@ -26,10 +23,7 @@ export function onDecideBattery(
       battery: action.battery,
     };
 
-    const { isCommandCanceled } = await doBatteryEventIfNeeded(
-      props,
-      batteryCommand,
-    );
+    const { isCommandCanceled } = await doBatteryEventIfNeeded(props, batteryCommand);
     if (isCommandCanceled) {
       return;
     }

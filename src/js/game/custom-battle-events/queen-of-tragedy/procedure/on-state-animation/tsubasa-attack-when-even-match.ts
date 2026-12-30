@@ -13,21 +13,11 @@ export const tsubasaAttackWhenEvenMatch: ConditionalAnimation<
   const { enemyId } = props;
   const { effect } = props.currentState;
   const separatedPlayers = separatePlayersFromCurrentState(props);
-  const isEvenMatchGame = separatedPlayers
-    ? isEvenMatch(separatedPlayers)
-    : false;
+  const isEvenMatchGame = separatedPlayers ? isEvenMatch(separatedPlayers) : false;
 
-  if (
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId &&
-    isEvenMatchGame
-  ) {
+  if (effect.name === "BatteryDeclaration" && effect.attacker === enemyId && isEvenMatchGame) {
     return tsubasaAttackShoutWhenEvenMatch(props);
-  } else if (
-    effect.name === "Battle" &&
-    effect.attacker === enemyId &&
-    isEvenMatchGame
-  ) {
+  } else if (effect.name === "Battle" && effect.attacker === enemyId && isEvenMatchGame) {
     return empty();
   }
 

@@ -37,18 +37,14 @@ type CreateActionButtonOptions = ResourcesContainer &
  * @param options 生成パラメータ
  * @returns 生成結果
  */
-export function createActionButton(
-  options: CreateActionButtonOptions,
-): ActionButton {
+export function createActionButton(options: CreateActionButtonOptions): ActionButton {
   const { resources, se, props, buttonConfig } = options;
   const { style, action, label } = buttonConfig;
   const button = document.createElement("button");
   button.innerText = label;
   const { className, soundId } = buttonStyles[style] ?? buttonStyles.SubButton;
   button.className = className;
-  const sound =
-    resources.sounds.find((v) => v.id === soundId) ??
-    createEmptySoundResource();
+  const sound = resources.sounds.find((v) => v.id === soundId) ?? createEmptySoundResource();
   const unsubscriber = domPushStream(button).subscribe(({ event }) => {
     props.exclusive.execute(async () => {
       event.preventDefault();

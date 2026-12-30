@@ -1,4 +1,5 @@
 import type { Resources } from "../../../../resource";
+
 import { PathIds } from "../../../../resource/path/ids";
 
 /** ルート要素class属性 */

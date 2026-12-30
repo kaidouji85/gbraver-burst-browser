@@ -1,6 +1,7 @@
+import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
 import { wbr } from "../../../../dom/wbr";
 import { highlight } from "../../../game-dom/message-window/dom/highlight";
-import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
 import { activeRightMessageWindowWithFace } from "../../active-message-window";
 import {
   invisibleAllMessageWindows,

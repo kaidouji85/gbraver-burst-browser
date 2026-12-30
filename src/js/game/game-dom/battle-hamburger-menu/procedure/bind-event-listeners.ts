@@ -2,11 +2,7 @@ import { Unsubscribable } from "rxjs";
 
 import { domPushStream } from "../../../../dom/push-dom";
 import { pushWindowsStream } from "../../../../dom/window/push-window";
-import {
-  extractBackGround,
-  extractEndBattle,
-  extractRetry,
-} from "../dom/extract-element";
+import { extractBackGround, extractEndBattle, extractRetry } from "../dom/extract-element";
 import { BattleHamburgerMenuProps } from "../props";
 import { onBackgroundPush } from "./on-background-push";
 import { onBattleSimulatorPush } from "./on-battle-simulator-push";
@@ -28,9 +24,7 @@ import { onRetryPush } from "./on-retry-push";
  * @param props プロパティ
  * @returns アンサブスクライバー
  */
-export function bindEventListeners(
-  props: BattleHamburgerMenuProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: BattleHamburgerMenuProps): Unsubscribable[] {
   return [
     domPushStream(props.hamburgerIcon).subscribe((action) => {
       onHamburgerIconPush(props, action);

@@ -9,12 +9,8 @@ import { Conditions } from "./conditions";
  * @param props イベントプロパティ
  * @returns 条件オブジェクト
  */
-export function createConditions(
-  props: LastStateEventProps & QueenOfTragedyProps,
-): Conditions {
-  const foundGameEnd = props.update
-    .map((s) => s.effect)
-    .find((e) => e.name === "GameEnd");
+export function createConditions(props: LastStateEventProps & QueenOfTragedyProps): Conditions {
+  const foundGameEnd = props.update.map((s) => s.effect).find((e) => e.name === "GameEnd");
   const gameEnd: GameEnd | null =
     foundGameEnd && foundGameEnd.name === "GameEnd" ? foundGameEnd : null;
   return { ...props, gameEnd };

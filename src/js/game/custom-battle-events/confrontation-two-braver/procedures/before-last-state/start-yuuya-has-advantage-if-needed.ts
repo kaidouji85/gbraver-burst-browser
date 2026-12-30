@@ -14,9 +14,7 @@ import { shinyaMonologueWhenYuuyaHasAdvantage } from "../../stories/shinya-monol
  * @returns チャプターを開始した場合、trueを返す
  */
 export async function startYuuyaHasAdvantageIfNeeded(
-  props: Readonly<
-    CustomBattleEventProps & LastStateContainer & ConfrontationTwoBraverProps
-  >,
+  props: Readonly<CustomBattleEventProps & LastStateContainer & ConfrontationTwoBraverProps>,
 ): Promise<boolean> {
   const separatedPlayers = separatePlayersFromLastState(props);
   if (!separatedPlayers) {

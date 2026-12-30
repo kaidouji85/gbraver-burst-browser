@@ -20,17 +20,9 @@ export const gaiBattleWhenMiss: ConditionalAnimation<
       s.effect.result.name === "Miss",
   );
 
-  if (
-    hasEnemyMiss &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId
-  ) {
+  if (hasEnemyMiss && effect.name === "BatteryDeclaration" && effect.attacker === enemyId) {
     result = gaiBattleShoutWhenMiss(props);
-  } else if (
-    hasEnemyMiss &&
-    effect.name === "Battle" &&
-    effect.attacker === enemyId
-  ) {
+  } else if (hasEnemyMiss && effect.name === "Battle" && effect.attacker === enemyId) {
     result = empty();
   }
 

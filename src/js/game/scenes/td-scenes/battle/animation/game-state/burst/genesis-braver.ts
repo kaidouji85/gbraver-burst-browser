@@ -27,10 +27,7 @@ function focusToBurstPlayer(param: GenesisBraverBurst<Burst>) {
   const duration = 500;
   const x = param.burstArmdozerTD.genesisBraver.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -38,9 +35,7 @@ function focusToBurstPlayer(param: GenesisBraverBurst<Burst>) {
  * @param param パラメータ
  * @returns アニメーション
  */
-function batteryLimitBreak(
-  param: GenesisBraverBurst<BatteryLimitBreak>,
-): Animate {
+function batteryLimitBreak(param: GenesisBraverBurst<BatteryLimitBreak>): Animate {
   return all(
     param.burstArmdozerHUD.cutIn.show(),
     param.burstArmdozerTD.genesisBraver.burst(),
@@ -52,17 +47,12 @@ function batteryLimitBreak(
   )
     .chain(delay(800))
     .chain(
-      all(
-        param.hudObjects.rearmostFader.opacity(0, 300),
-        param.burstArmdozerHUD.cutIn.hidden(),
-      ),
+      all(param.hudObjects.rearmostFader.opacity(0, 300), param.burstArmdozerHUD.cutIn.hidden()),
     )
     .chain(delay(300))
     .chain(
       all(
-        param.burstPlayerHUD.gauge.battery(
-          param.burstPlayerState.armdozer.battery,
-        ),
+        param.burstPlayerHUD.gauge.battery(param.burstPlayerState.armdozer.battery),
         param.burstPlayerHUD.gauge.maxBattery(param.burst.maxBattery),
         param.burstPlayerTD.recoverBattery.popUp(param.burst.recoverBattery),
       ),

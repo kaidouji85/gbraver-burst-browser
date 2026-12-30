@@ -8,10 +8,7 @@ import { enableAllControllers } from "./enable-all-controllers";
  * @param props ダイアログプロパティ
  * @param roomID ルームID
  */
-export function onQRCodeRead(
-  props: PrivateMatchGuestDialogProps,
-  roomID: string,
-) {
+export function onQRCodeRead(props: PrivateMatchGuestDialogProps, roomID: string) {
   props.exclusive.execute(async () => {
     enableAllControllers(props);
     props.qrCodeReader.stop();

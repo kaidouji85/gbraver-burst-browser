@@ -1,10 +1,7 @@
 import { waitTime } from "../../../../event/wait/wait-time";
 import { LastStateEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
 import { activeNearBatterySelectorMessageWindow } from "../../active-message-window";
-import {
-  batterySelectorMinus,
-  batterySelectorPlus,
-} from "../../battery-selector-animations";
+import { batterySelectorMinus, batterySelectorPlus } from "../../battery-selector-animations";
 import { focusInBatterySelector } from "../../focus";
 import { BatterySystemTutorialProps } from "../props";
 
@@ -20,9 +17,7 @@ export async function attackDescription(
 
   await focusInBatterySelector(props);
   activeNearBatterySelectorMessageWindow(props);
-  props.view.dom.nearBatterySelectorMessageWindow.messagesInInnerHTML(
-    props.attackBatteryCaption,
-  );
+  props.view.dom.nearBatterySelectorMessageWindow.messagesInInnerHTML(props.attackBatteryCaption);
 
   await batterySelectorPlus(props);
   await waitTime(200, { signal });

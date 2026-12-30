@@ -9,10 +9,7 @@ import { switchDOMScene } from "./switch-dom-scene";
  * @param props ゲームプロパティ
  * @param scene シークレットプレイヤー画面
  */
-export const switchSecretPlayerSelect = (
-  props: GameProps,
-  scene: SecretPlayerSelect,
-) =>
+export const switchSecretPlayerSelect = (props: GameProps, scene: SecretPlayerSelect) =>
   switchDOMScene({
     ...props,
     scene,

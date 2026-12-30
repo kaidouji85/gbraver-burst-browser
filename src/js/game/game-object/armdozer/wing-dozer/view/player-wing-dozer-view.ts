@@ -63,8 +63,7 @@ export class PlayerWingDozerView implements WingDozerView {
     this.#group.scale.z = 1;
 
     const currentStandardMesh = this.#meshes.find(
-      (v) =>
-        v.meshType === "STANDARD" && v.animationType === model.animation.type,
+      (v) => v.meshType === "STANDARD" && v.animationType === model.animation.type,
     );
     if (currentStandardMesh) {
       currentStandardMesh.mesh.animate(model.animation.frame);
@@ -77,8 +76,7 @@ export class PlayerWingDozerView implements WingDozerView {
     }
 
     const currentOutlineMesh = this.#meshes.find(
-      (v) =>
-        v.meshType === "OUTLINE" && v.animationType === model.animation.type,
+      (v) => v.meshType === "OUTLINE" && v.animationType === model.animation.type,
     );
     if (currentOutlineMesh) {
       currentOutlineMesh.mesh.opacity(model.outline.opacity);

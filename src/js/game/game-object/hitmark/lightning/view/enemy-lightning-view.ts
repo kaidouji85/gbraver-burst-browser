@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../../resource";
 import type { LightningModel } from "../model/lightning-model";
+
 import { PlayerLightningView } from "./player-lightning-view";
 
 /**

@@ -18,9 +18,7 @@ export type BatterySystemTutorialProps = {
  * @param resources リソース管理オブジェクト
  * @returns 生成結果
  */
-export function createBatterySystemTutorialProps(
-  resources: Resources,
-): BatterySystemTutorialProps {
+export function createBatterySystemTutorialProps(resources: Resources): BatterySystemTutorialProps {
   const eventState = {
     isBatterySystemDescriptionComplete: false,
     isExplainedBurstAtZeroBurst: false,

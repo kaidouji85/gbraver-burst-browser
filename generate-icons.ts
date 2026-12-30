@@ -33,16 +33,8 @@ async function toFavicon(): Promise<void> {
  */
 (async () => {
   console.log("start generate icons");
-  const appIcon = (size: number) =>
-    resizeAppIcon(`app-icon-${size}x${size}.png`, size);
-  const pngFavicon = (size: number) =>
-    resizeAppIcon(`favicon-${size}x${size}.png`, size);
-  await Promise.all([
-    appIcon(192),
-    appIcon(180),
-    pngFavicon(32),
-    pngFavicon(16),
-    toFavicon(),
-  ]);
+  const appIcon = (size: number) => resizeAppIcon(`app-icon-${size}x${size}.png`, size);
+  const pngFavicon = (size: number) => resizeAppIcon(`favicon-${size}x${size}.png`, size);
+  await Promise.all([appIcon(192), appIcon(180), pngFavicon(32), pngFavicon(16), toFavicon()]);
   console.log("end generate icons");
 })();

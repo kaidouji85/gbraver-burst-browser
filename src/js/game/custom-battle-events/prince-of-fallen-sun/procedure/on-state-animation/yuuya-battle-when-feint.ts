@@ -20,17 +20,9 @@ export const yuuyaBattleWhenFeint: ConditionalAnimation<
       s.effect.result.name === "Feint",
   );
 
-  if (
-    hasPlayerFeint &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (hasPlayerFeint && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     result = yuuyaBattleShoutWhenFeint(props);
-  } else if (
-    hasPlayerFeint &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (hasPlayerFeint && effect.name === "Battle" && effect.attacker === playerId) {
     result = empty();
   }
 

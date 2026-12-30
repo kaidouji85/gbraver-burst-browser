@@ -1,10 +1,4 @@
-import {
-  ArmdozerId,
-  Armdozers,
-  PilotId,
-  Pilots,
-  PlayerId,
-} from "gbraver-burst-core";
+import { ArmdozerId, Armdozers, PilotId, Pilots, PlayerId } from "gbraver-burst-core";
 
 import { NPCBattleState } from "./npc-battle-state";
 import { NPCBattleStage } from "./stages/npc-battle-stage";

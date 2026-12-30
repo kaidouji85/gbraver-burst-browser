@@ -16,8 +16,6 @@ export function moveToEdge(model: ResultIndicatorModel): Animate {
     tween(model.worldCoordinate, (t) =>
       t.to({ x: -1, y: 1 }, duration).easing(Easing.Quadratic.InOut),
     ),
-    tween(model, (t) =>
-      t.to({ scale: 1 }, duration).easing(Easing.Quadratic.InOut),
-    ),
+    tween(model, (t) => t.to({ scale: 1 }, duration).easing(Easing.Quadratic.InOut)),
   );
 }

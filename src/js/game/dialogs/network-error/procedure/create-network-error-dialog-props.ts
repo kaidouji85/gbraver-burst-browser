@@ -36,8 +36,7 @@ export const createNetworkErrorDialogProps = (
   const postNetworkErrorSource = new Subject<PostNetworkError>();
   const exclusive = new Exclusive();
   const pushButtonSound =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   return {
     postNetworkError,
 

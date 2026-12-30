@@ -5,9 +5,7 @@ import { SoundVolume } from "../browser-config";
 /** 音量 zod schema */
 export const SoundVolumeSchema = z.preprocess(
   (origin: unknown) =>
-    origin === null || origin === undefined || origin === ""
-      ? null
-      : Number(origin),
+    origin === null || origin === undefined || origin === "" ? null : Number(origin),
   z.union([
     z.literal(0),
     z.literal(0.1),

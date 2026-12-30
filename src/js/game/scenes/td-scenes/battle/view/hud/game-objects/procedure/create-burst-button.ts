@@ -16,9 +16,7 @@ import { HUDLayerObjectCreatorParams } from "../../creator-params";
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function createBurstButton(
-  params: HUDLayerObjectCreatorParams,
-): BurstButton {
+export function createBurstButton(params: HUDLayerObjectCreatorParams): BurstButton {
   const { player } = params;
   switch (player.armdozer.id) {
     case ArmdozerIds.SHIN_BRAVER:

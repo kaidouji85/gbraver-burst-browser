@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createBatteryEnhancementProps(
-  params: PropsCreatorParams,
-): BatteryEnhancementProps {
+export function createBatteryEnhancementProps(params: PropsCreatorParams): BatteryEnhancementProps {
   const { view, resources } = params;
   return {
     ...params,

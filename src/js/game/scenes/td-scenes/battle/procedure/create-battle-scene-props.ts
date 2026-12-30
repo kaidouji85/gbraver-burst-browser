@@ -25,8 +25,7 @@ import { createBattleSceneSounds } from "../sounds";
 import { createBattleSceneView } from "../view";
 
 /** 戦闘シーンで利用するレンダラ */
-export interface OwnRenderer
-  extends OverlapNotifier, RendererDomGetter, Rendering {}
+export interface OwnRenderer extends OverlapNotifier, RendererDomGetter, Rendering {}
 
 /** 戦闘シーンプロパティ生成関数のパラメータ */
 export type BattleScenePropsCreatorParams = BGMManagerContainer &
@@ -84,9 +83,7 @@ export type BattleScenePropsCreatorParams = BGMManagerContainer &
  * @param params パラメータ
  * @returns 生成結果
  */
-export function createBattleSceneProps(
-  params: BattleScenePropsCreatorParams,
-): BattleSceneProps {
+export function createBattleSceneProps(params: BattleScenePropsCreatorParams): BattleSceneProps {
   return {
     ...params,
 

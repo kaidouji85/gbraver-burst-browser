@@ -15,11 +15,7 @@ export default {
  * @param armdozerId アームドーザID
  * @returns ストーリー
  */
-const episodeTitleStory = (
-  number: EpisodeNumber,
-  title: string,
-  armdozerId: ArmdozerId,
-) =>
+const episodeTitleStory = (number: EpisodeNumber, title: string, armdozerId: ArmdozerId) =>
   domStub((params) => {
     const scene = new EpisodeTitle({
       ...params,

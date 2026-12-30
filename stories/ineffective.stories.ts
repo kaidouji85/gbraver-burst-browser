@@ -34,11 +34,7 @@ const ineffectiveStory = (
  * @param ineffective 攻撃アップ
  */
 const popUp = (ineffective: EffectClear) => {
-  delay(1000)
-    .chain(ineffective.show())
-    .chain(delay(1000))
-    .chain(ineffective.hidden())
-    .loop();
+  delay(1000).chain(ineffective.show()).chain(delay(1000)).chain(ineffective.hidden()).loop();
 };
 
 /** プレイヤー 効果無効 ポップアップ */

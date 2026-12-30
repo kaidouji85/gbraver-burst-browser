@@ -20,17 +20,13 @@ export async function sunOfNoble(props: CustomBattleEventProps) {
   props.view.dom.rightMessageWindow.darken();
 
   activeLeftMessageWindowWithFace(props, "Gai");
-  await scrollLeftMessages(props, [
-    ["ガイ", `「お坊ちゃん${wbr}扱いは${wbr}やめろ」`],
-  ]);
+  await scrollLeftMessages(props, [["ガイ", `「お坊ちゃん${wbr}扱いは${wbr}やめろ」`]]);
   props.view.dom.leftMessageWindow.darken();
 
   activeRightMessageWindowWithFace(props, "Yuuya");
   await scrollRightMessages(props, [
     ["ユウヤ", `「感激だな`],
-    [
-      `まさか${wbr}巨大ロボの${wbr}創業家と${wbr}手合わせ${wbr}できる${wbr}とはな」`,
-    ],
+    [`まさか${wbr}巨大ロボの${wbr}創業家と${wbr}手合わせ${wbr}できる${wbr}とはな」`],
   ]);
   props.view.dom.rightMessageWindow.darken();
 

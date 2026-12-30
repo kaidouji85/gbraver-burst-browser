@@ -9,9 +9,7 @@ import { successReflectDamage } from "../../stories/success-reflect-damage";
  * @param props イベントプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export async function executeReflectIfNeeded(
-  props: Readonly<LastStateEventProps>,
-): Promise<void> {
+export async function executeReflectIfNeeded(props: Readonly<LastStateEventProps>): Promise<void> {
   const foundLastBattle = props.update.find((v) => v.effect.name === "Battle");
   if (!foundLastBattle) {
     return;
@@ -34,9 +32,7 @@ export async function executeReflectIfNeeded(
 
   const reflectSuccessful =
     props.update.filter(
-      (v) =>
-        v.effect.name === "Reflect" &&
-        v.effect.damagedPlayer === props.playerId,
+      (v) => v.effect.name === "Reflect" && v.effect.damagedPlayer === props.playerId,
     ).length > 0;
   if (reflectSuccessful) {
     await successReflectDamage(props);

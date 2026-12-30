@@ -16,14 +16,10 @@ export const switchTitle = (props: GameProps, scene: Title) =>
     unsubscribers: props.gameAction.connect([
       scene.notifyLogin().pipe(map(() => ({ type: "UniversalLogin" }))),
       scene.notifyLogout().pipe(map(() => ({ type: "Logout" }))),
-      scene
-        .notifyAccountDeletion()
-        .pipe(map(() => ({ type: "AccountDeleteConsent" }))),
+      scene.notifyAccountDeletion().pipe(map(() => ({ type: "AccountDeleteConsent" }))),
       scene.notifyArcade().pipe(map(() => ({ type: "ArcadeStart" }))),
       scene.notifyNetBattle().pipe(map(() => ({ type: "NetBattleStart" }))),
-      scene
-        .notifyPasswordMatch()
-        .pipe(map(() => ({ type: "PasswordMatchStart" }))),
+      scene.notifyPasswordMatch().pipe(map(() => ({ type: "PasswordMatchStart" }))),
       scene.notifyConfig().pipe(map(() => ({ type: "ConfigChangeStart" }))),
       scene.notifyTutorial().pipe(map(() => ({ type: "TutorialConsent" }))),
       scene.notifyStory().pipe(map(() => ({ type: "StoryStart" }))),

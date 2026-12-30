@@ -32,12 +32,7 @@ export function getMinimumBatteryToHitOrCritical(
 ): Result {
   const attackerBatteries = R.range(1, attacker.armdozer.battery + 1);
   const batteriesToHitOrCritical = attackerBatteries.filter((battery) => {
-    const result = getBattleResult(
-      attacker,
-      battery,
-      defender,
-      defenderBattery,
-    );
+    const result = getBattleResult(attacker, battery, defender, defenderBattery);
     return result.name === "NormalHit" || result.name === "CriticalHit";
   });
   return 0 < batteriesToHitOrCritical.length

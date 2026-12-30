@@ -37,9 +37,7 @@ export class NeoLandozerHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerNeoLandozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): NeoLandozerHUD {
+export function playerNeoLandozerHUD(params: HUDLayerObjectCreatorParams): NeoLandozerHUD {
   const { player } = params;
   return new NeoLandozerHUD(player.playerId, playerNeoLandozerCutIn(params));
 }
@@ -49,9 +47,7 @@ export function playerNeoLandozerHUD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyNeoLandozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): NeoLandozerHUD {
+export function enemyNeoLandozerHUD(params: HUDLayerObjectCreatorParams): NeoLandozerHUD {
   const { enemy } = params;
   return new NeoLandozerHUD(enemy.playerId, enemyNeoLandozerCutIn(params));
 }

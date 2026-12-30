@@ -1,7 +1,8 @@
 import type { Resources } from "../../../../../../resource";
+import type { DataIDs } from "./data-ids";
+
 import { PathIds } from "../../../../../../resource/path/ids";
 import { ROOT_CLASS } from "./class-name";
-import type { DataIDs } from "./data-ids";
 
 /**
  * ルート要素のinnerHTML
@@ -11,8 +12,7 @@ import type { DataIDs } from "./data-ids";
  * @returns innerHTML
  */
 export function rootInnerHTML(resources: Resources, ids: DataIDs): string {
-  const closerPath =
-    resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
   const caption = "この設定にしますか、それとも設定変更を破棄しますか？";
   return `
     <div class="${ROOT_CLASS}__background" data-id="${ids.backGround}"></div>

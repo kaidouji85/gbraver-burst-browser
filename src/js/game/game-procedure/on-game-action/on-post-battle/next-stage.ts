@@ -20,19 +20,13 @@ type Options = {
 export async function nextStage(options: Options) {
   const { props } = options;
   const { inProgress } = props;
-  if (
-    inProgress.type === "NPCBattle" &&
-    inProgress.npcBattle.type === "PlayingNPCBattle"
-  ) {
+  if (inProgress.type === "NPCBattle" && inProgress.npcBattle.type === "PlayingNPCBattle") {
     const { npcBattle } = inProgress;
     await gotoNPCBattleStage({
       ...props,
       inProgress: { ...inProgress, npcBattle },
     });
-  } else if (
-    inProgress.type === "Story" &&
-    inProgress.story.type === "GoingNextEpisode"
-  ) {
+  } else if (inProgress.type === "Story" && inProgress.story.type === "GoingNextEpisode") {
     const episode = inProgress.story.nextEpisode;
     const story: PlayingEpisode = { type: "PlayingEpisode", episode };
     props.inProgress = { ...inProgress, story };

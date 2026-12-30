@@ -27,10 +27,7 @@ function focusToBurstPlayer(param: LightningDozerBurst<Burst>) {
   const duration = 500;
   const x = param.burstArmdozerTD.lightningDozer.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -38,9 +35,7 @@ function focusToBurstPlayer(param: LightningDozerBurst<Burst>) {
  * @param param パラメータ
  * @returns アニメーション
  */
-function lightningBarrier(
-  param: LightningDozerBurst<LightningBarrier>,
-): Animate {
+function lightningBarrier(param: LightningDozerBurst<LightningBarrier>): Animate {
   return all(
     param.burstArmdozerTD.lightningDozer.guts(),
     param.burstArmdozerHUD.cutIn.show(),
@@ -52,10 +47,7 @@ function lightningBarrier(
   )
     .chain(delay(800))
     .chain(
-      all(
-        param.burstArmdozerHUD.cutIn.hidden(),
-        param.hudObjects.rearmostFader.opacity(0, 300),
-      ),
+      all(param.burstArmdozerHUD.cutIn.hidden(), param.hudObjects.rearmostFader.opacity(0, 300)),
     )
     .chain(delay(300))
     .chain(
@@ -67,9 +59,7 @@ function lightningBarrier(
     .chain(delay(200))
     .chain(
       all(
-        param.burstPlayerHUD.gauge.battery(
-          param.burstPlayerState.armdozer.battery,
-        ),
+        param.burstPlayerHUD.gauge.battery(param.burstPlayerState.armdozer.battery),
         param.burstPlayerTD.recoverBattery.popUp(param.burst.recoverBattery),
       ),
     )
@@ -89,9 +79,7 @@ function lightningBarrier(
  * @param param パラメータ
  * @returns アニメーション
  */
-export function lightningDozerBurst(
-  param: LightningDozerBurst<Burst>,
-): Animate {
+export function lightningDozerBurst(param: LightningDozerBurst<Burst>): Animate {
   const { burst } = param;
   let ret = empty();
   if (burst.type === "LightningBarrier") {

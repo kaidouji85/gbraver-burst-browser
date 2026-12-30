@@ -5,12 +5,6 @@ import { NPCEndingProps } from "../props";
  * @param props 画面プロパティ
  * @returns 読み込みが完了したら発火するPromise
  */
-export async function waitUntilLoaded(
-  props: Readonly<NPCEndingProps>,
-): Promise<void> {
-  await Promise.all([
-    props.isEndLoaded,
-    props.isEndCardLoaded,
-    props.isLogoLoader,
-  ]);
+export async function waitUntilLoaded(props: Readonly<NPCEndingProps>): Promise<void> {
+  await Promise.all([props.isEndLoaded, props.isEndCardLoaded, props.isLogoLoader]);
 }

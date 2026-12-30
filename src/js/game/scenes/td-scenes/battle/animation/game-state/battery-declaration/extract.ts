@@ -8,10 +8,7 @@ import { StateAnimationProps } from "../state-animation-props";
  * @param gameState ゲームステート
  * @returns 抽出結果、抽出できない場合はnullを返す
  */
-export function extract(
-  props: StateAnimationProps,
-  gameState: GameStateX<BatteryDeclaration>,
-) {
+export function extract(props: StateAnimationProps, gameState: GameStateX<BatteryDeclaration>) {
   const { view } = props;
   const { players, effect } = gameState;
 
@@ -21,28 +18,12 @@ export function extract(
     return null;
   }
 
-  const attackerTD = view.td.players.find(
-    (v) => v.playerId === attacker.playerId,
-  );
-  const attackerTDArmdozer = view.td.armdozers.find(
-    (v) => v.playerId === attacker.playerId,
-  );
-  const attackerHUD = view.hud.players.find(
-    (v) => v.playerId === attacker.playerId,
-  );
-  const defenderTD = view.td.players.find(
-    (v) => v.playerId === defender.playerId,
-  );
-  const defenderHUD = view.hud.players.find(
-    (v) => v.playerId === defender.playerId,
-  );
-  if (
-    !attackerTD ||
-    !attackerTDArmdozer ||
-    !attackerHUD ||
-    !defenderTD ||
-    !defenderHUD
-  ) {
+  const attackerTD = view.td.players.find((v) => v.playerId === attacker.playerId);
+  const attackerTDArmdozer = view.td.armdozers.find((v) => v.playerId === attacker.playerId);
+  const attackerHUD = view.hud.players.find((v) => v.playerId === attacker.playerId);
+  const defenderTD = view.td.players.find((v) => v.playerId === defender.playerId);
+  const defenderHUD = view.hud.players.find((v) => v.playerId === defender.playerId);
+  if (!attackerTD || !attackerTDArmdozer || !attackerHUD || !defenderTD || !defenderHUD) {
     return null;
   }
 

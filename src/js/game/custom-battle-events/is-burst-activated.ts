@@ -18,9 +18,8 @@ const isBurstActivated = (state: GameState, playerId: PlayerId): boolean =>
  * @param props カスタムバトルイベントプロパティ
  * @returns trueでバーストを発動した
  */
-export const isPlayerBurstActivatedFromCurrentState = (
-  props: CustomStateAnimationProps,
-) => isBurstActivated(props.currentState, props.playerId);
+export const isPlayerBurstActivatedFromCurrentState = (props: CustomStateAnimationProps) =>
+  isBurstActivated(props.currentState, props.playerId);
 
 /**
  * @deprecated
@@ -28,6 +27,5 @@ export const isPlayerBurstActivatedFromCurrentState = (
  * @param props カスタムバトルイベントプロパティ
  * @returns trueでバーストを発動した
  */
-export const isEnemyBurstActivatedFromCurrentState = (
-  props: CustomStateAnimationProps,
-) => isBurstActivated(props.currentState, props.enemyId);
+export const isEnemyBurstActivatedFromCurrentState = (props: CustomStateAnimationProps) =>
+  isBurstActivated(props.currentState, props.enemyId);

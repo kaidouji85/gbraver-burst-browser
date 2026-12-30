@@ -2,9 +2,10 @@ import type {
   CommandCanceled,
   PilotSkillSelectedEventProps,
 } from "../../../scenes/td-scenes/battle/custom-battle-event";
+import type { BurstTutorialState } from "../state";
+
 import { focusOutPilotButton, isPilotButtonFocused } from "../../focus";
 import { BurstTutorialProps } from "../props";
-import type { BurstTutorialState } from "../state";
 
 /** イベント終了情報 */
 type Ret = {

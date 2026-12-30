@@ -17,9 +17,7 @@ import { shouldYuuyaVictory } from "./should-yuuya-victory";
  * 最終ステート完了後イベント
  * @param props イベントプロパティ
  */
-export async function afterLastState(
-  props: LastStateEventProps & PrinceOfFallenSunProps,
-) {
+export async function afterLastState(props: LastStateEventProps & PrinceOfFallenSunProps) {
   invisibleShoutMessageWindowWhenGameEnd(props);
 
   const conditions = createConditions(props);

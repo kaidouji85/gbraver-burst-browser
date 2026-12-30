@@ -13,8 +13,7 @@ export const yuuyaBurstWhenOneTurn: ConditionalAnimation<
   const { stateHistory, currentState, playerId } = props;
   const turn = turnCount(stateHistory);
   const isYuuyaBurst =
-    currentState.effect.name === "BurstEffect" &&
-    currentState.effect.burstPlayer === playerId;
+    currentState.effect.name === "BurstEffect" && currentState.effect.burstPlayer === playerId;
   if (isYuuyaBurst && turn === 1) {
     result = yuuyaBurstShoutWhenOneTurn(props);
   }

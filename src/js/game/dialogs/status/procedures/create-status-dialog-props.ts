@@ -10,8 +10,7 @@ import { rootInnerHTML, RootInnerHTMLOptions } from "../dom/root-inner-html";
 import { StatusDialogProps } from "../props";
 
 /** オプション */
-export type StatusDialogPropsCreatorOptions = RootInnerHTMLOptions &
-  SEPlayerContainer;
+export type StatusDialogPropsCreatorOptions = RootInnerHTMLOptions & SEPlayerContainer;
 
 /**
  * ステータスダイアログのプロパティを生成する

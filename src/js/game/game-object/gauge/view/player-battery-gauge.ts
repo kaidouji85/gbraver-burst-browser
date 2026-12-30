@@ -2,12 +2,10 @@ import * as R from "ramda";
 import * as THREE from "three";
 
 import type { Resources } from "../../../../resource";
+
 import { BatteryGaugeUnitModel } from "../model/battery-gauge-unit-model";
 import { BatteryLimit } from "../model/gauge-model";
-import {
-  BATTERY_UNIT_GAUGE_PIXEL_WIDTH,
-  BatteryGaugeUnit,
-} from "./battery-gauge-unit";
+import { BATTERY_UNIT_GAUGE_PIXEL_WIDTH, BatteryGaugeUnit } from "./battery-gauge-unit";
 
 /** プレイヤーバッテリー */
 export class PlayerBatteryGauge {
@@ -25,8 +23,7 @@ export class PlayerBatteryGauge {
       (v) => new BatteryGaugeUnit(resources, v),
     );
     this.#gaugeList.forEach((gauge, index) => {
-      gauge.getObject3D().position.x =
-        BATTERY_UNIT_GAUGE_PIXEL_WIDTH / 2 + index * 95;
+      gauge.getObject3D().position.x = BATTERY_UNIT_GAUGE_PIXEL_WIDTH / 2 + index * 95;
       this.#group.add(gauge.getObject3D());
     });
   }
@@ -46,9 +43,7 @@ export class PlayerBatteryGauge {
    */
   engage(batteryList: BatteryGaugeUnitModel[]): void {
     batteryList.forEach((v) => {
-      const gauge = this.#gaugeList.find(
-        (gauge) => gauge.getValue() === v.value,
-      );
+      const gauge = this.#gaugeList.find((gauge) => gauge.getValue() === v.value);
       gauge?.engage(v);
     });
   }

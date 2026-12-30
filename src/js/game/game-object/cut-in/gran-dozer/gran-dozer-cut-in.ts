@@ -15,8 +15,7 @@ import {
 import { GranDozerCutInProps } from "./props/gran-dozer-cut-in-props";
 
 /** コンストラクタのパラメータ */
-export type GranDozerCutInOptions = PropsCreatorOptions &
-  GameObjectActionContainer;
+export type GranDozerCutInOptions = PropsCreatorOptions & GameObjectActionContainer;
 
 /** グランドーザ カットイン */
 export class GranDozerCutIn implements HUDTracking {

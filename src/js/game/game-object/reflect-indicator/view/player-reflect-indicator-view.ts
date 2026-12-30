@@ -25,10 +25,7 @@ export class PlayerReflectIndicatorView implements ReflectIndicatorView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const playerTurn = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.REFLECT,
-    ).texture;
+    const playerTurn = findTextureOrThrow(resources, TEXTURE_IDS.REFLECT).texture;
     this.#mesh = new HorizontalAnimationMesh({
       texture: playerTurn,
       maxAnimation: 1,

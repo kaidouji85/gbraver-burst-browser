@@ -33,10 +33,7 @@ import { wingDozerBurst } from "./wingdozer";
 function armdozerAnimation(param: BurstAnimationParam): Animate {
   const { burstArmdozerTD, burstArmdozerHUD } = param;
   let ret = empty();
-  if (
-    burstArmdozerTD instanceof ShinBraverTD &&
-    burstArmdozerHUD instanceof ShinBraverHUD
-  ) {
+  if (burstArmdozerTD instanceof ShinBraverTD && burstArmdozerHUD instanceof ShinBraverHUD) {
     ret = shinBraverBurst({ ...param, burstArmdozerTD, burstArmdozerHUD });
   } else if (
     burstArmdozerTD instanceof NeoLandozerTD &&
@@ -48,20 +45,14 @@ function armdozerAnimation(param: BurstAnimationParam): Animate {
     burstArmdozerHUD instanceof LightningDozerHUD
   ) {
     ret = lightningDozerBurst({ ...param, burstArmdozerTD, burstArmdozerHUD });
-  } else if (
-    burstArmdozerTD instanceof WingDozerTD &&
-    burstArmdozerHUD instanceof WingDozerHUD
-  ) {
+  } else if (burstArmdozerTD instanceof WingDozerTD && burstArmdozerHUD instanceof WingDozerHUD) {
     ret = wingDozerBurst({ ...param, burstArmdozerTD, burstArmdozerHUD });
   } else if (
     burstArmdozerTD instanceof GenesisBraverTD &&
     burstArmdozerHUD instanceof GenesisBraverHUD
   ) {
     ret = genesisBraverBurst({ ...param, burstArmdozerTD, burstArmdozerHUD });
-  } else if (
-    burstArmdozerTD instanceof GranDozerTD &&
-    burstArmdozerHUD instanceof GranDozerHUD
-  ) {
+  } else if (burstArmdozerTD instanceof GranDozerTD && burstArmdozerHUD instanceof GranDozerHUD) {
     ret = granDozerBurst({ ...param, burstArmdozerTD, burstArmdozerHUD });
   }
 

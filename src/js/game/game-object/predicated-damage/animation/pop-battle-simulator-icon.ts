@@ -8,9 +8,7 @@ import { PredicatedDamageAnimationProps } from "./animation-props";
  * @param props アニメーションプロパティ
  * @returns アニメーション
  */
-export function popBattleSimulatorIcon(
-  props: PredicatedDamageAnimationProps,
-): Animate {
+export function popBattleSimulatorIcon(props: PredicatedDamageAnimationProps): Animate {
   const { model, sounds, se } = props;
   return onStart(() => {
     model.battleSimulatorIconScale = 1;

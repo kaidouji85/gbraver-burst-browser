@@ -24,9 +24,7 @@ export type MouseUp = {
  * @param renderDom レンダラのDOM
  * @returns ストリーム
  */
-export function createMouseDownStream(
-  renderDom: HTMLElement,
-): Observable<MouseDown> {
+export function createMouseDownStream(renderDom: HTMLElement): Observable<MouseDown> {
   return fromEvent<MouseEvent>(renderDom, "mousedown").pipe(
     map((v) => {
       v.preventDefault();
@@ -44,9 +42,7 @@ export function createMouseDownStream(
  * @param renderDom レンダラのDOM
  * @returns ストリーム
  */
-export function createMouseMoveStream(
-  renderDom: HTMLElement,
-): Observable<MouseMove> {
+export function createMouseMoveStream(renderDom: HTMLElement): Observable<MouseMove> {
   return fromEvent<MouseEvent>(renderDom, "mousemove").pipe(
     map((v) => {
       v.preventDefault();
@@ -64,9 +60,7 @@ export function createMouseMoveStream(
  * @param renderDom レンダラのDOM
  * @returns ストリーム
  */
-export function createMouseUpStream(
-  renderDom: HTMLElement,
-): Observable<MouseUp> {
+export function createMouseUpStream(renderDom: HTMLElement): Observable<MouseUp> {
   return fromEvent<MouseEvent>(renderDom, "mouseup").pipe(
     map((v) => {
       v.preventDefault();

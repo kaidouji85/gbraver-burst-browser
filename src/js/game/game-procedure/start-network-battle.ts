@@ -6,10 +6,7 @@ import { Player } from "gbraver-burst-core";
 import { isAbortError } from "../../event/abort-controller/abort-error";
 import { waitAnimationFrame } from "../../event/wait/wait-animation-frame";
 import { waitTime } from "../../event/wait/wait-time";
-import {
-  preloadBattleSceneImages,
-  preloadImages,
-} from "../../resource/preload-images";
+import { preloadBattleSceneImages, preloadImages } from "../../resource/preload-images";
 import { SOUND_IDS } from "../../resource/sound/ids";
 import { updateBattleSceneResources } from "../../resource/update-battle-scene-resources";
 import { fadeOut, stop } from "../../sounds/bgm/bgm-operators";

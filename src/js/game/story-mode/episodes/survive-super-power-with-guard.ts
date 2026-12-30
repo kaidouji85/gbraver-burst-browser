@@ -25,8 +25,7 @@ export const surviveSuperPowerWithGuard: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_SURVIVE_SUPER_POWER_WITH_GUARD,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.TSUBASA) ?? Pilots[0],
   },
   npc: granDozerForSurviveSuperPowerWithGuardNPC(),

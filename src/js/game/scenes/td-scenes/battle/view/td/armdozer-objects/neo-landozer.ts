@@ -43,9 +43,7 @@ export class NeoLandozerTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerNeoLandozerTD(
-  params: TDLayerObjectCreatorParams,
-): NeoLandozerTD {
+export function playerNeoLandozerTD(params: TDLayerObjectCreatorParams): NeoLandozerTD {
   const { player } = params;
   return new NeoLandozerTD(player.playerId, PlayerNeoLandozer(params));
 }
@@ -55,9 +53,7 @@ export function playerNeoLandozerTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyNeoLandozerTD(
-  params: TDLayerObjectCreatorParams,
-): NeoLandozerTD {
+export function enemyNeoLandozerTD(params: TDLayerObjectCreatorParams): NeoLandozerTD {
   const { enemy } = params;
   return new NeoLandozerTD(enemy.playerId, EnemyNeoLandozer(params));
 }

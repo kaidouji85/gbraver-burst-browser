@@ -11,9 +11,7 @@ export default {
  * @param fn 電撃バリア操作関数
  * @returns story
  */
-const lightningBarrierStory = (
-  fn: (lightningBarrier: LightningBarrierGameEffect) => void,
-) =>
+const lightningBarrierStory = (fn: (lightningBarrier: LightningBarrierGameEffect) => void) =>
   tdGameObjectStory((params) => {
     const barrier = new LightningBarrierGameEffect(params);
     fn(barrier);
@@ -23,12 +21,6 @@ const lightningBarrierStory = (
   });
 
 /** 表示->非表示 */
-export const showHidden = lightningBarrierStory(
-  (barrier: LightningBarrierGameEffect) => {
-    delay(1000)
-      .chain(barrier.show())
-      .chain(delay(2000))
-      .chain(barrier.hidden())
-      .loop();
-  },
-);
+export const showHidden = lightningBarrierStory((barrier: LightningBarrierGameEffect) => {
+  delay(1000).chain(barrier.show()).chain(delay(2000)).chain(barrier.hidden()).loop();
+});

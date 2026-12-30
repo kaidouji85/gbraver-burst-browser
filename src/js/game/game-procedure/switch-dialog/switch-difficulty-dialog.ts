@@ -8,10 +8,7 @@ import { GameProps } from "../../game-props";
  * @param props ゲームプロパティ
  * @param dialog 難易度選択ダイアログ
  */
-export const switchDifficultyDialog = (
-  props: GameProps,
-  dialog: DifficultyDialog,
-) =>
+export const switchDifficultyDialog = (props: GameProps, dialog: DifficultyDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
@@ -21,8 +18,6 @@ export const switchDifficultyDialog = (
           difficulty,
         })),
       ),
-      dialog
-        .notifyClosed()
-        .pipe(map(() => ({ type: "DifficultySelectionCancel" }))),
+      dialog.notifyClosed().pipe(map(() => ({ type: "DifficultySelectionCancel" }))),
     ]),
   );

@@ -2,8 +2,9 @@ import { Observable, Unsubscribable } from "rxjs";
 
 import type { GBraverBurstBrowserConfig } from "../../../config/browser-config";
 import type { DOMScene } from "../dom-scene";
-import { bindEventListeners } from "./listeners";
 import type { ConfigProps, PropsCreatorParams } from "./props";
+
+import { bindEventListeners } from "./listeners";
 import { createConfigProps } from "./props";
 
 /** コンストラクタのパラメータ */

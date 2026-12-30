@@ -1,9 +1,11 @@
+import Mustache from "mustache";
+
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { PathId } from "../../../../resource/path/resource";
 import { ROOT_CLASS } from "./class-name";
 import { DataIDs } from "./data-ids";
-import template from "./root-inner-html.hbs";
+import template from "./root-inner-html.mustache?raw";
 
 /**
  * リソースからパスを取得するヘルパー関数
@@ -24,16 +26,10 @@ const findPathOrEmpty = (resources: Resources, id: PathId) =>
 export function rootInnerHTML(resources: Resources, ids: DataIDs): string {
   const closerPath = findPathOrEmpty(resources, PathIds.CLOSER);
   const easyIconPath = findPathOrEmpty(resources, PathIds.NPC_COURSE_EASY_ICON);
-  const normalIconPath = findPathOrEmpty(
-    resources,
-    PathIds.NPC_COURSE_NORMAL_ICON,
-  );
+  const normalIconPath = findPathOrEmpty(resources, PathIds.NPC_COURSE_NORMAL_ICON);
   const hardIconPath = findPathOrEmpty(resources, PathIds.NPC_COURSE_HARD_ICON);
-  const veryHardIconPath = findPathOrEmpty(
-    resources,
-    PathIds.NPC_COURSE_VERY_HARD_ICON,
-  );
-  return template({
+  const veryHardIconPath = findPathOrEmpty(resources, PathIds.NPC_COURSE_VERY_HARD_ICON);
+  return Mustache.render(template, {
     ROOT_CLASS,
     closerPath,
     easyIconPath,

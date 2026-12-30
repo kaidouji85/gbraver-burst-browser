@@ -7,10 +7,7 @@ import { PilotSelectorProps } from "../props";
  * @param props プロパティ
  * @param pilotId 選択されたパイロットID
  */
-export function onPilotChange(
-  props: PilotSelectorProps,
-  pilotId: PilotId,
-): void {
+export function onPilotChange(props: PilotSelectorProps, pilotId: PilotId): void {
   props.exclusive.execute(async (): Promise<void> => {
     const selected = props.pilotIcons.find((icon) => icon.pilotId === pilotId);
     if (!selected) {

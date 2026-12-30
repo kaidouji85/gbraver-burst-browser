@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
-import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import type { GameObjectAction } from "../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import { ContinuousAttackIndicator } from "./continuous-attack-indicator";
 import { EnemyContinuousAttackView } from "./view/enemy-continuous-attack-view";
 import { PlayerContinuousAttackView } from "./view/player-continuous-attack-view";

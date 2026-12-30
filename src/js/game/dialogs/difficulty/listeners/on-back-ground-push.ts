@@ -1,5 +1,6 @@
-import { PushDOM } from "../../../../dom/push-dom";
 import type { DifficultyDialogProps } from "../props";
+
+import { PushDOM } from "../../../../dom/push-dom";
 
 /**
  * バックグラウンドが押された際の処理
@@ -7,10 +8,7 @@ import type { DifficultyDialogProps } from "../props";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onBackGroundPush(
-  props: DifficultyDialogProps,
-  action: PushDOM,
-): void {
+export function onBackGroundPush(props: DifficultyDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

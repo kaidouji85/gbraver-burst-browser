@@ -10,9 +10,7 @@ import { shouldPilotSkill } from "../captions";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function doPilotSkill(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function doPilotSkill(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「いまだ${wbr}ガイ君${wbr} パイロットスキル${wbr}発動だ」`],

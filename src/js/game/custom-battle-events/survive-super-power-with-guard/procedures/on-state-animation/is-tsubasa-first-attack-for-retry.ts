@@ -5,9 +5,7 @@ import { CustomStateAnimationProps } from "../../../../scenes/td-scenes/battle/c
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「TsubasaFirstAttackForRetry」
  */
-export function isTsubasaFirstAttackForRetry(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isTsubasaFirstAttackForRetry(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, player, playerMainTurnCount, isRetry } = props;
   return (
     isRetry &&

@@ -30,18 +30,12 @@ export async function startCasualMatchIfNeeded(
   action: Readonly<SelectionComplete>,
 ): Promise<Ret> {
   const { networkContext } = props;
-  if (
-    props.inProgress.type !== "CasualMatch" ||
-    networkContext.type !== "online"
-  ) {
+  if (props.inProgress.type !== "CasualMatch" || networkContext.type !== "online") {
     return { isStarted: false };
   }
 
   await disconnectAll(props);
-  const battle = await waitUntilCasualMatching(
-    { ...props, networkContext },
-    action,
-  );
+  const battle = await waitUntilCasualMatching({ ...props, networkContext }, action);
   await startNetworkBattle(props, battle, "カジュアルマッチ");
   return {
     isStarted: true,

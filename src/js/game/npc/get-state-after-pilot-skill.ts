@@ -21,8 +21,7 @@ export function getStateAfterPilotSkill(players: Players): Players {
   };
   const update = pilotSkill(gameState, invoker.playerId);
   return {
-    invoker:
-      update.players.find((v) => v.playerId === invoker.playerId) ?? invoker,
+    invoker: update.players.find((v) => v.playerId === invoker.playerId) ?? invoker,
     other: update.players.find((v) => v.playerId === other.playerId) ?? other,
   };
 }

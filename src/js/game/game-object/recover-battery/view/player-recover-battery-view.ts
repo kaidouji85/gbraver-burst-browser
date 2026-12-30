@@ -33,10 +33,7 @@ export class PlayerRecoverBatteryView implements RecoverBatteryView {
 
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const batteryNumber = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_NUMBER,
-    ).texture;
+    const batteryNumber = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_NUMBER).texture;
     this.#signMesh = new HorizontalAnimationMesh({
       texture: batteryNumber,
       width: MESH_SIZE,

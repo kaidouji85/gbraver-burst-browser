@@ -5,9 +5,6 @@ import type { BatterySelectorModel } from "./index";
  * @param model 判定対象モデル
  * @returns 判定結果、trueで変更できる
  */
-export function canNumberChanged(
-  model: BatterySelectorModel,
-  value: number,
-): boolean {
+export function canNumberChanged(model: BatterySelectorModel, value: number): boolean {
   return 0 <= value && value <= model.enableMaxBattery;
 }

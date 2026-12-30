@@ -14,11 +14,7 @@ import { separatePlayers } from "../../separate-players";
  * 同時再生する効果
  * 以下効果が連続した場合、アニメーションは並列再生される
  */
-export const parallelPlayEffects = [
-  "TurnChange",
-  "RightItself",
-  "UpdateRemainingTurn",
-];
+export const parallelPlayEffects = ["TurnChange", "RightItself", "UpdateRemainingTurn"];
 
 /**
  * 連続した効果が並列再生かどうか判定する
@@ -56,10 +52,7 @@ function createCustomStateAnimationProps(options: {
 }): CustomStateAnimationProps {
   const { props, currentState, update, updateUntilNow } = options;
   const previousStateHistoryLength = props.stateHistory.length - update.length;
-  const previousStateHistory = props.stateHistory.slice(
-    0,
-    previousStateHistoryLength,
-  );
+  const previousStateHistory = props.stateHistory.slice(0, previousStateHistoryLength);
   const stateHistoryUntilNow = [...previousStateHistory, ...updateUntilNow];
   const separatedPlayers = separatePlayers(props, currentState);
   const player = separatedPlayers?.player ?? currentState.players[0];
@@ -105,12 +98,10 @@ function combineNormalAndCustomStateAnimations(options: {
   const { props, currentState, customStateAnimationProps } = options;
   return all(
     stateAnimation(props, currentState),
-    props.customBattleEvent?.onStateAnimation(customStateAnimationProps) ??
-      empty(),
+    props.customBattleEvent?.onStateAnimation(customStateAnimationProps) ?? empty(),
   ).chain(
     empty(),
-    props.customBattleEvent?.afterStateAnimation(customStateAnimationProps) ??
-      empty(),
+    props.customBattleEvent?.afterStateAnimation(customStateAnimationProps) ?? empty(),
   );
 }
 
@@ -150,9 +141,7 @@ export function createStateHistoryAnimations(
     })
     .reduce(
       (previous, current) =>
-        current.isParallel
-          ? previous.chain(empty(), current.anime)
-          : previous.chain(current.anime),
+        current.isParallel ? previous.chain(empty(), current.anime) : previous.chain(current.anime),
       empty(),
     );
 }

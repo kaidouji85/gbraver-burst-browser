@@ -32,9 +32,7 @@ import { yuuyaSecondAttack } from "./yuuya-second-attack";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export function onStateAnimation(
-  props: CustomStateAnimationProps & QueenOfTragedyProps,
-): Animate {
+export function onStateAnimation(props: CustomStateAnimationProps & QueenOfTragedyProps): Animate {
   const conditionalAnimations = [
     tsubasaFinish,
     tsubasaPilotSkill,

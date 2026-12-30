@@ -16,8 +16,7 @@ export function getNPCBattleResult(
   gameEndResult: Readonly<GameEndResult>,
 ): NPCBattleResult {
   const isStageClear =
-    gameEndResult.type === "GameOver" &&
-    gameEndResult.winner === origin.player.playerId;
+    gameEndResult.type === "GameOver" && gameEndResult.winner === origin.player.playerId;
   const isLastStage = origin.stageIndex === origin.stages.length - 1;
 
   let result: NPCBattleResult = "StageMiss";

@@ -23,9 +23,7 @@ export function attack(param: ShinBraverBattle<AttackResult>): Animate {
     .chain(param.attackerSprite.straightPunch())
     .chain(
       all(
-        delay(1000)
-          .chain(param.attackerSprite.punchToStand())
-          .chain(delay(500)),
+        delay(1000).chain(param.attackerSprite.punchToStand()).chain(delay(500)),
         toInitial(param.tdCamera, 100),
         param.defenderTD.damageIndicator.popUp(param.result.damage),
         param.defenderSprite.knockBack(),

@@ -1,4 +1,5 @@
 import type { ConfigProps } from "../props";
+
 import { parseConfig } from "./parse-config";
 
 /**

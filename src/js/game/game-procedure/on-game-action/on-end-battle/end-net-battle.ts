@@ -13,8 +13,7 @@ import { PostNetworkBattleButtons } from "../../../post-battle-buttons";
 export async function endNetBattle(
   props: Readonly<
     GameProps & {
-      inProgress:
-        OfflineLANCasualMatch | PasswordMatchHost | PasswordMatchGuest;
+      inProgress: OfflineLANCasualMatch | PasswordMatchHost | PasswordMatchGuest;
     }
   >,
 ): Promise<InProgress> {

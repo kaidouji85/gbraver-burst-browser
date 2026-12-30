@@ -12,9 +12,7 @@ import { startTitle } from "../../start-title";
  * @returns 処理が完了したら発火するPromise
  */
 const gotoEpisodeSelector = async (
-  props: Readonly<
-    GameProps & { inProgress: Story & { story: PlayingEpisode } }
-  >,
+  props: Readonly<GameProps & { inProgress: Story & { story: PlayingEpisode } }>,
 ) => {
   const selectedEpisodeId = props.inProgress.story.episode.id;
   await Promise.all([

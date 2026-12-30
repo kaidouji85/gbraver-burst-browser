@@ -1,9 +1,5 @@
 import { PushDOM } from "../../../../dom/push-dom";
-import {
-  BACKGROUND,
-  MENU_HIDDEN,
-  RETRY_CONFIRM_DIALOG,
-} from "../dom/class-name";
+import { BACKGROUND, MENU_HIDDEN, RETRY_CONFIRM_DIALOG } from "../dom/class-name";
 import { BattleHamburgerMenuProps } from "../props";
 
 /**
@@ -11,10 +7,7 @@ import { BattleHamburgerMenuProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export function onRetryPush(
-  props: BattleHamburgerMenuProps,
-  action: PushDOM,
-): void {
+export function onRetryPush(props: BattleHamburgerMenuProps, action: PushDOM): void {
   action.event.stopPropagation();
   action.event.preventDefault();
   if (!props.canRetry) {

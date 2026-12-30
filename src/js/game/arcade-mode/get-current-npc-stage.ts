@@ -7,8 +7,6 @@ import { NPCBattleStage } from "./stages/npc-battle-stage";
  * @param origin NPCバトルステート
  * @returns ステージ
  */
-export function getCurrentNPCStage(
-  origin: NPCBattleState,
-): NPCBattleStage | null | undefined {
+export function getCurrentNPCStage(origin: NPCBattleState): NPCBattleStage | null | undefined {
   return origin.stages[origin.stageIndex] ?? null;
 }

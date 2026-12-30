@@ -15,9 +15,7 @@ export function initialize(
   initialSelectedEpisodeID?: EpisodeID,
 ): void {
   const episode = initialSelectedEpisodeID
-    ? props.episodeElements.find(
-        (episode) => episode.id === initialSelectedEpisodeID,
-      )
+    ? props.episodeElements.find((episode) => episode.id === initialSelectedEpisodeID)
     : props.episodeElements.at(0);
   if (!episode) {
     return;

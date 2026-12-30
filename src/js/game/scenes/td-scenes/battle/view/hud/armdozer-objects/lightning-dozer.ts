@@ -45,14 +45,9 @@ export class LightningDozerHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerLightningDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): LightningDozerHUD {
+export function playerLightningDozerHUD(params: HUDLayerObjectCreatorParams): LightningDozerHUD {
   const { player } = params;
-  return new LightningDozerHUD(
-    player.playerId,
-    playerLightningDozerCutIn(params),
-  );
+  return new LightningDozerHUD(player.playerId, playerLightningDozerCutIn(params));
 }
 
 /**
@@ -60,12 +55,7 @@ export function playerLightningDozerHUD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyLightningDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): LightningDozerHUD {
+export function enemyLightningDozerHUD(params: HUDLayerObjectCreatorParams): LightningDozerHUD {
   const { enemy } = params;
-  return new LightningDozerHUD(
-    enemy.playerId,
-    enemyLightningDozerCutIn(params),
-  );
+  return new LightningDozerHUD(enemy.playerId, enemyLightningDozerCutIn(params));
 }

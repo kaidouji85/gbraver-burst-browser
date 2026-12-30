@@ -65,10 +65,7 @@ export async function onForceRetry(options: OnForceRetryOptions) {
   const { inProgress } = props;
   if (inProgress.type === "Story") {
     await forceRetryStoryBattle({ ...props, inProgress });
-  } else if (
-    inProgress.type === "NPCBattle" &&
-    inProgress.npcBattle.type === "PlayingNPCBattle"
-  ) {
+  } else if (inProgress.type === "NPCBattle" && inProgress.npcBattle.type === "PlayingNPCBattle") {
     const { npcBattle } = inProgress;
     await forceRetryNPCBattle({
       ...props,

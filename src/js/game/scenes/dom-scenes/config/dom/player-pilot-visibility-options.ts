@@ -1,9 +1,8 @@
-import {
-  PlayerPilotVisibilities,
-  PlayerPilotVisibility,
-} from "../../../../config/browser-config";
+import Mustache from "mustache";
+
+import { PlayerPilotVisibilities, PlayerPilotVisibility } from "../../../../config/browser-config";
 import { ROOT_CLASS } from "./class-name";
-import template from "./player-pilot-visibility-option.hbs";
+import template from "./player-pilot-visibility-option.mustache?raw";
 
 /** 「visible」のオプション情報 */
 const visible = {
@@ -42,7 +41,7 @@ export const playerPilotVisibilityOptions = (selected: PlayerPilotVisibility) =>
     const checked = v === selected ? "checked" : "";
     const options = getOptions(v);
     const { label, description } = options;
-    return template({
+    return Mustache.render(template, {
       ROOT_CLASS,
       checked,
       label,

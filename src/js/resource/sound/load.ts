@@ -10,10 +10,7 @@ import { SoundConfig, SoundResource } from "./resource";
  * @param config 音設定
  * @returns 読み込み結果
  */
-export function loadSound(
-  resourceRoot: ResourceRoot,
-  config: SoundConfig,
-): Promise<SoundResource> {
+export function loadSound(resourceRoot: ResourceRoot, config: SoundConfig): Promise<SoundResource> {
   return new Promise((resolve, reject) => {
     const sound = new Howl({
       src: [config.path(resourceRoot)],

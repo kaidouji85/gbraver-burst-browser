@@ -21,10 +21,7 @@ import { onToggleTimeScale } from "./on-toggle-time-scale";
  * @param props 戦闘シーンプロパティ
  * @param action アクション
  */
-export function onBattleSceneAction(
-  props: BattleSceneProps,
-  action: BattleSceneAction,
-) {
+export function onBattleSceneAction(props: BattleSceneProps, action: BattleSceneAction) {
   switch (action.type) {
     case "plusBattery":
       return onPlusBattery(props);

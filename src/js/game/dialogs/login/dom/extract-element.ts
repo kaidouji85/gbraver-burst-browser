@@ -5,9 +5,7 @@
  */
 export function extractCloser(root: HTMLElement): HTMLImageElement {
   const closerElement = root.querySelector(`[data-id="closer"]`);
-  return closerElement instanceof HTMLImageElement
-    ? closerElement
-    : document.createElement("img");
+  return closerElement instanceof HTMLImageElement ? closerElement : document.createElement("img");
 }
 
 /**
@@ -16,10 +14,7 @@ export function extractCloser(root: HTMLElement): HTMLImageElement {
  * @returns 取得結果
  */
 export function extractBackGround(root: HTMLElement): HTMLElement {
-  return (
-    root.querySelector(`[data-id="backGround"]`) ??
-    document.createElement("div")
-  );
+  return root.querySelector(`[data-id="backGround"]`) ?? document.createElement("div");
 }
 
 /**

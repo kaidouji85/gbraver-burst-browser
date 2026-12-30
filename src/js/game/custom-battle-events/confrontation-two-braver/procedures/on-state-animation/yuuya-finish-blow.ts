@@ -15,10 +15,7 @@ export const yuuyaFinishBlow: ConditionalAnimation<
       return null;
     }
 
-    const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(
-      props.stateHistory,
-      enemy.playerId,
-    );
+    const hasEnemyDeliveredFinishBlow = hasDeliveredFinishBlow(props.stateHistory, enemy.playerId);
     return props.currentState.effect.name === "BatteryDeclaration" &&
       props.currentState.effect.attacker === enemy.playerId &&
       hasEnemyDeliveredFinishBlow

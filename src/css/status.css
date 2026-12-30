@@ -55,13 +55,10 @@
 
 .status__contents {
   box-sizing: border-box;
-  padding: max(var(--closer-height) / 2, var(--dialog-padding))
-    var(--dialog-padding) var(--dialog-padding) var(--dialog-padding);
+  padding: max(var(--closer-height) / 2, var(--dialog-padding)) var(--dialog-padding)
+    var(--dialog-padding) var(--dialog-padding);
   width: min(
-    calc(
-      100vw - var(--safe-area-right) - var(--safe-area-left) -
-        var(--closer-width)
-    ),
+    calc(100vw - var(--safe-area-right) - var(--safe-area-left) - var(--closer-width)),
     80vw
   );
   height: calc(

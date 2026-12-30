@@ -1,10 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { canBeatDown } from "./can-beat-down";
 import { getMinimumBeatDownBattery } from "./get-minimum-beat-down-battery";
@@ -28,9 +22,7 @@ const ZERO_BATTERY: Command = {
  */
 const getAttackRoutineConditions = (data: SimpleRoutineData) => ({
   pilot: data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND"),
-  isBuffedPower: data.enemy.armdozer.effects.some(
-    (e) => e.type === "CorrectPower",
-  ),
+  isBuffedPower: data.enemy.armdozer.effects.some((e) => e.type === "CorrectPower"),
   minimumBeatDownBattery: getMinimumBeatDownBattery(
     data.enemy,
     data.player,
@@ -78,15 +70,8 @@ const attackRoutine: SimpleRoutine = (data) => {
  */
 const getDefenseRoutineConditions = (data: SimpleRoutineData) => ({
   burst: data.commands.find((v) => v.type === "BURST_COMMAND"),
-  battery1: data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  ),
-  isDefeatedWithBattery1: canBeatDown(
-    data.player,
-    data.player.armdozer.battery,
-    data.enemy,
-    1,
-  ),
+  battery1: data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1),
+  isDefeatedWithBattery1: canBeatDown(data.player, data.player.armdozer.battery, data.enemy, 1),
   optimalDefenseBattery: getOptimalDefenseBattery(data.enemy),
   minimumSurviveBattery: getMinimumSurvivableBattery(
     data.enemy,
@@ -94,8 +79,7 @@ const getDefenseRoutineConditions = (data: SimpleRoutineData) => ({
     data.player.armdozer.battery,
   ),
   allBattery: data.commands.find(
-    (v) =>
-      v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
+    (v) => v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
   ),
   hasReflect: data.enemy.armdozer.effects.some((e) => e.type === "TryReflect"),
 });
@@ -121,10 +105,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
   } else if (hasReflect && !isDefeatedWithBattery1 && battery1) {
     selectedCommand = battery1;
   } else if (optimalDefenseBattery.isExist && minimumSurviveBattery.isExist) {
-    const battery = Math.max(
-      optimalDefenseBattery.value,
-      minimumSurviveBattery.value,
-    );
+    const battery = Math.max(optimalDefenseBattery.value, minimumSurviveBattery.value);
     selectedCommand = { type: "BATTERY_COMMAND", battery };
   } else if (minimumSurviveBattery.isExist) {
     const battery = minimumSurviveBattery.value;
@@ -142,8 +123,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function veryHardLightningDozer(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.LIGHTNING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.LIGHTNING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.GAI) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

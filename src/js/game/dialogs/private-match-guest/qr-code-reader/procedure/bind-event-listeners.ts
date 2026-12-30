@@ -10,9 +10,7 @@ import { onGameLoop } from "./on-game-loop";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: PrivateMatchQRCodeReaderProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: PrivateMatchQRCodeReaderProps): Unsubscribable[] {
   return [
     props.gameLoop.subscribe(() => {
       onGameLoop(props);

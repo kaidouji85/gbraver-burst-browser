@@ -2,12 +2,13 @@ import * as TWEEN from "@tweenjs/tween.js";
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
+import type { GameObjectAction } from "../action/game-object-action";
+import type { IlluminationModel } from "./model/illumination-model";
+
 import { Animate } from "../../../animation/animate";
 import { Update } from "../../game-loop/update";
-import type { GameObjectAction } from "../action/game-object-action";
 import { color } from "./animation/color";
 import { intensity } from "./animation/intensity";
-import type { IlluminationModel } from "./model/illumination-model";
 import { createInitialValue } from "./model/initial-value";
 import { IlluminationView } from "./view/illumination-view";
 

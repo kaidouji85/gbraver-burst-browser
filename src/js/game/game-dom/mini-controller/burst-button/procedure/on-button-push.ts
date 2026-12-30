@@ -6,10 +6,7 @@ import { BurstButtonProps } from "../props";
  * @param props コンポネントプロパティ
  * @param action アクション
  */
-export function onButtonPush(
-  props: Readonly<BurstButtonProps>,
-  action: Readonly<PushDOM>,
-): void {
+export function onButtonPush(props: Readonly<BurstButtonProps>, action: Readonly<PushDOM>): void {
   const { push } = props;
   const { event } = action;
   event.preventDefault();

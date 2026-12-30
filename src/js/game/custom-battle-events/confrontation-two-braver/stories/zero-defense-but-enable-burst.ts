@@ -15,9 +15,7 @@ export async function zeroDefenseButEnableBurst(
   activeLeftMessageWindowWithFace(props, "Yuuya");
   await scrollLeftMessages(props, [
     ["ユウヤ", `「0防御${wbr}だと`],
-    [
-      `何故${wbr}バーストを${wbr}使わない${wbr} 俺を${wbr}バカに${wbr}しているのか${wbr} シンヤ」`,
-    ],
+    [`何故${wbr}バーストを${wbr}使わない${wbr} 俺を${wbr}バカに${wbr}しているのか${wbr} シンヤ」`],
   ]);
   invisibleAllMessageWindows(props);
 }

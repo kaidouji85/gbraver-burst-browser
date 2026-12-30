@@ -22,8 +22,7 @@ export const pilotSkillTutorial02: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_PILOT_SKILL_02,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.GAI) ?? Pilots[0],
   },
   npc: pilotSkillTutorialNPC(),

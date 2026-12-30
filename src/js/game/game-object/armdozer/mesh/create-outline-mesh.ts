@@ -45,9 +45,7 @@ type CreateOutlineMeshOptions = ResourcesContainer & {
  * @param options オプション
  * @returns 生成結果
  */
-export function createOutlineMesh(
-  options: CreateOutlineMeshOptions,
-): ArmdozerAnimation {
+export function createOutlineMesh(options: CreateOutlineMeshOptions): ArmdozerAnimation {
   const { resources, textureId, maxAnimation, offset } = options;
   const { texture } = findTextureOrThrow(resources, textureId);
   const ret = new HorizontalAnimationMesh({
@@ -59,11 +57,7 @@ export function createOutlineMesh(
     blending: THREE.AdditiveBlending,
     shader: outlineShader,
   });
-  ret.color(
-    options.color.r / 255,
-    options.color.g / 255,
-    options.color.b / 255,
-  );
+  ret.color(options.color.r / 255, options.color.g / 255, options.color.b / 255);
   const object = ret.getObject3D();
   object.position.x = offset.x ?? 0;
   object.position.y = offset.y ?? 0;

@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { EnemyYuuyaView } from "./view/enemy-yuuya-view";
 import { PlayerYuuyaView } from "./view/player-yuuya-view";
 import { YuuyaCutIn } from "./yuuya";

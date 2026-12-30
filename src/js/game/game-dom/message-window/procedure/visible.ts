@@ -7,11 +7,6 @@ import { MessageWindowProps } from "../props";
  * @param props コンポネントプロパティ
  * @param isVisible trueで表示する
  */
-export function visible(
-  props: Readonly<MessageWindowProps>,
-  isVisible: boolean,
-): void {
-  props.root.className = isVisible
-    ? toRootClass(props.type)
-    : ROOT_CLASS_INVISIBLE;
+export function visible(props: Readonly<MessageWindowProps>, isVisible: boolean): void {
+  props.root.className = isVisible ? toRootClass(props.type) : ROOT_CLASS_INVISIBLE;
 }

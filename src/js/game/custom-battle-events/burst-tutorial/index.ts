@@ -1,4 +1,3 @@
-import { Animate } from "../../../animation/animate";
 import type {
   BatteryCommandSelectedEventProps,
   BurstSelectedEventProps,
@@ -8,6 +7,8 @@ import type {
   LastStateEventProps,
   PilotSkillSelectedEventProps,
 } from "../../scenes/td-scenes/battle/custom-battle-event";
+
+import { Animate } from "../../../animation/animate";
 import { EmptyCustomBattleEvent } from "../empty-custom-battle-event";
 import { afterLastState } from "./procedures/after-last-state";
 import { afterStateAnimation } from "./procedures/after-state-animation";
@@ -70,9 +71,7 @@ class BurstTutorial extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onBurstCommandSelected({
       ...props,
       ...this.#eventProps,
@@ -82,9 +81,7 @@ class BurstTutorial extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onPilotSkillCommandSelected({
       ...props,
       ...this.#eventProps,

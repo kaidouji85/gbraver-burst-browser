@@ -1,10 +1,4 @@
-import {
-  Armdozer,
-  Armdozers,
-  Command,
-  Pilot,
-  Pilots,
-} from "gbraver-burst-core";
+import { Armdozer, Armdozers, Command, Pilot, Pilots } from "gbraver-burst-core";
 
 import type { NPC } from "../../src/js/game/npc/npc";
 

@@ -1,7 +1,4 @@
-import {
-  NEXT_MESSAGE_ICON_CLASS,
-  NEXT_MESSAGE_ICON_CLASS_INVISIBLE,
-} from "../dom/class-name";
+import { NEXT_MESSAGE_ICON_CLASS, NEXT_MESSAGE_ICON_CLASS_INVISIBLE } from "../dom/class-name";
 import { MessageWindowProps } from "../props";
 
 /**

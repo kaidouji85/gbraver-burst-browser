@@ -1,10 +1,4 @@
-import {
-  ArmdozerId,
-  GameEnd,
-  GameState,
-  PilotId,
-  PlayerId,
-} from "gbraver-burst-core";
+import { ArmdozerId, GameEnd, GameState, PilotId, PlayerId } from "gbraver-burst-core";
 import { Observable, Subject } from "rxjs";
 
 import { PushWindow } from "../../../../dom/window/push-window";

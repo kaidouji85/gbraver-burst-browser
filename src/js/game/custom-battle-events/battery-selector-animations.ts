@@ -8,11 +8,8 @@ import { updatePredicatedDamage } from "../scenes/td-scenes/battle/procedure/pre
  * @param props カスタムバトルイベントプロパティ
  * @returns アニメーションが完了したら発火するPromise
  */
-export const batterySelectorPlus = (
-  props: CustomBattleEventProps,
-): Promise<void> => {
-  const nextPlayerBattery =
-    props.view.hud.gameObjects.batterySelector.getBattery() + 1;
+export const batterySelectorPlus = (props: CustomBattleEventProps): Promise<void> => {
+  const nextPlayerBattery = props.view.hud.gameObjects.batterySelector.getBattery() + 1;
   updatePredicatedDamage(props, nextPlayerBattery);
   const signal = props.abort.getAbortController().signal;
   return props.view.hud.gameObjects.batterySelector.batteryPlus({ signal });
@@ -24,11 +21,8 @@ export const batterySelectorPlus = (
  * @param props カスタムバトルイベントプロパティ
  * @returns アニメーションが完了したら発火するPromise
  */
-export const batterySelectorMinus = (
-  props: CustomBattleEventProps,
-): Promise<void> => {
-  const nextPlayerBattery =
-    props.view.hud.gameObjects.batterySelector.getBattery() - 1;
+export const batterySelectorMinus = (props: CustomBattleEventProps): Promise<void> => {
+  const nextPlayerBattery = props.view.hud.gameObjects.batterySelector.getBattery() - 1;
   updatePredicatedDamage(props, nextPlayerBattery);
   const signal = props.abort.getAbortController().signal;
   return props.view.hud.gameObjects.batterySelector.batteryMinus({ signal });
@@ -49,8 +43,8 @@ export const batterySelectorPushBatteryAdjustButtonsSilently = (
 ): Promise<void> => {
   updatePredicatedDamage(props, value);
   const signal = props.abort.getAbortController().signal;
-  return props.view.hud.gameObjects.batterySelector.pushBatteryAdjustButtonsSilently(
-    value,
-    { ...options, signal },
-  );
+  return props.view.hud.gameObjects.batterySelector.pushBatteryAdjustButtonsSilently(value, {
+    ...options,
+    signal,
+  });
 };

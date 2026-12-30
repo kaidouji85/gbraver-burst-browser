@@ -18,15 +18,10 @@ const OUTLINE_SIZE = MESH_SIZE + 50;
  * @param options オプション
  * @returns 生成結果
  */
-export const neoLandozerAttackIcon = (
-  resources: Resources,
-): BatterySelectorIcon => {
+export const neoLandozerAttackIcon = (resources: Resources): BatterySelectorIcon => {
   const group = new THREE.Group();
 
-  const texture = findTextureOrThrow(
-    resources,
-    TEXTURE_IDS.NEO_LANDOZER_HM_ATTACK,
-  ).texture;
+  const texture = findTextureOrThrow(resources, TEXTURE_IDS.NEO_LANDOZER_HM_ATTACK).texture;
   const mesh = new HorizontalAnimationMesh({
     texture,
     maxAnimation: 4,

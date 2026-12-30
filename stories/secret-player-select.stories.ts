@@ -18,13 +18,7 @@ export const scene = domStub((params) => {
       ArmdozerIds.LIGHTNING_DOZER,
       ArmdozerIds.GENESIS_BRAVER,
     ],
-    pilotIds: [
-      PilotIds.SHINYA,
-      PilotIds.TSUBASA,
-      PilotIds.GAI,
-      PilotIds.RAITO,
-      PilotIds.YUUYA,
-    ],
+    pilotIds: [PilotIds.SHINYA, PilotIds.TSUBASA, PilotIds.GAI, PilotIds.RAITO, PilotIds.YUUYA],
   });
   scene.notifyOK().subscribe((selection) => {
     console.log("ok", selection);

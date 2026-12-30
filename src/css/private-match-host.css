@@ -29,8 +29,8 @@
   position: absolute;
   z-index: var(--zindex-dialog);
   box-sizing: border-box;
-  padding: max(var(--dialog-padding), calc(var(--closer-height) / 2))
-    var(--dialog-padding) var(--dialog-padding) var(--dialog-padding);
+  padding: max(var(--dialog-padding), calc(var(--closer-height) / 2)) var(--dialog-padding)
+    var(--dialog-padding) var(--dialog-padding);
   font-size: calc(var(--responsive-font-size) * 1);
 }
 

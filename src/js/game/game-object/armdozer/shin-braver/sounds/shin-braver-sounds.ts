@@ -17,13 +17,9 @@ type CreatorParams = ResourcesContainer;
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createShinBraverSounds(
-  params: CreatorParams,
-): ShinBraverSounds {
+export function createShinBraverSounds(params: CreatorParams): ShinBraverSounds {
   const { resources } = params;
   return {
-    motor:
-      resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ??
-      createEmptySoundResource(),
+    motor: resources.sounds.find((v) => v.id === SOUND_IDS.MOTOR) ?? createEmptySoundResource(),
   };
 }

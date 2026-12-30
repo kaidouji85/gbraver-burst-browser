@@ -4,9 +4,7 @@
  * @returns ダイアログのHTML要素（存在しない場合は空のdiv要素）
  */
 export const extractDialog = (root: HTMLElement): HTMLElement => {
-  return (
-    root.querySelector(`[data-id="dialog"]`) ?? document.createElement("div")
-  );
+  return root.querySelector(`[data-id="dialog"]`) ?? document.createElement("div");
 };
 
 /**
@@ -15,10 +13,7 @@ export const extractDialog = (root: HTMLElement): HTMLElement => {
  * @returns アームドーザピッカーのHTML要素（存在しない場合は空のdiv要素）
  */
 export const extractArmdozerPicker = (root: HTMLElement): HTMLElement => {
-  return (
-    root.querySelector(`[data-id="armdozer-picker"]`) ??
-    document.createElement("div")
-  );
+  return root.querySelector(`[data-id="armdozer-picker"]`) ?? document.createElement("div");
 };
 
 /**
@@ -27,10 +22,7 @@ export const extractArmdozerPicker = (root: HTMLElement): HTMLElement => {
  * @returns パイロットピッカーのHTML要素（存在しない場合は空のdiv要素）
  */
 export const extractPilotPicker = (root: HTMLElement): HTMLElement => {
-  return (
-    root.querySelector(`[data-id="pilot-picker"]`) ??
-    document.createElement("div")
-  );
+  return root.querySelector(`[data-id="pilot-picker"]`) ?? document.createElement("div");
 };
 
 /**
@@ -39,9 +31,7 @@ export const extractPilotPicker = (root: HTMLElement): HTMLElement => {
  * @returns 閉じるボタンのHTML要素（存在しない場合は空のdiv要素）
  */
 export const extractCloseButton = (root: HTMLElement): HTMLElement => {
-  return (
-    root.querySelector(`[data-id="close"]`) ?? document.createElement("div")
-  );
+  return root.querySelector(`[data-id="close"]`) ?? document.createElement("div");
 };
 
 /**
@@ -50,7 +40,5 @@ export const extractCloseButton = (root: HTMLElement): HTMLElement => {
  * @returns 決定ボタンのHTML要素（存在しない場合は空のdiv要素）
  */
 export const extractConfirmButton = (root: HTMLElement): HTMLElement => {
-  return (
-    root.querySelector(`[data-id="confirm"]`) ?? document.createElement("div")
-  );
+  return root.querySelector(`[data-id="confirm"]`) ?? document.createElement("div");
 };

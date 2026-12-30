@@ -50,8 +50,7 @@ const story = (options: {
     const { armdozerId, pilotId, fn } = options;
     const isEnemy = options.isEnemy ?? false;
     const isPilotHidden = options.isPilotHidden ?? false;
-    const armdozer =
-      Armdozers.find((a) => a.id === armdozerId) ?? EMPTY_ARMDOZER;
+    const armdozer = Armdozers.find((a) => a.id === armdozerId) ?? EMPTY_ARMDOZER;
     const pilot = Pilots.find((p) => p.id === pilotId) ?? EMPTY_PILOT;
     const origin = createPlayerState({
       playerId: "test-player",

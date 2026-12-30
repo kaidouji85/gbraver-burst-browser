@@ -26,9 +26,7 @@ export class PilotIcon {
 
     this.#root = document.createElement("img");
     this.#waitImageLoaded = waitElementLoaded(this.#root);
-    this.#root.src =
-      resources.paths.find((p) => p.id === getPilotIconPathId(pilotId))?.path ??
-      "";
+    this.#root.src = resources.paths.find((p) => p.id === getPilotIconPathId(pilotId))?.path ?? "";
     this.#root.className = PILOT_ICON;
   }
 

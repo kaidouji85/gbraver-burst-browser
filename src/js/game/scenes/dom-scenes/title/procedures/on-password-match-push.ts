@@ -7,10 +7,7 @@ import { TitleProps } from "../props";
  * @param props プロパティ
  * @param action アクション
  */
-export const onPasswordMatchPush = (
-  props: Readonly<TitleProps>,
-  action: Readonly<PushDOM>,
-) => {
+export const onPasswordMatchPush = (props: Readonly<TitleProps>, action: Readonly<PushDOM>) => {
   props.exclusive.execute(async () => {
     action.event.preventDefault();
     props.se.play(props.pushButton);

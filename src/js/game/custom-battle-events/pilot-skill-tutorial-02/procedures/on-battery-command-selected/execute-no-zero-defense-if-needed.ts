@@ -17,11 +17,7 @@ export async function executeNoZeroDefenseIfNeeded(
   }
 
   const isEnemyTurn = lastState.activePlayerId !== props.playerId;
-  if (
-    props.battery.battery <= 0 &&
-    isEnemyTurn &&
-    0 < player.armdozer.battery
-  ) {
+  if (props.battery.battery <= 0 && isEnemyTurn && 0 < player.armdozer.battery) {
     batterySelectorPushBatteryAdjustButtonsSilently(props, 1);
     await noZeroDefense(props);
     return true;

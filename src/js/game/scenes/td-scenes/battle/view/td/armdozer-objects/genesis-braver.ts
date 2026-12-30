@@ -43,9 +43,7 @@ export class GenesisBraverTD implements TDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerGenesisBraverTD(
-  params: TDLayerObjectCreatorParams,
-): GenesisBraverTD {
+export function playerGenesisBraverTD(params: TDLayerObjectCreatorParams): GenesisBraverTD {
   const { player } = params;
   return new GenesisBraverTD(player.playerId, PlayerGenesisBraver(params));
 }
@@ -55,9 +53,7 @@ export function playerGenesisBraverTD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyGenesisBraverTD(
-  params: TDLayerObjectCreatorParams,
-): GenesisBraverTD {
+export function enemyGenesisBraverTD(params: TDLayerObjectCreatorParams): GenesisBraverTD {
   const { enemy } = params;
   return new GenesisBraverTD(enemy.playerId, EnemyGenesisBraver(params));
 }

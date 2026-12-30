@@ -11,12 +11,10 @@ export const yuuyaBurstWhenGaiActivatedSkill: ConditionalAnimation<
   let result: Animate | null = null;
   const { currentState, update, playerId, enemyId } = props;
   const hasGaiActivatedSkill = update.some(
-    (s) =>
-      s.effect.name === "PilotSkillEffect" && s.effect.invokerId === enemyId,
+    (s) => s.effect.name === "PilotSkillEffect" && s.effect.invokerId === enemyId,
   );
   const isYuuyaBurst =
-    currentState.effect.name === "BurstEffect" &&
-    currentState.effect.burstPlayer === playerId;
+    currentState.effect.name === "BurstEffect" && currentState.effect.burstPlayer === playerId;
   if (hasGaiActivatedSkill && isYuuyaBurst) {
     result = yuuyaBurstShoutWhenGaiActivatedSkill(props);
   }

@@ -18,15 +18,10 @@ const OUTLINE_SIZE = MESH_SIZE + 35;
  * @param options オプション
  * @returns 生成結果
  */
-export const wingDozerDefenseIcon = (
-  resources: Resources,
-): BatterySelectorIcon => {
+export const wingDozerDefenseIcon = (resources: Resources): BatterySelectorIcon => {
   const group = new THREE.Group();
 
-  const texture = findTextureOrThrow(
-    resources,
-    TEXTURE_IDS.WING_DOZER_GUARD,
-  ).texture;
+  const texture = findTextureOrThrow(resources, TEXTURE_IDS.WING_DOZER_GUARD).texture;
   const mesh = new HorizontalAnimationMesh({
     texture,
     maxAnimation: 4,

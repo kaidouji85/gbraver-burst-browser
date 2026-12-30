@@ -20,17 +20,9 @@ export const yuuyaBattleWhenGuard: ConditionalAnimation<
       s.effect.result.name === "Guard",
   );
 
-  if (
-    hasPlayerGuard &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (hasPlayerGuard && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     result = yuuyaBattleShoutWhenGuard(props);
-  } else if (
-    hasPlayerGuard &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (hasPlayerGuard && effect.name === "Battle" && effect.attacker === playerId) {
     result = empty();
   }
 

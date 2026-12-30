@@ -12,15 +12,10 @@ import { QueenOfTragedyProps } from "../props";
  * ユウヤの勝利
  * @param props イベントプロパティ
  */
-export async function yuuyaVictory(
-  props: CustomBattleEventProps & QueenOfTragedyProps,
-) {
+export async function yuuyaVictory(props: CustomBattleEventProps & QueenOfTragedyProps) {
   activeRightMessageWindowWithFace(props, "Yuuya");
   await scrollRightMessages(props, [
-    [
-      "ユウヤ",
-      `「お前の${wbr}動きは${wbr}合理的で${wbr}まったく${wbr}隙が${wbr}ない`,
-    ],
+    ["ユウヤ", `「お前の${wbr}動きは${wbr}合理的で${wbr}まったく${wbr}隙が${wbr}ない`],
     [`美しい${wbr}とすら${wbr}言える${wbr}レベルだ`],
     [`ゆえに${wbr}次の${wbr}行動が${wbr}簡単に${wbr}予測できる」`],
   ]);

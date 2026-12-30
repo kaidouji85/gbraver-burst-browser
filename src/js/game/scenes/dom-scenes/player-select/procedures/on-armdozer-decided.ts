@@ -8,15 +8,10 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @param armdozerId 決定したアームドーザID
  */
-export function onArmdozerDecided(
-  props: PlayerSelectProps,
-  armdozerId: ArmdozerId,
-): void {
+export function onArmdozerDecided(props: PlayerSelectProps, armdozerId: ArmdozerId): void {
   props.armdozerId = armdozerId;
   const dedicatedPilotId = getDedicatedPilot(props.armdozerId);
-  props.pilotId = props.pilotIds.includes(dedicatedPilotId)
-    ? dedicatedPilotId
-    : PilotIds.SHINYA;
+  props.pilotId = props.pilotIds.includes(dedicatedPilotId) ? dedicatedPilotId : PilotIds.SHINYA;
   props.pilotBustShot.switch(props.pilotId);
   props.pilotSelector.show(props.pilotId);
   props.armdozerSelector.hidden();

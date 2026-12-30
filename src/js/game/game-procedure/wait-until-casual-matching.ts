@@ -21,10 +21,7 @@ export async function waitUntilCasualMatching(
 ): Promise<BattleSDK> {
   try {
     switchMatchingDialog(props, new MatchingDialog(props));
-    return await props.networkContext.sdk.startCasualMatch(
-      action.armdozerId,
-      action.pilotId,
-    );
+    return await props.networkContext.sdk.startCasualMatch(action.armdozerId, action.pilotId);
   } catch (e) {
     if (isAbortError(e)) {
       throw e;

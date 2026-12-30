@@ -20,17 +20,14 @@ export type CreateStageTitleParams = ResourcesContainer & {
  * StageTitlePropsを生成する
  * @param params 生成パラメータ
  */
-export function createStageTitleProps(
-  params: CreateStageTitleParams,
-): StageTitleProps {
+export function createStageTitleProps(params: CreateStageTitleParams): StageTitleProps {
   const root = document.createElement("div");
   root.className = BLOCK;
   root.innerHTML = rootInnerHTML(params.level);
 
   const armdozerIconPathID = getArmdozerIconPathId(params.armdozerId);
   const armdozerIcon = extractArmdozerIcon(root);
-  armdozerIcon.src =
-    params.resources.paths.find((v) => v.id === armdozerIconPathID)?.path ?? "";
+  armdozerIcon.src = params.resources.paths.find((v) => v.id === armdozerIconPathID)?.path ?? "";
 
   return {
     root,

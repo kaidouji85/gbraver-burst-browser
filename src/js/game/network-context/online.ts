@@ -59,12 +59,7 @@ export async function createOnlineContext(options: {
   canBeta: boolean;
 }): Promise<Online> {
   initializeBrowserSDK(options);
-  const {
-    webSocketAPIURL,
-    wsSignalUrl,
-    anonymousBackendApiURL,
-    coturnDomainName,
-  } = options;
+  const { webSocketAPIURL, wsSignalUrl, anonymousBackendApiURL, coturnDomainName } = options;
   const sdk = await createBrowserSDK(webSocketAPIURL);
   const localAuthTokenManager = createAuthTokenManager(anonymousBackendApiURL);
   const localHostSDK = createHostAnonymousSDK({

@@ -14,10 +14,7 @@ export const yuuyaFinish: ConditionalAnimation<
 
   const { stateHistory, currentState, playerId } = props;
   const { effect } = currentState;
-  const hasPlayerDeliveredFinishBlow = hasDeliveredFinishBlow(
-    stateHistory,
-    playerId,
-  );
+  const hasPlayerDeliveredFinishBlow = hasDeliveredFinishBlow(stateHistory, playerId);
 
   if (
     hasPlayerDeliveredFinishBlow &&

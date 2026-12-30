@@ -25,10 +25,7 @@ import { straightPunch } from "./animation/straight-punch";
 import { upright } from "./animation/upright";
 import { uprightToStand } from "./animation/upright-to-stand";
 import { bindEventListeners } from "./procedure/bind-event-listeners";
-import {
-  createGenesisBraverProps,
-  PropsCreatorParams,
-} from "./props/create-genesis-braver-props";
+import { createGenesisBraverProps, PropsCreatorParams } from "./props/create-genesis-braver-props";
 import { GenesisBraverProps } from "./props/genesis-braver-props";
 
 /** コンストラクタのパラメータ */
@@ -38,10 +35,7 @@ type GenesisBraverParams = PropsCreatorParams & {
 };
 
 /** ジェネシスブレイバースプライト */
-export class GenesisBraver
-  extends EmptyArmdozerSprite
-  implements ArmdozerSprite
-{
+export class GenesisBraver extends EmptyArmdozerSprite implements ArmdozerSprite {
   /** @override */
   downImpactDelay = 200;
 

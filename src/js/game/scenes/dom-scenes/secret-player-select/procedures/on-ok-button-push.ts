@@ -8,10 +8,7 @@ import { createPlayerSelection } from "./create-player-selection";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export async function onOKButtonPush(
-  props: SecretPlayerSelectProps,
-  action: PushDOM,
-) {
+export async function onOKButtonPush(props: SecretPlayerSelectProps, action: PushDOM) {
   action.event.preventDefault();
   action.event.stopPropagation();
   const playerSelection = createPlayerSelection(props);

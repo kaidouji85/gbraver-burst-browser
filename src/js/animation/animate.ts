@@ -78,12 +78,7 @@ export class Animate {
    */
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
-  constructor(
-    start: GBTween<any>,
-    end: GBTween<any>,
-    tweens: GBTween<any>[],
-    time: number,
-  ) {
+  constructor(start: GBTween<any>, end: GBTween<any>, tweens: GBTween<any>[], time: number) {
     /* eslint-enable */
     this._start = start;
     this._end = end;

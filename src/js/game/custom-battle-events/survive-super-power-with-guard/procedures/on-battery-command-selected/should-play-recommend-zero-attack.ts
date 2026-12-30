@@ -7,15 +7,10 @@ import { SurviveSuperPowerWithGuardProps } from "../../props";
  * @returns 判定結果、trueで再生
  */
 export function shouldPlayRecommendZeroAttack(
-  props: Readonly<
-    BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps
-  >,
+  props: Readonly<BatteryCommandSelectedEventProps & SurviveSuperPowerWithGuardProps>,
 ): boolean {
   const { mainTurnCount, isRetry, state, battery } = props;
   return (
-    isRetry &&
-    mainTurnCount === 1 &&
-    !state.isRecommendZeroAttackComplete &&
-    0 < battery.battery
+    isRetry && mainTurnCount === 1 && !state.isRecommendZeroAttackComplete && 0 < battery.battery
   );
 }

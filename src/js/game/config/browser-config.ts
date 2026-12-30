@@ -22,8 +22,7 @@ export type ImageResolution = (typeof ImageResolutions)[number];
 export const BattleAnimationTimeScales = [1, 0.5, 0.25] as const;
 
 /** 戦闘アニメタイムスケール */
-export type BattleAnimationTimeScale =
-  (typeof BattleAnimationTimeScales)[number];
+export type BattleAnimationTimeScale = (typeof BattleAnimationTimeScales)[number];
 
 /** 有効なプレイヤーパイロット表示設定 */
 export const PlayerPilotVisibilities = ["visible", "hidden"] as const;
@@ -38,9 +37,7 @@ export const BattleWindowFontSizes = ["small", "normal", "large"] as const;
 export type BattleWindowFontSize = (typeof BattleWindowFontSizes)[number];
 
 /** 有効な音量 */
-export const SoundVolumes = [
-  0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1,
-] as const;
+export const SoundVolumes = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] as const;
 
 /** 音量 */
 export type SoundVolume = (typeof SoundVolumes)[number];

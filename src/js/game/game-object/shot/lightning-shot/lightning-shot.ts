@@ -12,8 +12,7 @@ import {
 import { LightningShotProps } from "./props/lightning-shot-props";
 
 /** 電撃ショットオプション */
-type LightningShotOptions = lightningShotPropsOptions &
-  GameObjectActionContainer;
+type LightningShotOptions = lightningShotPropsOptions & GameObjectActionContainer;
 
 /** 電撃ショット */
 export class LightningShot {

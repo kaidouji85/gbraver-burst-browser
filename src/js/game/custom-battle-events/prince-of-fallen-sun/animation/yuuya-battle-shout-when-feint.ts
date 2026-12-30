@@ -8,9 +8,7 @@ import { playerPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const yuuyaBattleShoutWhenFeint = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const yuuyaBattleShoutWhenFeint = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
     playerPilotOnlyShout(props, "Yuuya", `今のは${wbr}フェイントだ`);
   });

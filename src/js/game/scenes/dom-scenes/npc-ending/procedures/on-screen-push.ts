@@ -6,10 +6,7 @@ import { NPCEndingProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onScreenPush(
-  props: NPCEndingProps,
-  action: Readonly<PushDOM>,
-): void {
+export function onScreenPush(props: NPCEndingProps, action: Readonly<PushDOM>): void {
   if (!props.canOperation) {
     return;
   }

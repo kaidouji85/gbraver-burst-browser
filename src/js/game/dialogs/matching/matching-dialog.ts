@@ -1,16 +1,17 @@
 import { Observable, Subject, Unsubscribable } from "rxjs";
 
+import type { Resources, ResourcesContainer } from "../../../resource";
+import type { DOMDialog } from "../dialog";
+
 import { pop } from "../../../dom/pop";
 import { domPushStream, PushDOM } from "../../../dom/push-dom";
 import { Exclusive } from "../../../event/exclusive/exclusive";
-import type { Resources, ResourcesContainer } from "../../../resource";
 import { PathIds } from "../../../resource/path/ids";
 import { createEmptySoundResource } from "../../../resource/sound/empty-sound-resource";
 import { SOUND_IDS } from "../../../resource/sound/ids";
 import { SoundResource } from "../../../resource/sound/resource";
 import { SEPlayer, SEPlayerContainer } from "../../../sounds/se/se-player";
 import { domUuid } from "../../../uuid/dom-uuid";
-import type { DOMDialog } from "../dialog";
 
 /** ルート要素のcssクラス名 */
 const ROOT_CLASS = "matching";
@@ -28,8 +29,7 @@ type DataIDs = {
  * @returns innerHTML
  */
 function rootInnerHTML(ids: DataIDs, resources: Resources): string {
-  const closerPath =
-    resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((v) => v.id === PathIds.CLOSER)?.path ?? "";
   return `
     <div class="${ROOT_CLASS}__dialog">
       <img class="${ROOT_CLASS}__closer" alt="閉じる" src="${closerPath}" data-id="${ids.closer}">
@@ -53,9 +53,7 @@ type Elements = {
 function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const closerElement = root.querySelector(`[data-id="${ids.closer}"]`);
   const closer =
-    closerElement instanceof HTMLImageElement
-      ? closerElement
-      : document.createElement("img");
+    closerElement instanceof HTMLImageElement ? closerElement : document.createElement("img");
   return {
     closer,
   };
@@ -97,8 +95,7 @@ export class MatchingDialog implements DOMDialog {
     const elements = extractElements(this.#root, ids);
     this.#closer = elements.closer;
     this.#changeValue =
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource();
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
     this.#se = se;
     this.#exclusive = new Exclusive();
     this.#matchingCanceled = new Subject();

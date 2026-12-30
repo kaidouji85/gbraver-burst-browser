@@ -12,9 +12,7 @@ import { onPushOutsideOfDialog } from "./on-push-outside-of-dialog";
  * @param props ダイアログのプロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: DeleteAccountConsentDialogProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: DeleteAccountConsentDialogProps): Unsubscribable[] {
   return [
     domPushStream(props.backGround).subscribe((action) => {
       onPushOutsideOfDialog(props, action);

@@ -5,8 +5,6 @@ import { SurviveSuperPowerWithGuardState } from "../../state";
  * @param state ステート
  * @returns 生存イベントを再生すべきならtrue
  */
-export function shouldPlaySurviveEvent(
-  state: SurviveSuperPowerWithGuardState,
-): boolean {
+export function shouldPlaySurviveEvent(state: SurviveSuperPowerWithGuardState): boolean {
   return state.isUseBattleSimulatorComplete && !state.isSurviveCheckComplete;
 }

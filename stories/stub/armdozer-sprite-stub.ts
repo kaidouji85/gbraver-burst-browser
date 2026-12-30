@@ -1,4 +1,4 @@
-import { StoryFn } from "@storybook/react";
+import { StoryFn } from "@storybook/react-vite";
 import { Observable } from "rxjs";
 
 import { GameObjectAction } from "../../src/js/game/game-object/action/game-object-action";

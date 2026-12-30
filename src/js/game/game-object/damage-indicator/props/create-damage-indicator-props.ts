@@ -13,9 +13,7 @@ export type PropsCreatorParams = {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createDamageIndicatorProps(
-  params: PropsCreatorParams,
-): DamageIndicatorProps {
+export function createDamageIndicatorProps(params: PropsCreatorParams): DamageIndicatorProps {
   const { view } = params;
   return {
     model: createInitialValue(),

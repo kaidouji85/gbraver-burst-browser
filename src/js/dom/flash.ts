@@ -6,10 +6,7 @@ import { waitFinishAnimation } from "./wait-finish-animation";
  * @param maxOpacity 最大不透明度
  * @returns アニメーション
  */
-export async function flash(
-  element: Readonly<HTMLElement>,
-  maxOpacity = 0.3,
-): Promise<void> {
+export async function flash(element: Readonly<HTMLElement>, maxOpacity = 0.3): Promise<void> {
   const animation = element.animate(
     [
       {

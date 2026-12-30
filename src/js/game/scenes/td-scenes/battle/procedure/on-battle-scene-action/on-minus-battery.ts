@@ -7,8 +7,7 @@ import { updatePredicatedDamage } from "../predicated-damage";
  */
 export const onMinusBattery = (props: BattleSceneProps): void => {
   props.exclusive.execute(async () => {
-    const nextPlayerBattery =
-      props.view.hud.gameObjects.batterySelector.getBattery() - 1;
+    const nextPlayerBattery = props.view.hud.gameObjects.batterySelector.getBattery() - 1;
     props.view.hud.gameObjects.batterySelector.batteryMinus();
     updatePredicatedDamage(props, nextPlayerBattery);
   });

@@ -11,9 +11,7 @@ import { selfInitiatedBurst } from "../../stories/self-initiated-burst";
 export async function executeSelfInitiatedBurstIfNeeded(
   props: Readonly<LastStateEventProps & ZeroDefenseTutorialProps>,
 ): Promise<ZeroDefenseTutorialState> {
-  const hasBurst = props.update.some(
-    (state) => state.effect.name === "BurstEffect",
-  );
+  const hasBurst = props.update.some((state) => state.effect.name === "BurstEffect");
   if (hasBurst && !props.eventState.isExplainedBurstAtZeroBattery) {
     await selfInitiatedBurst(props);
     return props.eventState;

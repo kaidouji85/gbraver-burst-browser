@@ -25,8 +25,7 @@ export const burstTutorial: Episode = {
   imageCutPathId: PathIds.IMAGE_CUT_BURST,
   player: {
     playerId: playerUuid(),
-    armdozer:
-      Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
+    armdozer: Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
     pilot: Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0],
   },
   npc: burstTutorialNPC(),

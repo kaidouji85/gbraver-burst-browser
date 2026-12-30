@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成したContinuousAttackProps
  */
-export function createContinuousAttackProps(
-  params: PropsCreatorParams,
-): ContinuousAttackProps {
+export function createContinuousAttackProps(params: PropsCreatorParams): ContinuousAttackProps {
   const { resources } = params;
   return {
     ...params,

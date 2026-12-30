@@ -4,10 +4,7 @@ import { all } from "../../../../../animation/all";
 import { Animate } from "../../../../../animation/animate";
 import { onStart } from "../../../../../animation/on-start";
 import { tween } from "../../../../../animation/tween";
-import {
-  ShockWaveLineModel,
-  ShockWaveRingModel,
-} from "../model/shock-wave-model";
+import { ShockWaveLineModel, ShockWaveRingModel } from "../model/shock-wave-model";
 import { ShockWaveAnimationProps } from "./animation-props";
 
 /** アニメーション再生時間 */
@@ -25,9 +22,7 @@ function lineAnimation(model: ShockWaveLineModel): Animate {
     model.distance = 8;
   }).chain(
     tween(model, (t) =>
-      t
-        .to({ opacity: 0, scale: model.toScale }, DURATION)
-        .easing(Easing.Quadratic.Out),
+      t.to({ opacity: 0, scale: model.toScale }, DURATION).easing(Easing.Quadratic.Out),
     ),
   );
 }
@@ -43,9 +38,7 @@ function ringAnimation(model: ShockWaveRingModel): Animate {
     model.opacity = 1;
     model.scale = 0;
   }).chain(
-    tween(model, (t) =>
-      t.to({ opacity: 0, scale: 1 }, DURATION).easing(Easing.Quadratic.Out),
-    ),
+    tween(model, (t) => t.to({ opacity: 0, scale: 1 }, DURATION).easing(Easing.Quadratic.Out)),
   );
 }
 

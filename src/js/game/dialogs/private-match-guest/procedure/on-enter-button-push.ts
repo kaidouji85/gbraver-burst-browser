@@ -7,10 +7,7 @@ import { startPrivateMatch } from "./start-private-match";
  * @param props ダイアログプロパティ
  * @param action アクション
  */
-export function onEnterButtonPush(
-  props: PrivateMatchGuestDialogProps,
-  action: PushDOM,
-): void {
+export function onEnterButtonPush(props: PrivateMatchGuestDialogProps, action: PushDOM): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

@@ -16,17 +16,9 @@ export const tsubasaFourthAttack: ConditionalAnimation<
   const { effect } = props.currentState;
   const battleCount = getPlayerBattleCount(stateHistory, enemyId);
 
-  if (
-    battleCount === 4 &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === enemyId
-  ) {
+  if (battleCount === 4 && effect.name === "BatteryDeclaration" && effect.attacker === enemyId) {
     result = tsubasaFourthAttackShout1(props);
-  } else if (
-    battleCount === 4 &&
-    effect.name === "Battle" &&
-    effect.attacker === enemyId
-  ) {
+  } else if (battleCount === 4 && effect.name === "Battle" && effect.attacker === enemyId) {
     result = tsubasaFourthAttackShout2(props);
   }
 

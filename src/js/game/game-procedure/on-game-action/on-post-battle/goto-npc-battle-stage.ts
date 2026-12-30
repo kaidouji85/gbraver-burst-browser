@@ -12,9 +12,7 @@ import { startNPCBattleStage } from "../../start-npc-battle-stage";
  * @returns 処理が完了したら発火するPromise
  */
 export async function gotoNPCBattleStage(
-  props: Readonly<
-    GameProps & { inProgress: NPCBattle & { npcBattle: PlayingNPCBattle } }
-  >,
+  props: Readonly<GameProps & { inProgress: NPCBattle & { npcBattle: PlayingNPCBattle } }>,
 ): Promise<void> {
   const state: NPCBattleState = props.inProgress.npcBattle.state;
   const stage = getCurrentNPCStage(state) ?? DefaultStage;

@@ -2,10 +2,7 @@ import {
   BatteryCommandSelectedEventProps,
   CommandCanceled,
 } from "../../../scenes/td-scenes/battle/custom-battle-event";
-import {
-  unattentionBurstButton,
-  unattentionPilotButton,
-} from "../../attention";
+import { unattentionBurstButton, unattentionPilotButton } from "../../attention";
 import { batterySelectorPushBatteryAdjustButtonsSilently } from "../../battery-selector-animations";
 import { focusInBurstButton, focusInPilotButton } from "../../focus";
 import { refreshConversation } from "../../invisible-all-message-windows";

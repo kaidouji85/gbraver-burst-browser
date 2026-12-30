@@ -8,18 +8,12 @@ import { HUDPlayerProps } from "../props";
  * @param props プロパティ
  * @returns 通知ストリーム
  */
-export function notifyBattleAction(
-  props: HUDPlayerProps,
-): Observable<BattleSceneAction> {
+export function notifyBattleAction(props: HUDPlayerProps): Observable<BattleSceneAction> {
   const { predicatedDamage, statusIcon, playerId } = props;
   return merge(
     predicatedDamage
       .notifyPush()
-      .pipe(
-        map(() => ({ type: "battleSimulatorStartByIcon", playerId }) as const),
-      ),
-    statusIcon
-      .notifyPushed()
-      .pipe(map(() => ({ type: "statusOpeningByIcon", playerId }) as const)),
+      .pipe(map(() => ({ type: "battleSimulatorStartByIcon", playerId }) as const)),
+    statusIcon.notifyPushed().pipe(map(() => ({ type: "statusOpeningByIcon", playerId }) as const)),
   );
 }

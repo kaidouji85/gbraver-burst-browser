@@ -16,11 +16,7 @@ export default {
  * @param cutIn カットイン
  */
 function cutInAnimation(cutIn: NeoLandozerCutIn): Animate {
-  return cutIn
-    .show()
-    .chain(delay(2000))
-    .chain(cutIn.hidden())
-    .chain(delay(2000));
+  return cutIn.show().chain(delay(2000)).chain(cutIn.hidden()).chain(delay(2000));
 }
 
 /** ネオランドーザ カットイン プレイヤー側 */

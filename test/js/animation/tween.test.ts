@@ -6,8 +6,6 @@ test("シンプルなTweenの再生時間が正しくセットされている", 
 });
 
 test("チェインした場合でも、正しい再生時間がセットされている", () => {
-  const v = tween({}, (t) => t.to({}, 500)).chain(
-    tween({}, (t) => t.to({}, 500)),
-  );
+  const v = tween({}, (t) => t.to({}, 500)).chain(tween({}, (t) => t.to({}, 500)));
   expect(v.time).toBe(1000);
 });

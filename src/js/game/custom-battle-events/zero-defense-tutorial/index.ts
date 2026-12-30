@@ -16,10 +16,7 @@ import { onBatteryCommandSelected } from "./procedures/on-battery-command-select
 import { onBurstCommandSelected } from "./procedures/on-burst-command-selected";
 import { onPilotSkillCommandSelected } from "./procedures/on-pilot-skill-command-selected";
 import { onStateAnimation } from "./procedures/on-state-animation";
-import {
-  createZeroDefenseTutorialProps,
-  ZeroDefenseTutorialProps,
-} from "./props";
+import { createZeroDefenseTutorialProps, ZeroDefenseTutorialProps } from "./props";
 
 /** ゼロ防御チュートリアル */
 class ZeroDefenseTutorialEvent extends EmptyCustomBattleEvent {
@@ -73,9 +70,7 @@ class ZeroDefenseTutorialEvent extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onBurstCommandSelected(
-    props: BurstSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onBurstCommandSelected(props: BurstSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onBurstCommandSelected({
       ...props,
       ...this.#eventProps,
@@ -85,9 +80,7 @@ class ZeroDefenseTutorialEvent extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onPilotSkillCommandSelected(
-    props: PilotSkillSelectedEventProps,
-  ): Promise<CommandCanceled> {
+  async onPilotSkillCommandSelected(props: PilotSkillSelectedEventProps): Promise<CommandCanceled> {
     const { eventState, cancel } = await onPilotSkillCommandSelected({
       ...props,
       ...this.#eventProps,

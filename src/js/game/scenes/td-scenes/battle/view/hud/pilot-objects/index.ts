@@ -1,8 +1,9 @@
 import { PilotIds } from "gbraver-burst-core";
 
+import type { HUDPilotObjects } from "./hud-pilot-objects";
+
 import { HUDLayerObjectCreatorParams } from "../creator-params";
 import { enemyGaiHUD, playerGaiHUD } from "./gai";
-import type { HUDPilotObjects } from "./hud-pilot-objects";
 import { enemyRaitoHUD, playerRaitoHUD } from "./raito";
 import { enemyShinyaHUD, playerShinyaHUD } from "./shinya";
 import { enemyTsubasaHUD, playerTsubasaHUD } from "./tsubasa";
@@ -13,9 +14,7 @@ import { enemyYuuyaHUD, playerYuuyaHUD } from "./yuuya";
  * @param params 生成パラメータ
  * @returns HUDパイロット
  */
-export function playerHUDPilotObjects(
-  params: HUDLayerObjectCreatorParams,
-): HUDPilotObjects {
+export function playerHUDPilotObjects(params: HUDLayerObjectCreatorParams): HUDPilotObjects {
   const { player } = params;
   switch (player.pilot.id) {
     case PilotIds.SHINYA:
@@ -38,9 +37,7 @@ export function playerHUDPilotObjects(
  * @param params 生成パラメータ
  * @returns HUDパイロット
  */
-export function enemyHUDPilotObjects(
-  params: HUDLayerObjectCreatorParams,
-): HUDPilotObjects {
+export function enemyHUDPilotObjects(params: HUDLayerObjectCreatorParams): HUDPilotObjects {
   const { enemy } = params;
   switch (enemy.pilot.id) {
     case PilotIds.SHINYA:

@@ -12,8 +12,7 @@ export const extractCloser = (root: HTMLElement): HTMLElement =>
  * @returns 抽出結果
  */
 export const extractMatchingFailed = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="matching-failed"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="matching-failed"]`) ?? document.createElement("div");
 
 /**
  * ルームID入力フォームを抽出する
@@ -45,8 +44,7 @@ export const extractRoomIDForm = (root: HTMLElement): HTMLFormElement => {
  * @returns 抽出結果
  */
 export const extractEnterButton = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="enter-button"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="enter-button"]`) ?? document.createElement("div");
 
 /**
  * QRコードリーダーのダミーを抽出する
@@ -54,20 +52,15 @@ export const extractEnterButton = (root: HTMLElement): HTMLElement =>
  * @returns 抽出結果
  */
 export const extractDummyQRCodeReader = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="dummy-qr-code-reader"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="dummy-qr-code-reader"]`) ?? document.createElement("div");
 
 /**
  * ダミーQRコードリーダーボタンを抽出する
  * @param root ルート要素
  * @returns 抽出結果
  */
-export const extractStartQRCodeReader = (
-  root: HTMLElement,
-): HTMLButtonElement => {
-  const extractedStartQRCodeReader = root.querySelector(
-    `[data-id="start-qr-code-reader"]`,
-  );
+export const extractStartQRCodeReader = (root: HTMLElement): HTMLButtonElement => {
+  const extractedStartQRCodeReader = root.querySelector(`[data-id="start-qr-code-reader"]`);
   return extractedStartQRCodeReader instanceof HTMLButtonElement
     ? extractedStartQRCodeReader
     : document.createElement("button");

@@ -10,10 +10,7 @@ import {
   invisibleAllMessageWindows,
   refreshConversation,
 } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -29,10 +26,7 @@ export const introduction = async (props: CustomBattleEventProps) => {
   const playAnimation = createAnimationPlay(props);
   activeLeftMessageWindowWithFace(props, "Raito");
   await scrollLeftMessages(props, [
-    [
-      "ライト",
-      `「さすがは${wbr}大田高校${wbr} 一瞬で${wbr}勝負が${wbr}ついて${wbr}しもたな`,
-    ],
+    ["ライト", `「さすがは${wbr}大田高校${wbr} 一瞬で${wbr}勝負が${wbr}ついて${wbr}しもたな`],
     [
       `どや${wbr} まだ道路の${wbr}占有時間も${wbr}残っとるし${wbr} ワイと${wbr}もう一戦${wbr}やらへんか」`,
     ],

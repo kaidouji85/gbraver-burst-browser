@@ -33,9 +33,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createArmdozerSelectorProps(
-  params: PropsCreatorParams,
-): ArmdozerSelectorProps {
+export function createArmdozerSelectorProps(params: PropsCreatorParams): ArmdozerSelectorProps {
   const { resources, armdozerIds, initialArmdozerId } = params;
   const root = document.createElement("div");
   root.className = BLOCK;
@@ -46,9 +44,7 @@ export function createArmdozerSelectorProps(
   const dummyStatus = extractDummyStatus(root);
   replaceDOM(dummyStatus, armdozerStatus.getRootHTMLElement());
 
-  const armdozerIcons = armdozerIds.map(
-    (id) => new ArmdozerIcon(resources, id),
-  );
+  const armdozerIcons = armdozerIds.map((id) => new ArmdozerIcon(resources, id));
   const icons = extractIcons(root);
   armdozerIcons.forEach((icon) => {
     icon.selected(icon.armdozerId === initialArmdozerId);
@@ -64,11 +60,9 @@ export function createArmdozerSelectorProps(
     okButton: extractOkButton(root),
     prevButton: extractPrevButton(root),
     changeValueSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
     decideSound:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
     change: new Subject(),
     decide: new Subject(),
     prev: new Subject(),

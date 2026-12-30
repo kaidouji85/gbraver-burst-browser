@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params パラメータ
  * @returns 生成結果
  */
-export function createDamageHalvedProps(
-  params: PropsCreatorParams,
-): DamageHalvedProps {
+export function createDamageHalvedProps(params: PropsCreatorParams): DamageHalvedProps {
   const { resources } = params;
   return {
     ...params,

@@ -19,13 +19,9 @@ export function granDozerAttack(param: GranDozerBattle<BattleResult>): Animate {
   switch (result.name) {
     case "NormalHit":
     case "CriticalHit":
-      return param.isDeath
-        ? down({ ...param, result })
-        : attack({ ...param, result });
+      return param.isDeath ? down({ ...param, result }) : attack({ ...param, result });
     case "Guard":
-      return param.isDeath
-        ? down({ ...param, result })
-        : guard({ ...param, result });
+      return param.isDeath ? down({ ...param, result }) : guard({ ...param, result });
     case "Miss":
       return miss({ ...param, result });
     case "Feint":

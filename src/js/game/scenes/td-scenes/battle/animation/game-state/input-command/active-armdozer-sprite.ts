@@ -14,8 +14,6 @@ export function activeArmdozerSprite(
   tdArmdozers: TDArmdozerObjects[],
   activePlayerId: PlayerId,
 ): Animate {
-  const activeTDArmdozer = tdArmdozers.find(
-    (v) => v.playerId === activePlayerId,
-  );
+  const activeTDArmdozer = tdArmdozers.find((v) => v.playerId === activePlayerId);
   return activeTDArmdozer ? activeTDArmdozer.sprite().startActive() : empty();
 }

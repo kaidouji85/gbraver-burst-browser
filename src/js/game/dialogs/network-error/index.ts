@@ -1,9 +1,10 @@
 import { Observable, Unsubscribable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
-import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import type { PostNetworkError } from "../../post-network-error";
 import type { DOMDialog } from "../dialog";
+
+import { SEPlayerContainer } from "../../../sounds/se/se-player";
 import { bindEventListeners } from "./procedure/bind-event-listeners";
 import {
   createNetworkErrorDialogProps,

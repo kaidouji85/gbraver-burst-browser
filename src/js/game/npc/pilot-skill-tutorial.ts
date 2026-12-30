@@ -1,13 +1,8 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import type { NPC } from "./npc";
 import type { SimpleRoutine } from "./simple-npc";
+
 import { SimpleNPC } from "./simple-npc";
 
 /** 0バッテリー */
@@ -24,8 +19,7 @@ const attackRoutine: SimpleRoutine = (data) => {
   const burst = data.commands.find((v) => v.type === "BURST_COMMAND");
   const pilot = data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND");
   const maxBattery = data.commands.find(
-    (v) =>
-      v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
+    (v) => v.type === "BATTERY_COMMAND" && v.battery === data.enemy.armdozer.battery,
   );
 
   if (!burst && pilot) {
@@ -41,9 +35,7 @@ const attackRoutine: SimpleRoutine = (data) => {
  */
 const defenseRoutine: SimpleRoutine = (data) => {
   const burst = data.commands.find((v) => v.type === "BURST_COMMAND");
-  const battery1 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const battery1 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   return burst ?? battery1 ?? ZERO_BATTERY;
 };
 
@@ -52,8 +44,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function pilotSkillTutorialNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.TSUBASA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

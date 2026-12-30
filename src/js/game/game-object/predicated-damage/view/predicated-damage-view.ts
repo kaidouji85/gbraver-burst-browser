@@ -51,8 +51,7 @@ const PEDESTAL_HEIGHT = 150;
 const PEDESTAL_WIDTH = PEDESTAL_HEIGHT * 3;
 
 /** コンストラクタのパラメータ */
-export type PredicatedDamageViewConstructParams = ResourcesContainer &
-  GameObjectActionContainer;
+export type PredicatedDamageViewConstructParams = ResourcesContainer & GameObjectActionContainer;
 
 /** ダメージ予想 ビュー */
 export class PredicatedDamageView {
@@ -157,8 +156,7 @@ export class PredicatedDamageView {
       mesh.opacity(0);
       mesh.getObject3D().position.x =
         model.battleSimulatorIconPosition === "left"
-          ? (-i + values.length + 1) * NUMBER_MESH_INTERVAL +
-            NUMBER_TO_ICON_MARGIN
+          ? (-i + values.length + 1) * NUMBER_MESH_INTERVAL + NUMBER_TO_ICON_MARGIN
           : (-i - 1) * NUMBER_MESH_INTERVAL - NUMBER_TO_ICON_MARGIN;
     });
 
@@ -180,30 +178,21 @@ export class PredicatedDamageView {
 
     const pedestalCenterOffset = PEDESTAL_WIDTH / 2;
     this.#pedestal.getObject3D().position.x =
-      model.battleSimulatorIconPosition === "left"
-        ? pedestalCenterOffset
-        : -pedestalCenterOffset;
+      model.battleSimulatorIconPosition === "left" ? pedestalCenterOffset : -pedestalCenterOffset;
     // ワールドz座標が-0.1になるように調整
     this.#pedestal.getObject3D().position.z = -this.#group.position.z - 0.1;
-    this.#pedestal.getObject3D().scale.x =
-      model.battleSimulatorIconPosition === "left" ? -1 : 1;
+    this.#pedestal.getObject3D().scale.x = model.battleSimulatorIconPosition === "left" ? -1 : 1;
     this.#pedestal.opacity(opacity);
 
     this.#battleSimulatorIcon.getObject3D().position.x = 0;
-    this.#battleSimulatorIcon.getObject3D().position.y =
-      BATTLE_SIMULATOR_ICON_Y;
+    this.#battleSimulatorIcon.getObject3D().position.y = BATTLE_SIMULATOR_ICON_Y;
     this.#battleSimulatorIcon
       .getObject3D()
-      .scale.set(
-        model.battleSimulatorIconScale,
-        model.battleSimulatorIconScale,
-        1,
-      );
+      .scale.set(model.battleSimulatorIconScale, model.battleSimulatorIconScale, 1);
     this.#battleSimulatorIcon.opacity(opacity);
 
     this.#battleSimulatorIconPushDetector.getObject3D().position.x = 0;
-    this.#battleSimulatorIconPushDetector.getObject3D().position.y =
-      BATTLE_SIMULATOR_ICON_Y;
+    this.#battleSimulatorIconPushDetector.getObject3D().position.y = BATTLE_SIMULATOR_ICON_Y;
   }
 
   /**

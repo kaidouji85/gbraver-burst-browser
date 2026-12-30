@@ -38,13 +38,7 @@ const popUp = (batteryEnhancement: BatteryEnhancement) => {
 };
 
 /** プレイヤー バッテリー増強インジケータ ポップアップ */
-export const playerPopUp = batteryEnhancementStory(
-  playerBatteryEnhancement,
-  popUp,
-);
+export const playerPopUp = batteryEnhancementStory(playerBatteryEnhancement, popUp);
 
 /** 敵 バッテリー増強インジケータ ポップアップ */
-export const enemyPopUP = batteryEnhancementStory(
-  enemyBatteryEnhancement,
-  popUp,
-);
+export const enemyPopUP = batteryEnhancementStory(enemyBatteryEnhancement, popUp);

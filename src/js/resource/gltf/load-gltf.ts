@@ -16,10 +16,7 @@ const loader = new GLTFLoader();
  * @param config 設定
  * @returns glTFリソース
  */
-export function loadGlTF(
-  resourceRoot: ResourceRoot,
-  config: GlTFConfig,
-): Promise<GlTFResource> {
+export function loadGlTF(resourceRoot: ResourceRoot, config: GlTFConfig): Promise<GlTFResource> {
   return new Promise((resolve, reject) => {
     const fullPath = `${resourceRoot.get()}/${config.path}`;
 

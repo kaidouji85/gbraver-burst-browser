@@ -2,12 +2,13 @@ import * as TWEEN from "@tweenjs/tween.js";
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
+import type { GameObjectAction } from "../action/game-object-action";
+import type { SkyBrightnessModel } from "./model/sky-brightness-model";
+
 import { Animate } from "../../../animation/animate";
 import { Update } from "../../game-loop/update";
-import type { GameObjectAction } from "../action/game-object-action";
 import { brightness } from "./animation/brightness";
 import { createInitialValue } from "./model/initial-value";
-import type { SkyBrightnessModel } from "./model/sky-brightness-model";
 import { SkyBrightnessView } from "./view/sky-brightness-view";
 
 /** 空の明るさ */

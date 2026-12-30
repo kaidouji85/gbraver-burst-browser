@@ -1,9 +1,10 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../../animation/animate";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { ArmdozerSprite } from "../armdozer-sprite";
+
+import { Animate } from "../../../../animation/animate";
 import { EmptyArmdozerSprite } from "../empty-armdozer-sprite";
 import { armHammer } from "./animation/arm-hammer";
 import { avoid } from "./animation/avoid";
@@ -38,10 +39,7 @@ type LightningDozerParams = PropsCreatorParams & {
 };
 
 /** ライトニングドーザ */
-export class LightningDozer
-  extends EmptyArmdozerSprite
-  implements ArmdozerSprite
-{
+export class LightningDozer extends EmptyArmdozerSprite implements ArmdozerSprite {
   /** @override */
   downImpactDelay = 200;
 

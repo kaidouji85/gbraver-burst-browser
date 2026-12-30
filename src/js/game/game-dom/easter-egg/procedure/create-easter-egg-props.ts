@@ -8,16 +8,13 @@ import { rootInnerHTML } from "../dom/root-inner-html";
 import { EasterEggProps } from "../props";
 
 /** プロパティ生成オプション */
-export type CreateEasterEggPropsOptions = ResourcesContainer &
-  SEPlayerContainer;
+export type CreateEasterEggPropsOptions = ResourcesContainer & SEPlayerContainer;
 
 /**
  * EasterEggPropsを生成する
  * @returns 生成されたEasterEggProps
  */
-export const createEasterEggProps = (
-  options: CreateEasterEggPropsOptions,
-): EasterEggProps => {
+export const createEasterEggProps = (options: CreateEasterEggPropsOptions): EasterEggProps => {
   const { se, resources } = options;
 
   const root = document.createElement("div");
@@ -25,8 +22,7 @@ export const createEasterEggProps = (
   root.innerHTML = rootInnerHTML();
 
   const sound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.EASTER_EGG) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.EASTER_EGG) ?? createEmptySoundResource();
 
   const content = extractContent(root);
   return {

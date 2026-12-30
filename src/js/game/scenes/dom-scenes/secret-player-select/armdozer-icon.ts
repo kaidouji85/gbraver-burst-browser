@@ -28,8 +28,7 @@ export class ArmdozerIcon {
     this.#waitImageLoaded = waitElementLoaded(this.#root);
     this.#root.className = ARMDOZER_ICON;
     this.#root.src =
-      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))
-        ?.path ?? "";
+      resources.paths.find((p) => p.id === getArmdozerIconPathId(armdozerId))?.path ?? "";
   }
 
   /**

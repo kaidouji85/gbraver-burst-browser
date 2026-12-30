@@ -16,9 +16,7 @@ export type StatusIconPropsCreatorOptions = ResourcesContainer &
  * @param options プロパティ生成オプション
  * @returns ステータスアイコンのプロパティ
  */
-export function createStatusIconProps(
-  options: StatusIconPropsCreatorOptions,
-): StatusIconProps {
+export function createStatusIconProps(options: StatusIconPropsCreatorOptions): StatusIconProps {
   const model = createInitialModel();
   const view = new StatusIconView(options);
   const sounds = createStatusIconSounds(options.resources);

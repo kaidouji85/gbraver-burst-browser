@@ -37,9 +37,7 @@ export class GranDozerHUD implements HUDArmdozerObjects {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerGranDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function playerGranDozerHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { player } = params;
   return new GranDozerHUD(player.playerId, playerGranDozerCutIn(params));
 }
@@ -49,9 +47,7 @@ export function playerGranDozerHUD(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyGranDozerHUD(
-  params: HUDLayerObjectCreatorParams,
-): HUDArmdozerObjects {
+export function enemyGranDozerHUD(params: HUDLayerObjectCreatorParams): HUDArmdozerObjects {
   const { enemy } = params;
   return new GranDozerHUD(enemy.playerId, enemyGranDozerCutIn(params));
 }

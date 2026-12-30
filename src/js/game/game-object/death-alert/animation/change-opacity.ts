@@ -9,8 +9,5 @@ import { DeathAlertModel } from "../model/death-alert-model";
  * @param duration アニメーション時間
  * @returns アニメーション
  */
-export const changeOpacity = (
-  model: DeathAlertModel,
-  opacity: number,
-  duration: number,
-): Animate => tween(model, (t) => t.to({ opacity }, duration));
+export const changeOpacity = (model: DeathAlertModel, opacity: number, duration: number): Animate =>
+  tween(model, (t) => t.to({ opacity }, duration));

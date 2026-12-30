@@ -1,4 +1,5 @@
 import type { Resources } from "../../../../resource";
+
 import { PlayerHpBar } from "./player-hp-bar";
 
 /** 敵のHPバー */

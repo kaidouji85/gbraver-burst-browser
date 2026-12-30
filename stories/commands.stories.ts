@@ -28,9 +28,5 @@ export const commands = hudGameObjectStory((params) => {
     burstButton.open(true),
     pilotButton.open(true),
   ).play();
-  return [
-    batterySelector.getObject3D(),
-    burstButton.getObject3D(),
-    pilotButton.getObject3D(),
-  ];
+  return [batterySelector.getObject3D(), burstButton.getObject3D(), pilotButton.getObject3D()];
 });

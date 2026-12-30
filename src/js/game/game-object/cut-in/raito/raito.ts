@@ -1,15 +1,13 @@
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../../animation/animate";
 import type { PreRender } from "../../../game-loop/pre-render";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { Animate } from "../../../../animation/animate";
 import { hidden } from "./animation/hidden";
 import { show } from "./animation/show";
-import {
-  createRaitoCutInProps,
-  PropsCreatorParams,
-} from "./props/create-raito-cutin-props";
+import { createRaitoCutInProps, PropsCreatorParams } from "./props/create-raito-cutin-props";
 import { RaitoCutInProps } from "./props/raito-cutin-props";
 
 /** コンストラクタのパラメータ */

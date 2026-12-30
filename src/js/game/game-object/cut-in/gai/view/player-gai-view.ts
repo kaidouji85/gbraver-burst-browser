@@ -54,11 +54,8 @@ export class PlayerGaiView implements GaiView {
    * @param preRender プリレンダー情報
    */
   engage(model: GaiModel, preRender: PreRender): void {
-    const scale =
-      hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
-    const x =
-      preRender.rendererDOM.clientWidth / 2 +
-      (model.position.x - PADDING_RIGHT) * scale;
+    const scale = hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
+    const x = preRender.rendererDOM.clientWidth / 2 + (model.position.x - PADDING_RIGHT) * scale;
     this.#mesh.getObject3D().scale.set(scale, scale, scale);
     this.#mesh.getObject3D().position.set(x, 0, HUD_CUT_IN_Z);
     this.#mesh.opacity(model.opacity);

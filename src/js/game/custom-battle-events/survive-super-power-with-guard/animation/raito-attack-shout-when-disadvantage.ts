@@ -8,13 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const raitoAttackShoutWhenDisadvantage = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const raitoAttackShoutWhenDisadvantage = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
-    enemyPilotOnlyShout(
-      props,
-      "Raito",
-      `さすがツバサ 全国2位は${wbr}伊達やない`,
-    );
+    enemyPilotOnlyShout(props, "Raito", `さすがツバサ 全国2位は${wbr}伊達やない`);
   });

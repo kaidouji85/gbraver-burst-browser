@@ -45,9 +45,7 @@ export function createSecretPlayerSelectProps(
 
   const { resources, armdozerIds, pilotIds } = params;
   const armdozerIconContainer = extractArmdozerIconContainer(root);
-  const armdozerIcons = armdozerIds.map(
-    (armdozerId) => new ArmdozerIcon(resources, armdozerId),
-  );
+  const armdozerIcons = armdozerIds.map((armdozerId) => new ArmdozerIcon(resources, armdozerId));
   armdozerIcons.forEach((icon) => {
     armdozerIconContainer.appendChild(icon.getRootHTMLElement());
   });
@@ -77,11 +75,9 @@ export function createSecretPlayerSelectProps(
     pilotSelection: { type: "PilotUnselected" },
 
     pushButtonSound:
-      resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
     changeValueSound:
-      resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
 
     ok: new Subject(),
     prev: new Subject(),

@@ -7,10 +7,7 @@ import { MessageWindowProps } from "../props";
  * @param props コンポネントプロパティ
  * @param values メッセージ
  */
-export function messages(
-  props: Readonly<MessageWindowProps>,
-  values: string[],
-): void {
+export function messages(props: Readonly<MessageWindowProps>, values: string[]): void {
   const createParagraph = (message: string) => {
     const div = document.createElement("div");
     div.className = `${ROOT_CLASS}__paragraph`;
@@ -20,8 +17,7 @@ export function messages(
 
   props.messages.innerHTML = "";
   const paragraphs = values.map((message) => createParagraph(message));
-  const lastParagraph: HTMLElement | null | undefined =
-    paragraphs[paragraphs.length - 1];
+  const lastParagraph: HTMLElement | null | undefined = paragraphs[paragraphs.length - 1];
 
   if (!lastParagraph) {
     return;

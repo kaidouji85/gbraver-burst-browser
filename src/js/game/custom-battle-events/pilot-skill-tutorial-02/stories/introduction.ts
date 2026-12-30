@@ -7,10 +7,7 @@ import {
   activeRightMessageWindowWithFace,
 } from "../../active-message-window";
 import { refreshConversation } from "../../invisible-all-message-windows";
-import {
-  enemyPilotShoutInInnerHTML,
-  playerPilotShoutInInnerHTML,
-} from "../../pilot-shout";
+import { enemyPilotShoutInInnerHTML, playerPilotShoutInInnerHTML } from "../../pilot-shout";
 import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
 import { synchronizedBow } from "../../synchronized-bow";
 import { synchronizedUpright } from "../../synchronized-upright";
@@ -26,27 +23,20 @@ export async function introduction(props: Readonly<CustomBattleEventProps>) {
   const playAnimation = createAnimationPlay(props);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
-    [
-      "シンヤ",
-      `「ガイ${wbr} 練習を${wbr}手伝って${wbr}くれて ありがとう${wbr}ッス」`,
-    ],
+    ["シンヤ", `「ガイ${wbr} 練習を${wbr}手伝って${wbr}くれて ありがとう${wbr}ッス」`],
   ]);
   await refreshConversation(props);
   activeRightMessageWindowWithFace(props, "Gai");
   await scrollRightMessages(props, [
     ["ガイ", `「勘違い${wbr}するなよ${wbr} シンヤ`],
-    [
-      `俺は${wbr}シンブレイバーと${wbr}ウィングドーザの${wbr}情報が${wbr}欲しい${wbr}だけだ」`,
-    ],
+    [`俺は${wbr}シンブレイバーと${wbr}ウィングドーザの${wbr}情報が${wbr}欲しい${wbr}だけだ」`],
   ]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「それでは${wbr}ガイ君${wbr} 練習を${wbr}はじめようか`],
     [`私は${wbr}先程と${wbr}全く同じ${wbr}戦術で${wbr}戦うが`],
-    [
-      `君の${wbr}スキルなら${wbr}勝利を${wbr}掴む${wbr}ことが${wbr}できるだろう」`,
-    ],
+    [`君の${wbr}スキルなら${wbr}勝利を${wbr}掴む${wbr}ことが${wbr}できるだろう」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   await refreshConversation(props);

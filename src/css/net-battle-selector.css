@@ -38,10 +38,7 @@
   left: 50vw;
   left: 50dvw;
   width: min(
-    calc(
-      100vw - var(--safe-area-right) - var(--safe-area-left) -
-        var(--closer-width)
-    ),
+    calc(100vw - var(--safe-area-right) - var(--safe-area-left) - var(--closer-width)),
     90vw
   );
   transform: translate(-50%, -50%);
@@ -52,8 +49,8 @@
   border-radius: var(--dialog-border-radius);
   z-index: var(--zindex-dialog);
   box-sizing: border-box;
-  padding: max(var(--dialog-padding), calc(var(--closer-height) / 2))
-    var(--dialog-padding) var(--dialog-padding) var(--dialog-padding);
+  padding: max(var(--dialog-padding), calc(var(--closer-height) / 2)) var(--dialog-padding)
+    var(--dialog-padding) var(--dialog-padding);
   display: grid;
   grid-template:
     "casual-match private-match-host" 1fr
@@ -98,8 +95,7 @@
 .net-battle-selector__private-match-guest {
   min-height: calc(var(--responsive-font-size) * 1);
   border-radius: var(--button-border-radius);
-  padding: calc(var(--responsive-font-size) * 1)
-    calc(var(--responsive-font-size) * 2);
+  padding: calc(var(--responsive-font-size) * 1) calc(var(--responsive-font-size) * 2);
   text-align: left;
 }
 

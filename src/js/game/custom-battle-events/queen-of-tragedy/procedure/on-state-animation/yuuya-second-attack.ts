@@ -13,17 +13,9 @@ export const yuuyaSecondAttack: ConditionalAnimation<
   const { effect } = currentState;
   const battleCount = getPlayerBattleCount(stateHistory, playerId);
 
-  if (
-    battleCount === 2 &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (battleCount === 2 && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     return yuuyaSecondAttackShout(props);
-  } else if (
-    battleCount === 2 &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (battleCount === 2 && effect.name === "Battle" && effect.attacker === playerId) {
     return empty();
   }
 

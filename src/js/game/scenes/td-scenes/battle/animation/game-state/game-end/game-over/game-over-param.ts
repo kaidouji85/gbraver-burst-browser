@@ -40,12 +40,8 @@ export function toGameOverParam(
   props: StateAnimationProps,
   gameOver: GameOver,
 ): GameOverParam | null {
-  const winnerTdArmdozer = props.view.td.armdozers.find(
-    (v) => v.playerId === gameOver.winner,
-  );
-  const winnerHUD = props.view.hud.players.find(
-    (v) => v.playerId === gameOver.winner,
-  );
+  const winnerTdArmdozer = props.view.td.armdozers.find((v) => v.playerId === gameOver.winner);
+  const winnerHUD = props.view.hud.players.find((v) => v.playerId === gameOver.winner);
   if (winnerTdArmdozer == null || winnerHUD == null) {
     return null;
   }

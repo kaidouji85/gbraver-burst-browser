@@ -107,8 +107,7 @@ export function createConfigProps(params: PropsCreatorParams): ConfigProps {
 
     root,
     playerSelectorType: extractPlayerSelectorTypeSelector(root),
-    battleAnimationTimeScaleSelector:
-      extractBattleAnimationTimeScaleSelector(root),
+    battleAnimationTimeScaleSelector: extractBattleAnimationTimeScaleSelector(root),
     webGLPixelRatioSelector: extractWebGLPixelRatioSelector(root),
     imageResolutionSelector: extractImageResolutionSelector(root),
     bgmVolumeSelector: extractBgmVolumeSelector(root),
@@ -119,18 +118,15 @@ export function createConfigProps(params: PropsCreatorParams): ConfigProps {
     seVolumeSelector: extractSeVolumeSelector(root),
     seVolumeValue: extractSeVolumeValue(root),
     prevButton: extractPrev(root),
-    performanceStatsVisibilitySelector:
-      extractPerformanceStatsVisibilitySelector(root),
+    performanceStatsVisibilitySelector: extractPerformanceStatsVisibilitySelector(root),
     configChangeButton: extractConfigChange(root),
 
     dialog,
 
     pushButton:
-      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource(),
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
 
     bgm,
     se,

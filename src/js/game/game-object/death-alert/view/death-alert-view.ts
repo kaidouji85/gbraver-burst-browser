@@ -159,10 +159,7 @@ export class DeathAlertView {
    */
   constructor(options: ResourcesContainer) {
     const { resources } = options;
-    const texture = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.DEATH_ALERT_VIGNETTE,
-    );
+    const texture = findTextureOrThrow(resources, TEXTURE_IDS.DEATH_ALERT_VIGNETTE);
     this.#group = new THREE.Group();
     this.#meshes = [
       { mesh: createMesh(texture), transformCreator: top },
@@ -199,10 +196,7 @@ export class DeathAlertView {
    * @param preRender プリレンダー情報
    */
   engage(model: DeathAlertModel, preRender: PreRender): void {
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     this.#meshes.forEach(({ mesh, transformCreator }) => {
       mesh.scale.x = devicePerScale;
       mesh.scale.y = devicePerScale;

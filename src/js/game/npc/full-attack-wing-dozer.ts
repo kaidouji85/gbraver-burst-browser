@@ -1,13 +1,8 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import type { NPC } from "./npc";
 import type { SimpleRoutine } from "./simple-npc";
+
 import { SimpleNPC } from "./simple-npc";
 
 /** 0バッテリー */
@@ -33,9 +28,7 @@ const attackRoutine: SimpleRoutine = ({ commands, enemy }) => {
  */
 const defenseRoutine: SimpleRoutine = ({ commands }) => {
   const burst = commands.find((v) => v.type === "BURST_COMMAND");
-  const battery1 = commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const battery1 = commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   return burst ?? battery1 ?? ZERO_BATTERY;
 };
 
@@ -45,8 +38,7 @@ const defenseRoutine: SimpleRoutine = ({ commands }) => {
  * @returns NPC
  */
 export function fullAttackWingDozer(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.WING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.TSUBASA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

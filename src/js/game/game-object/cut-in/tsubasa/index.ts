@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { TsubasaCutIn } from "./tsubasa";
 import { EnemyTsubasaView } from "./view/enemy-tsubasa-view";
 import { PlayerTsubasaView } from "./view/player-tsubasa-view";
@@ -19,9 +20,7 @@ export type TsubasaCutInCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns ツバサ カットイン
  */
-export function playerTsubasaCutIn(
-  params: TsubasaCutInCreatorParams,
-): TsubasaCutIn {
+export function playerTsubasaCutIn(params: TsubasaCutInCreatorParams): TsubasaCutIn {
   const { resources } = params;
   const view = new PlayerTsubasaView(resources);
   return new TsubasaCutIn({ ...params, view });
@@ -32,9 +31,7 @@ export function playerTsubasaCutIn(
  * @param params 生成パラメータ
  * @returns ツバサ カットイン
  */
-export function enemyTsubasaCutIn(
-  params: TsubasaCutInCreatorParams,
-): TsubasaCutIn {
+export function enemyTsubasaCutIn(params: TsubasaCutInCreatorParams): TsubasaCutIn {
   const { resources } = params;
   const view = new EnemyTsubasaView(resources);
   return new TsubasaCutIn({ ...params, view });

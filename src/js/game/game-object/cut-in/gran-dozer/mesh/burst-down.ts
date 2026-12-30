@@ -12,13 +12,8 @@ export const MAX_ANIMATION = 4;
  * @param resources リソース管理オブジェクト
  * @returns 生成結果
  */
-export function granDozerCutInBurstDown(
-  resources: Resources,
-): HorizontalAnimationMesh {
-  const { texture } = findTextureOrThrow(
-    resources,
-    TEXTURE_IDS.GRAN_DOZER_CUTIN_BURST_DOWN,
-  );
+export function granDozerCutInBurstDown(resources: Resources): HorizontalAnimationMesh {
+  const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.GRAN_DOZER_CUTIN_BURST_DOWN);
   return new HorizontalAnimationMesh({
     texture,
     maxAnimation: MAX_ANIMATION,

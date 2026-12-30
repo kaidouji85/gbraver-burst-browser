@@ -18,9 +18,7 @@ import { TDPlayerProps } from "../props";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createEnemyProps(
-  params: TDLayerObjectCreatorParams,
-): TDPlayerProps {
+export function createEnemyProps(params: TDLayerObjectCreatorParams): TDPlayerProps {
   const { resources, enemy, gameObjectAction } = params;
   return {
     playerId: enemy.playerId,

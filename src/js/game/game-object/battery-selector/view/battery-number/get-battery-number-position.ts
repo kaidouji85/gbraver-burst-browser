@@ -10,10 +10,7 @@ type Position = {
  * @param maxBattery 最大バッテリー
  * @returns 計算結果
  */
-export function getBatteryNumberPosition(
-  battery: number,
-  maxBattery: number,
-): Position {
+export function getBatteryNumberPosition(battery: number, maxBattery: number): Position {
   const angle = Math.PI - (Math.PI / maxBattery) * battery;
   const radius = maxBattery !== 8 ? 155 : 175;
   return {

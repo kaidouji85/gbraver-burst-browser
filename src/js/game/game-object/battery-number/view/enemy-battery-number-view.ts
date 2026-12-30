@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../resource";
 import type { BatteryNumberModel } from "../model/battery-number-model";
+
 import { PlayerBatteryNumberView } from "./player-battery-number-view";
 
 /** 敵のバッテリー数字ビュー */

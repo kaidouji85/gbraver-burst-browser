@@ -13,9 +13,7 @@ export type PropsCreatorParams = {
  * @param params 生成パラメータ
  * @returns 生成したBatteryNumberProps
  */
-export function createBatteryNumberProps(
-  params: PropsCreatorParams,
-): BatteryNumberProps {
+export function createBatteryNumberProps(params: PropsCreatorParams): BatteryNumberProps {
   const { view } = params;
   return {
     model: createInitialValue(),

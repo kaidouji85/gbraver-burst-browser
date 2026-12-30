@@ -20,10 +20,7 @@ export class TsubasaIcon implements PilotIcon {
    */
   constructor(resources: Resources) {
     this.#group = new THREE.Group();
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.TSUBASA_CUTIN,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.TSUBASA_CUTIN);
     this.#mesh = new HorizontalAnimationMesh({
       texture: texture,
       maxAnimation: 1,

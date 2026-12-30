@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { initialValue } from "./model/initial-value";
 import { ShockWave } from "./shock-wave";
 import { EnemyShockWaveView } from "./view/enemy-shock-wave-view";

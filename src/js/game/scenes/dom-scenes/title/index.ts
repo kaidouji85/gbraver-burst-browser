@@ -2,10 +2,7 @@ import { Observable, Unsubscribable } from "rxjs";
 
 import { DOMScene } from "../dom-scene";
 import { bindEventListeners } from "./procedures";
-import {
-  createTitleProps,
-  CreateTitlePropsParams,
-} from "./procedures/create-title-props";
+import { createTitleProps, CreateTitlePropsParams } from "./procedures/create-title-props";
 import { startTitleBackgroundLoop } from "./procedures/start-title-background-animation";
 import { TitleProps } from "./props";
 

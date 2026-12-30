@@ -24,16 +24,12 @@ function batterySelectorLeadLineTracking(
   hud: Readonly<HUDLayer>,
   targetHUDCoordinate: Readonly<HUDCoordinate>,
 ): void {
-  const batterySelectorPosition =
-    hud.gameObjects.batterySelector.getObject3D().position;
+  const batterySelectorPosition = hud.gameObjects.batterySelector.getObject3D().position;
   const startHUDCoordinate = {
     x: batterySelectorPosition.x,
     y: batterySelectorPosition.y,
   };
-  hud.gameObjects.batterySelectorLeadLine.set(
-    startHUDCoordinate,
-    targetHUDCoordinate,
-  );
+  hud.gameObjects.batterySelectorLeadLine.set(startHUDCoordinate, targetHUDCoordinate);
   hud.gameObjects.batterySelectorLeadLine.getObject3D().position.z =
     batterySelectorPosition.z - 0.1;
 }
@@ -47,18 +43,13 @@ function burstButtonLeadLineTracking(
   hud: Readonly<HUDLayer>,
   targetHUDCoordinate: Readonly<HUDCoordinate>,
 ): void {
-  const burstButtonPosition =
-    hud.gameObjects.burstButton.getObject3D().position;
+  const burstButtonPosition = hud.gameObjects.burstButton.getObject3D().position;
   const startHUDCoordinate = {
     x: burstButtonPosition.x,
     y: burstButtonPosition.y,
   };
-  hud.gameObjects.burstButtonLeadLine.set(
-    startHUDCoordinate,
-    targetHUDCoordinate,
-  );
-  hud.gameObjects.burstButtonLeadLine.getObject3D().position.z =
-    burstButtonPosition.z - 0.1;
+  hud.gameObjects.burstButtonLeadLine.set(startHUDCoordinate, targetHUDCoordinate);
+  hud.gameObjects.burstButtonLeadLine.getObject3D().position.z = burstButtonPosition.z - 0.1;
 }
 
 /**
@@ -70,18 +61,13 @@ function pilotButtonLeadLineTracking(
   hud: Readonly<HUDLayer>,
   targetHUDCoordinate: Readonly<HUDCoordinate>,
 ): void {
-  const pilotButtonPosition =
-    hud.gameObjects.pilotButton.getObject3D().position;
+  const pilotButtonPosition = hud.gameObjects.pilotButton.getObject3D().position;
   const startHUDCoordinate = {
     x: pilotButtonPosition.x,
     y: pilotButtonPosition.y,
   };
-  hud.gameObjects.pilotButtonLeadLine.set(
-    startHUDCoordinate,
-    targetHUDCoordinate,
-  );
-  hud.gameObjects.pilotButtonLeadLine.getObject3D().position.z =
-    pilotButtonPosition.z - 0.1;
+  hud.gameObjects.pilotButtonLeadLine.set(startHUDCoordinate, targetHUDCoordinate);
+  hud.gameObjects.pilotButtonLeadLine.getObject3D().position.z = pilotButtonPosition.z - 0.1;
 }
 
 /**

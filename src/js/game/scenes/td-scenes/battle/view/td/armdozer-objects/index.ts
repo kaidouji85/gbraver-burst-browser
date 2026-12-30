@@ -1,13 +1,11 @@
 import { ArmdozerIds } from "gbraver-burst-core";
 
-import { TDLayerObjectCreatorParams } from "../creator-params";
 import type { TDArmdozerObjects } from "./armdozer-objects";
+
+import { TDLayerObjectCreatorParams } from "../creator-params";
 import { enemyGenesisBraverTD, playerGenesisBraverTD } from "./genesis-braver";
 import { enemyGranDozerTD, playerGranDozerTD } from "./gran-dozer";
-import {
-  enemyLightningDozerTD,
-  playerLightningDozerTD,
-} from "./lightning-dozer";
+import { enemyLightningDozerTD, playerLightningDozerTD } from "./lightning-dozer";
 import { enemyNeoLandozerTD, playerNeoLandozerTD } from "./neo-landozer";
 import { enemyShinBraverTD, playerShinBraverTD } from "./shin-braver";
 import { enemyWingDozerTD, playerWingDozerTD } from "./wing-dozer";
@@ -17,9 +15,7 @@ import { enemyWingDozerTD, playerWingDozerTD } from "./wing-dozer";
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerTDArmdozer(
-  params: TDLayerObjectCreatorParams,
-): TDArmdozerObjects {
+export function playerTDArmdozer(params: TDLayerObjectCreatorParams): TDArmdozerObjects {
   const { player } = params;
   switch (player.armdozer.id) {
     case ArmdozerIds.SHIN_BRAVER:
@@ -44,9 +40,7 @@ export function playerTDArmdozer(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyTDArmdozer(
-  params: TDLayerObjectCreatorParams,
-): TDArmdozerObjects {
+export function enemyTDArmdozer(params: TDLayerObjectCreatorParams): TDArmdozerObjects {
   const { enemy } = params;
   switch (enemy.armdozer.id) {
     case ArmdozerIds.SHIN_BRAVER:

@@ -10,10 +10,7 @@ import { enableOKButtonIfNeeded } from "./enable-ok-button-if-needed";
  * @param props プロパティ
  * @param armdozerId 選択されたアームドーザID
  */
-export function onArmdozerIconPush(
-  props: SecretPlayerSelectProps,
-  armdozerId: ArmdozerId,
-): void {
+export function onArmdozerIconPush(props: SecretPlayerSelectProps, armdozerId: ArmdozerId): void {
   props.armdozerSelection = { type: "ArmdozerSelectionComplete", armdozerId };
   props.armdozerSelectionIndicator.className = ARMDOZER_SELECTION_COMPLETE;
   props.armdozerSelectionDetail.innerText = "選択完了";

@@ -11,10 +11,7 @@ import { LightningDozerAnimationProps } from "./animation-props";
  * @param distance 移動距離を絶対値で指定する
  * @returns アニメーション
  */
-export function frontStep(
-  props: LightningDozerAnimationProps,
-  distance = 100,
-): Animate {
+export function frontStep(props: LightningDozerAnimationProps, distance = 100): Animate {
   const { model, sounds, se } = props;
   return tween(model.animation, (t) =>
     t.to({ frame: 0 }, 0).onStart(() => {

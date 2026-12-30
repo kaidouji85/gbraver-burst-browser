@@ -2,18 +2,19 @@ import { Group } from "@tweenjs/tween.js";
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { all } from "../../../animation/all";
-import { Animate } from "../../../animation/animate";
-import { onStart } from "../../../animation/on-start";
 import type { ResourcesContainer } from "../../../resource";
 import type { PreRender } from "../../game-loop/pre-render";
 import type { Update } from "../../game-loop/update";
 import type { GameObjectAction } from "../action/game-object-action";
+import type { TurnIndicatorModel } from "./model/turn-indicator-model";
+
+import { all } from "../../../animation/all";
+import { Animate } from "../../../animation/animate";
+import { onStart } from "../../../animation/on-start";
 import { invisible } from "./animation/invisible";
 import { show } from "./animation/show";
 import { waiting } from "./animation/waiting";
 import { createInitialValue } from "./model/initial-value";
-import type { TurnIndicatorModel } from "./model/turn-indicator-model";
 import { TurnIndicatorView } from "./view/turn-indicator-view";
 
 /** コンストラクタのパラメータ */

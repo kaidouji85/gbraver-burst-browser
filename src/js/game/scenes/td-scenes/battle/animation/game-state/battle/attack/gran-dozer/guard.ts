@@ -18,9 +18,7 @@ export function guard(param: GranDozerBattle<Guard>): Animate {
     .chain(param.attackerSprite.tackle())
     .chain(
       all(
-        delay(1000)
-          .chain(param.attackerSprite.tackleToStand())
-          .chain(delay(500)),
+        delay(1000).chain(param.attackerSprite.tackleToStand()).chain(delay(500)),
         toInitial(param.tdCamera, 100),
         param.defenderTD.damageIndicator.popUp(param.result.damage),
         param.defenderSprite.guard(),

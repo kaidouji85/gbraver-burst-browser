@@ -6,12 +6,7 @@ import { domPushStream, PushDOM } from "../../../../dom/push-dom";
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { getPilotIconPathId } from "../../../path/pilot-icon-path";
-import {
-  CHECK_MARK,
-  PILOT_ICON,
-  PILOT_ICON_CHECKED,
-  PILOT_IMAGE,
-} from "./class-name";
+import { CHECK_MARK, PILOT_ICON, PILOT_ICON_CHECKED, PILOT_IMAGE } from "./class-name";
 
 /** パイロットアイコン */
 export type PilotIcon = {
@@ -71,15 +66,13 @@ class PilotIconImpl implements PilotIcon {
     this.root.className = PILOT_ICON;
 
     const pilotImagePath =
-      resources.paths.find((p) => p.id === getPilotIconPathId(pilotId))?.path ??
-      "";
+      resources.paths.find((p) => p.id === getPilotIconPathId(pilotId))?.path ?? "";
     const pilotImage = document.createElement("img");
     pilotImage.className = PILOT_IMAGE;
     pilotImage.src = pilotImagePath;
     this.root.appendChild(pilotImage);
 
-    const checkMarkPath =
-      resources.paths.find((p) => p.id === PathIds.CHECK)?.path ?? "";
+    const checkMarkPath = resources.paths.find((p) => p.id === PathIds.CHECK)?.path ?? "";
     const checkMark = document.createElement("img");
     checkMark.className = CHECK_MARK;
     checkMark.src = checkMarkPath;
@@ -114,5 +107,4 @@ class PilotIconImpl implements PilotIcon {
  * @param options オプション
  * @returns パイロットアイコン
  */
-export const createPilotIcon = (options: PilotIconOptions): PilotIcon =>
-  new PilotIconImpl(options);
+export const createPilotIcon = (options: PilotIconOptions): PilotIcon => new PilotIconImpl(options);

@@ -10,9 +10,7 @@ import { onCopyRoomIdPush } from "./on-copy-room-id-push";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: PrivateMatchHostDialogProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: PrivateMatchHostDialogProps): Unsubscribable[] {
   return [
     domPushStream(props.closer).subscribe((action) => {
       onCloserPush(props, action);

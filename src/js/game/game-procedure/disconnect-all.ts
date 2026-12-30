@@ -28,9 +28,7 @@ const disconnectAllOfflineLan = (networkContext: OfflineLAN) => {
  * @param props ゲームプロパティ
  * @returns 処理が完了したら発火するPromise
  */
-export const disconnectAll = async (
-  props: Readonly<GameProps>,
-): Promise<void> => {
+export const disconnectAll = async (props: Readonly<GameProps>): Promise<void> => {
   if (props.networkContext.type === "online") {
     await disconnectAllOnline(props.networkContext);
   } else if (props.networkContext.type === "offline-lan") {

@@ -5,9 +5,7 @@ import { isEnemyBurstActivatedFromCurrentState } from "../../../is-burst-activat
 import { BurstTutorialProps } from "../../props";
 
 /** ライト バースト発動 */
-export const raitoBurst: ConditionalAnimation<
-  CustomStateAnimationProps & BurstTutorialProps
->[] = [
+export const raitoBurst: ConditionalAnimation<CustomStateAnimationProps & BurstTutorialProps>[] = [
   (props) =>
     isEnemyBurstActivatedFromCurrentState(props)
       ? onStart(() => {

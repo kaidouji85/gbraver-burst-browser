@@ -5,9 +5,7 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @returns 処置が完了したら発火するPromise
  */
-export async function onPilotSelectorPrev(
-  props: Readonly<PlayerSelectProps>,
-): Promise<void> {
+export async function onPilotSelectorPrev(props: Readonly<PlayerSelectProps>): Promise<void> {
   await props.pilotBustShot.exit();
   props.pilotBustShot.hidden();
   props.pilotSelector.hidden();

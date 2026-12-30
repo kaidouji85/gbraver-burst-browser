@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params パラメータ
  * @returns 生成されたTsubasaCutInProps
  */
-export function createTsubasaCutInProps(
-  params: PropsCreatorParams,
-): TsubasaCutInProps {
+export function createTsubasaCutInProps(params: PropsCreatorParams): TsubasaCutInProps {
   const { resources } = params;
   return {
     ...params,

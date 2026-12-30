@@ -1,4 +1,5 @@
 import type { BattleResult, PlayerState } from "gbraver-burst-core";
+
 import { battleResult, correctedBattery } from "gbraver-burst-core";
 
 /**
@@ -29,10 +30,5 @@ export function getBattleResult(
     },
     defender.armdozer.effects,
   );
-  return battleResult(
-    attacker,
-    correctedAttackBattery,
-    defender,
-    correctedDefenseBattery,
-  );
+  return battleResult(attacker, correctedAttackBattery, defender, correctedDefenseBattery);
 }

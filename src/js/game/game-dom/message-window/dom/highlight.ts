@@ -5,5 +5,4 @@ import { ROOT_CLASS } from "./class-name";
  * @param text ハイライトするテキスト
  * @return ハイライトされたテキストを含むHTML文字列
  */
-export const highlight = (text: string) =>
-  `<span class="${ROOT_CLASS}__highlight">${text}</span>`;
+export const highlight = (text: string) => `<span class="${ROOT_CLASS}__highlight">${text}</span>`;

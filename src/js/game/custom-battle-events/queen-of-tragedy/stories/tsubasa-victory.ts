@@ -12,13 +12,9 @@ import { QueenOfTragedyProps } from "../props";
  * ツバサの勝利
  * @param props イベントプロパティ
  */
-export async function tsubasaVictory(
-  props: CustomBattleEventProps & QueenOfTragedyProps,
-) {
+export async function tsubasaVictory(props: CustomBattleEventProps & QueenOfTragedyProps) {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  await scrollLeftMessages(props, [
-    ["ツバサ", `「ユウヤ 去年の${wbr}雪辱は${wbr}果たしたぞ」`],
-  ]);
+  await scrollLeftMessages(props, [["ツバサ", `「ユウヤ 去年の${wbr}雪辱は${wbr}果たしたぞ」`]]);
   props.view.dom.leftMessageWindow.darken();
 
   activeRightMessageWindowWithFace(props, "Yuuya");

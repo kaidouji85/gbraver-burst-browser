@@ -1,7 +1,9 @@
+import Mustache from "mustache";
+
 import { Resources } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
 import { ROOT_CLASS as MESSAGE_WINDOW_ROOT } from "../../../game-dom/message-window/dom/class-name";
-import template from "./attack-battery-caption-inner-html.hbs";
+import template from "./attack-battery-caption-inner-html.mustache?raw";
 
 /**
  * 攻撃バッテリー注釈の innerHTML を生成する
@@ -10,15 +12,12 @@ import template from "./attack-battery-caption-inner-html.hbs";
  */
 export function attackBatteryCaptionInnerHtml(resources: Resources): string {
   const minusBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_MINUS_BATTERY)
-      ?.path ?? "";
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_MINUS_BATTERY)?.path ?? "";
   const plusBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_PLUS_BATTERY)
-      ?.path ?? "";
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_PLUS_BATTERY)?.path ?? "";
   const attackBatteryPath =
-    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_ATTACK_BATTERY)
-      ?.path ?? "";
-  return template({
+    resources.paths.find((v) => v.id === PathIds.MESSAGE_WINDOW_ATTACK_BATTERY)?.path ?? "";
+  return Mustache.render(template, {
     MESSAGE_WINDOW_ROOT,
     minusBatteryPath,
     plusBatteryPath,

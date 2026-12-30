@@ -16,17 +16,9 @@ export const yuuyaFirstAttack: ConditionalAnimation<
   const { effect } = currentState;
   const battleCount = getPlayerBattleCount(stateHistory, playerId);
 
-  if (
-    battleCount === 1 &&
-    effect.name === "BatteryDeclaration" &&
-    effect.attacker === playerId
-  ) {
+  if (battleCount === 1 && effect.name === "BatteryDeclaration" && effect.attacker === playerId) {
     result = yuuyaFirstAttackShout(props);
-  } else if (
-    battleCount === 1 &&
-    effect.name === "Battle" &&
-    effect.attacker === playerId
-  ) {
+  } else if (battleCount === 1 && effect.name === "Battle" && effect.attacker === playerId) {
     result = empty();
   }
 

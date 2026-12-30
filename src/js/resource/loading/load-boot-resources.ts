@@ -13,9 +13,7 @@ import { loadResources, ResourceLoading } from "./load-resources";
  * @param options.resourceRoot リソースルート
  * @returns リソース読み込みオブジェクト
  */
-export function loadBootResources(options: {
-  resourceRoot: ResourceRoot;
-}): ResourceLoading {
+export function loadBootResources(options: { resourceRoot: ResourceRoot }): ResourceLoading {
   const { resourceRoot } = options;
   const isBoot = (c: ResourceType) => c.type === "Boot";
   return loadResources({

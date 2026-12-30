@@ -1,4 +1,5 @@
 import type { GBraverBurstBrowserConfig } from "../browser-config";
+
 import { parseBrowserConfig } from "../parser/browser-config";
 
 /** 設定項目名とLocalStorageキーのマッピング */
@@ -33,22 +34,13 @@ export const saveBrowserConfig = (config: GBraverBurstBrowserConfig): void => {
   localStorage.setItem(Keys.PlayerSelectorType, config.playerSelectorType);
   localStorage.setItem(Keys.WebGLPixelRatio, `${config.webGLPixelRatio}`);
   localStorage.setItem(Keys.ImageResolution, config.imageResolution);
-  localStorage.setItem(
-    Keys.BattleAnimationTimeScale,
-    `${config.battleAnimationTimeScale}`,
-  );
+  localStorage.setItem(Keys.BattleAnimationTimeScale, `${config.battleAnimationTimeScale}`);
   localStorage.setItem(Keys.BattleControllerType, config.battleControllerType);
-  localStorage.setItem(
-    Keys.PlayerPilotVisibility,
-    config.playerPilotVisibility,
-  );
+  localStorage.setItem(Keys.PlayerPilotVisibility, config.playerPilotVisibility);
   localStorage.setItem(Keys.BattleWindowFontSize, config.battleWindowFontSize);
   localStorage.setItem(Keys.BGMVolume, `${config.bgmVolume}`);
   localStorage.setItem(Keys.SEVolume, `${config.seVolume}`);
-  localStorage.setItem(
-    Keys.PerformanceStatsVisibility,
-    config.performanceStatsVisibility,
-  );
+  localStorage.setItem(Keys.PerformanceStatsVisibility, config.performanceStatsVisibility);
 };
 
 /**
@@ -60,15 +52,11 @@ export const loadBrowserConfig = (): GBraverBurstBrowserConfig =>
     playerSelectorType: localStorage.getItem(Keys.PlayerSelectorType),
     webGLPixelRatio: localStorage.getItem(Keys.WebGLPixelRatio),
     imageResolution: localStorage.getItem(Keys.ImageResolution),
-    battleAnimationTimeScale: localStorage.getItem(
-      Keys.BattleAnimationTimeScale,
-    ),
+    battleAnimationTimeScale: localStorage.getItem(Keys.BattleAnimationTimeScale),
     battleControllerType: localStorage.getItem(Keys.BattleControllerType),
     playerPilotVisibility: localStorage.getItem(Keys.PlayerPilotVisibility),
     battleWindowFontSize: localStorage.getItem(Keys.BattleWindowFontSize),
     bgmVolume: localStorage.getItem(Keys.BGMVolume),
     seVolume: localStorage.getItem(Keys.SEVolume),
-    performanceStatsVisibility: localStorage.getItem(
-      Keys.PerformanceStatsVisibility,
-    ),
+    performanceStatsVisibility: localStorage.getItem(Keys.PerformanceStatsVisibility),
   });

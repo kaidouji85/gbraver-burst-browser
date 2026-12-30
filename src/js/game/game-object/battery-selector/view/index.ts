@@ -86,10 +86,7 @@ export class BatterySelectorView {
     this.#button.update(model);
     this.#plus.update(model);
     this.#minus.update(model);
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
 
     const frontScale = devicePerScale * 0.3;
     this.#group.scale.set(frontScale, frontScale, 0.3);

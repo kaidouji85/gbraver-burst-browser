@@ -14,10 +14,7 @@ export default {
 export const game = tdGameObjectStory(({ resources, gameObjectAction }) => {
   const illumination = new Illumination(gameObjectAction);
   const shoppingStreet = new ShoppingStreet(resources);
-  const objects = [
-    ...shoppingStreet.getThreeJsObjects(),
-    ...illumination.getObject3Ds(),
-  ];
+  const objects = [...shoppingStreet.getThreeJsObjects(), ...illumination.getObject3Ds()];
   const skyBox = createSkyBox(resources);
   return {
     objects,
@@ -26,34 +23,29 @@ export const game = tdGameObjectStory(({ resources, gameObjectAction }) => {
 });
 
 /** 照明テスト */
-export const illumination = tdGameObjectStory(
-  ({ resources, gameObjectAction }) => {
-    const illumination = new Illumination(gameObjectAction);
-    const shoppingStreet = new ShoppingStreet(resources);
-    const objects = [
-      ...shoppingStreet.getThreeJsObjects(),
-      ...illumination.getObject3Ds(),
-    ];
-    const skyBox = createSkyBox(resources);
+export const illumination = tdGameObjectStory(({ resources, gameObjectAction }) => {
+  const illumination = new Illumination(gameObjectAction);
+  const shoppingStreet = new ShoppingStreet(resources);
+  const objects = [...shoppingStreet.getThreeJsObjects(), ...illumination.getObject3Ds()];
+  const skyBox = createSkyBox(resources);
 
-    delay(1000)
-      .chain(illumination.intensity(0.2, 1000))
-      .chain(delay(1000))
-      .chain(illumination.intensity(1, 1000))
-      .chain(delay(1000))
-      .chain(illumination.color({ r: 1, g: 0, b: 0 }, 1000))
-      .chain(delay(1000))
-      .chain(illumination.color({ r: 1, g: 1, b: 1 }, 1000))
-      .chain(delay(1000))
-      .loop();
-    illumination.intensity(0.5, 0);
+  delay(1000)
+    .chain(illumination.intensity(0.2, 1000))
+    .chain(delay(1000))
+    .chain(illumination.intensity(1, 1000))
+    .chain(delay(1000))
+    .chain(illumination.color({ r: 1, g: 0, b: 0 }, 1000))
+    .chain(delay(1000))
+    .chain(illumination.color({ r: 1, g: 1, b: 1 }, 1000))
+    .chain(delay(1000))
+    .loop();
+  illumination.intensity(0.5, 0);
 
-    return {
-      objects,
-      skyBox,
-    };
-  },
-);
+  return {
+    objects,
+    skyBox,
+  };
+});
 
 /** 静止画 ハイレゾリューション */
 export const highResolutionStillImage = (() => {
@@ -78,16 +70,10 @@ export const highResolutionStillImage = (() => {
     target,
   };
 
-  const creator = ({
-    resources,
-    emptyGameObjectAction,
-  }: Object3DsGeneratorParams) => {
+  const creator = ({ resources, emptyGameObjectAction }: Object3DsGeneratorParams) => {
     const illumination = new Illumination(emptyGameObjectAction);
     const shoppingStreet = new ShoppingStreet(resources);
-    const objects = [
-      ...illumination.getObject3Ds(),
-      ...shoppingStreet.getThreeJsObjects(),
-    ];
+    const objects = [...illumination.getObject3Ds(), ...shoppingStreet.getThreeJsObjects()];
     const skyBox = createSkyBox(resources);
     return {
       objects,

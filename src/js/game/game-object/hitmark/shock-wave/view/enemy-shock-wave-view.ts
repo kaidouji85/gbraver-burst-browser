@@ -1,5 +1,6 @@
 import type { Resources } from "../../../../../resource";
 import type { ShockWaveModel } from "../model/shock-wave-model";
+
 import { PlayerShockWaveView } from "./player-shock-wave-view";
 
 /**

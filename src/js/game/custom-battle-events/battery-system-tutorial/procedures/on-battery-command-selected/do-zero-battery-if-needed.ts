@@ -26,9 +26,7 @@ import { BatteryCommandSelectedEnd } from "./battery-command-selected-end";
  * @returns 実行した場合は終了情報、しなかった場合はnull
  */
 export async function doZeroBatteryIdNeeded(
-  props: Readonly<
-    BatteryCommandSelectedEventProps & BatterySystemTutorialProps
-  >,
+  props: Readonly<BatteryCommandSelectedEventProps & BatterySystemTutorialProps>,
 ): Promise<BatteryCommandSelectedEnd | null> {
   const isNotZeroBatteryCommand = props.battery.battery !== 0;
   if (isNotZeroBatteryCommand) {

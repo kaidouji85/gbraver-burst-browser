@@ -7,10 +7,7 @@ import { PlayerSelectProps } from "../props";
  * @param props シーンプロパティ
  * @param pilotId 決定したパイロットID
  */
-export function onPilotDecided(
-  props: PlayerSelectProps,
-  pilotId: PilotId,
-): void {
+export function onPilotDecided(props: PlayerSelectProps, pilotId: PilotId): void {
   props.pilotId = pilotId;
   props.playerDecide.next({
     armdozerId: props.armdozerId,

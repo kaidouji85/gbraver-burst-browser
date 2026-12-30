@@ -19,9 +19,7 @@ export type BurstButtonCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function shinBraverBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function shinBraverBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createShinBraverIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });
@@ -32,9 +30,7 @@ export function shinBraverBurstButton(
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function neoLandozerBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function neoLandozerBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createNeoLandozerIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });
@@ -45,9 +41,7 @@ export function neoLandozerBurstButton(
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function lightningDozerBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function lightningDozerBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createLightningDozerIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });
@@ -58,9 +52,7 @@ export function lightningDozerBurstButton(
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function wingDozerBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function wingDozerBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createWingDozerIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });
@@ -71,9 +63,7 @@ export function wingDozerBurstButton(
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function genesisBraverBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function genesisBraverBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createGenesisBraverIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });
@@ -84,9 +74,7 @@ export function genesisBraverBurstButton(
  * @param params 生成パラメータ
  * @returns バーストボタン
  */
-export function granDozerBurstButton(
-  params: BurstButtonCreatorParams,
-): BurstButton {
+export function granDozerBurstButton(params: BurstButtonCreatorParams): BurstButton {
   const { resources } = params;
   const armdozerIcon = createGranDozerIcon(resources);
   return new BurstButton({ ...params, armdozerIcon });

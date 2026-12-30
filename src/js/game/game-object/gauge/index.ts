@@ -2,6 +2,7 @@ import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../resource";
 import type { GameObjectAction } from "../action/game-object-action";
+
 import { Gauge } from "./gauge";
 import { EnemyGaugeView } from "./view/enemy-gauge-view";
 import { PlayerGaugeView } from "./view/player-gauge-view";

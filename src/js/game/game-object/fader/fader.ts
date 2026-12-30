@@ -2,14 +2,15 @@ import * as TWEEN from "@tweenjs/tween.js";
 import { Observable, Unsubscribable } from "rxjs";
 import * as THREE from "three";
 
-import { Animate } from "../../../animation/animate";
 import type { PreRender } from "../../game-loop/pre-render";
-import { Update } from "../../game-loop/update";
 import type { GameObjectAction } from "../action/game-object-action";
+import type { FaderModel } from "./model/fader-model";
+
+import { Animate } from "../../../animation/animate";
+import { Update } from "../../game-loop/update";
 import { fadeIn } from "./animation/fade-in";
 import { fadeOut } from "./animation/fade-out";
 import { opacity } from "./animation/opacity";
-import type { FaderModel } from "./model/fader-model";
 import { createInitialValue } from "./model/initial-value";
 import { FaderView } from "./view/fader-view";
 

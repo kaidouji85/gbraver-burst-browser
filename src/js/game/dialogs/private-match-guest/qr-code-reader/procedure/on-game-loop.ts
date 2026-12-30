@@ -27,8 +27,7 @@ export function onGameLoop(props: PrivateMatchQRCodeReaderProps) {
   }
 
   const isCanvasSizeChanged =
-    cameraCanvas.width !== video.videoWidth ||
-    cameraCanvas.height !== video.videoHeight;
+    cameraCanvas.width !== video.videoWidth || cameraCanvas.height !== video.videoHeight;
   if (isCanvasSizeChanged) {
     cameraCanvas.height = video.videoHeight;
     cameraCanvas.width = video.videoWidth;
@@ -41,12 +40,7 @@ export function onGameLoop(props: PrivateMatchQRCodeReaderProps) {
   }
   props.lastScanTimestamp = now;
 
-  const imageData = canvas.getImageData(
-    0,
-    0,
-    cameraCanvas.width,
-    cameraCanvas.height,
-  );
+  const imageData = canvas.getImageData(0, 0, cameraCanvas.width, cameraCanvas.height);
   const code = jsQR(imageData.data, imageData.width, imageData.height, {
     inversionAttempts: "dontInvert",
   });

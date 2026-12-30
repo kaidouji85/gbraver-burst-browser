@@ -104,7 +104,5 @@ function getAnimate(props: Readonly<CustomStateAnimationProps>) {
  * @param props イベントプロパティ
  * @returns カスタムステートアニメーション
  */
-export const onStateAnimation = (
-  props: Readonly<CustomStateAnimationProps>,
-): Animate =>
+export const onStateAnimation = (props: Readonly<CustomStateAnimationProps>): Animate =>
   invisibleShoutMessageWindowWhenTurnChange(props) ?? getAnimate(props);

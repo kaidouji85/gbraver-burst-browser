@@ -53,9 +53,8 @@ export class BatteryButton {
     this.#group = new THREE.Group();
 
     const button =
-      options.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_BUTTON,
-      )?.image ?? new Image();
+      options.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_BUTTON)?.image ??
+      new Image();
     this.#button = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -76,18 +75,13 @@ export class BatteryButton {
     if (this.#attackIcon) {
       this.#attackIcon
         .getObject3D()
-        .position.set(
-          this.#attackIcon.position.x,
-          this.#attackIcon.position.y,
-          2,
-        );
+        .position.set(this.#attackIcon.position.x, this.#attackIcon.position.y, 2);
       this.#group.add(this.#attackIcon.getObject3D());
     }
 
     const attackLabel =
-      options.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_LABEL_ATTACK,
-      )?.image ?? new Image();
+      options.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_LABEL_ATTACK)
+        ?.image ?? new Image();
     this.#attackLabel = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -98,9 +92,8 @@ export class BatteryButton {
     this.#group.add(this.#attackLabel.getObject3D());
 
     const defenseLabel =
-      options.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_LABEL_DEFENSE,
-      )?.image ?? new Image();
+      options.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_LABEL_DEFENSE)
+        ?.image ?? new Image();
     this.#defenseLabel = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -114,11 +107,7 @@ export class BatteryButton {
     if (this.#defenseIcon) {
       this.#defenseIcon
         .getObject3D()
-        .position.set(
-          this.#defenseIcon.position.x,
-          this.#defenseIcon.position.y,
-          2,
-        );
+        .position.set(this.#defenseIcon.position.x, this.#defenseIcon.position.y, 2);
       this.#group.add(this.#defenseIcon.getObject3D());
     }
 
@@ -154,11 +143,7 @@ export class BatteryButton {
    * @param model モデル
    */
   update(model: BatterySelectorModel): void {
-    this.#group.scale.set(
-      model.batteryButtonScale,
-      model.batteryButtonScale,
-      1,
-    );
+    this.#group.scale.set(model.batteryButtonScale, model.batteryButtonScale, 1);
     const attackLabelOpacity = model.label === "Attack" ? model.opacity : 0;
     this.#attackLabel.setOpacity(attackLabelOpacity);
 

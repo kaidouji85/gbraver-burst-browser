@@ -23,10 +23,7 @@ export class PlayerContinuousAttackView implements ContinuousAttackView {
   #mesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const playerTurn = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.CONTINUOUS_ATTACK,
-    ).texture;
+    const playerTurn = findTextureOrThrow(resources, TEXTURE_IDS.CONTINUOUS_ATTACK).texture;
     this.#mesh = new HorizontalAnimationMesh({
       texture: playerTurn,
       maxAnimation: 1,

@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createRecoverBatteryProps(
-  params: PropsCreatorParams,
-): RecoverBatteryProps {
+export function createRecoverBatteryProps(params: PropsCreatorParams): RecoverBatteryProps {
   const { resources } = params;
   return {
     ...params,

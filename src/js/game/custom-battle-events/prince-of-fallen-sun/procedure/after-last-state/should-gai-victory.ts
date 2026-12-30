@@ -7,9 +7,5 @@ import { Conditions } from "./conditions";
  */
 export function shouldGaiVictory(conditions: Conditions) {
   const { gameEnd, enemyId } = conditions;
-  return (
-    gameEnd &&
-    gameEnd.result.type === "GameOver" &&
-    gameEnd.result.winner === enemyId
-  );
+  return gameEnd && gameEnd.result.type === "GameOver" && gameEnd.result.winner === enemyId;
 }

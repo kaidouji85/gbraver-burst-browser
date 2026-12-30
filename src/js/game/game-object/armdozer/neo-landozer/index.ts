@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { NeoLandozer } from "./neo-landozer";
 import { EnemyNeoLandozerView } from "./view/enemy-neo-landozer-view";
 import { PlayerNeoLandozerView } from "./view/player-neo-landozer-view";
@@ -19,9 +20,7 @@ type NeoLandozerCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns ネオランドーザ
  */
-export function PlayerNeoLandozer(
-  params: NeoLandozerCreatorParams,
-): NeoLandozer {
+export function PlayerNeoLandozer(params: NeoLandozerCreatorParams): NeoLandozer {
   const { resources } = params;
   const view = new PlayerNeoLandozerView(resources);
   return new NeoLandozer({ ...params, view });
@@ -32,9 +31,7 @@ export function PlayerNeoLandozer(
  * @param params 生成パラメータ
  * @returns ネオランドーザ
  */
-export function EnemyNeoLandozer(
-  params: NeoLandozerCreatorParams,
-): NeoLandozer {
+export function EnemyNeoLandozer(params: NeoLandozerCreatorParams): NeoLandozer {
   const { resources } = params;
   const view = new EnemyNeoLandozerView(resources);
   return new NeoLandozer({ ...params, view });

@@ -1,5 +1,6 @@
-import { ARMDOZER_EFFECT_STANDARD_Y } from "../../../td-position";
 import type { LightningBarrierModel } from "./lightning-barrier-model";
+
+import { ARMDOZER_EFFECT_STANDARD_Y } from "../../../td-position";
 
 /**
  * 初期値を生成する

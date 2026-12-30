@@ -43,9 +43,7 @@ export class TsubasaHUD implements HUDPilotObjects {
  * @param params 生成パラメータ
  * @returns ツバサHUD
  */
-export function playerTsubasaHUD(
-  params: HUDLayerObjectCreatorParams,
-): TsubasaHUD {
+export function playerTsubasaHUD(params: HUDLayerObjectCreatorParams): TsubasaHUD {
   const { player } = params;
   return new TsubasaHUD(player.playerId, playerTsubasaCutIn(params));
 }
@@ -55,9 +53,7 @@ export function playerTsubasaHUD(
  * @param params 生成パラメータ
  * @returns ツバサHUD
  */
-export function enemyTsubasaHUD(
-  params: HUDLayerObjectCreatorParams,
-): TsubasaHUD {
+export function enemyTsubasaHUD(params: HUDLayerObjectCreatorParams): TsubasaHUD {
   const { enemy } = params;
   return new TsubasaHUD(enemy.playerId, enemyTsubasaCutIn(params));
 }

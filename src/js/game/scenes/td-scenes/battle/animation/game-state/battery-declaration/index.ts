@@ -5,10 +5,7 @@ import { Animate } from "../../../../../../../animation/animate";
 import { empty } from "../../../../../../../animation/delay";
 import { StateAnimationProps } from "../state-animation-props";
 import { declaration, declarationSound } from "./declaration";
-import {
-  declarationSoundWithCorrect,
-  declarationWithCorrect,
-} from "./declaration-with-correct";
+import { declarationSoundWithCorrect, declarationWithCorrect } from "./declaration-with-correct";
 import { extract } from "./extract";
 
 /**
@@ -76,9 +73,7 @@ export function batteryDeclarationAnimation(
       ? declarationWithCorrect(defenderDeclarationParams)
       : declaration(defenderDeclarationParams),
 
-    shouldSoundCorrect
-      ? declarationSoundWithCorrect(props)
-      : declarationSound(props),
+    shouldSoundCorrect ? declarationSoundWithCorrect(props) : declarationSound(props),
   ).chain(
     empty(),
     attackerTD.batteryNumber.hidden(),

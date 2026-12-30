@@ -59,16 +59,12 @@ class SurviveSuperPowerWithGuard extends EmptyCustomBattleEvent {
   }
 
   /** @override */
-  async onBattleSimulatorSelected(
-    props: CustomBattleEventProps,
-  ): Promise<void> {
+  async onBattleSimulatorSelected(props: CustomBattleEventProps): Promise<void> {
     await onBattleSimulatorSelected(props);
   }
 
   /** @override */
-  async afterBattleSimulatorClosed(
-    props: BattleSimulatorEventProps,
-  ): Promise<void> {
+  async afterBattleSimulatorClosed(props: BattleSimulatorEventProps): Promise<void> {
     this.#props.state = await afterBattleSimulatorEnd({
       ...props,
       ...this.#props,

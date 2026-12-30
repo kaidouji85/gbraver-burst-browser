@@ -41,8 +41,7 @@ export function createPrivateMatchHostDialogProps(
     successCopyRoomID,
 
     changeValue:
-      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-      createEmptySoundResource(),
+      resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource(),
 
     dialogClosed: new Subject(),
     exclusive: new Exclusive(),

@@ -17,11 +17,7 @@ export default {
  * @return アニメーション
  */
 function cutInAnimation(cutIn: WingDozerCutIn): Animate {
-  return cutIn
-    .show()
-    .chain(delay(2000))
-    .chain(cutIn.hidden())
-    .chain(delay(2000));
+  return cutIn.show().chain(delay(2000)).chain(cutIn.hidden()).chain(delay(2000));
 }
 
 /** ウィングドーザ カットイン プレイヤー側 */

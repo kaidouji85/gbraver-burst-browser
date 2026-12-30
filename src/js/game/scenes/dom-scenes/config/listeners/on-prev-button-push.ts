@@ -1,7 +1,8 @@
+import type { ConfigProps } from "../props";
+
 import { pop } from "../../../../../dom/pop";
 import { PushDOM } from "../../../../../dom/push-dom";
 import { isConfigChanged } from "../../../../config/config-changed";
-import type { ConfigProps } from "../props";
 import { parseConfig } from "./parse-config";
 
 /**
@@ -9,10 +10,7 @@ import { parseConfig } from "./parse-config";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onPrevButtonPush(
-  props: ConfigProps,
-  action: Readonly<PushDOM>,
-): void {
+export function onPrevButtonPush(props: ConfigProps, action: Readonly<PushDOM>): void {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

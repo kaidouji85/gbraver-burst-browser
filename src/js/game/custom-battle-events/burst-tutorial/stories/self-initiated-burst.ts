@@ -9,9 +9,7 @@ import { scrollLeftMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function selfInitiatedBurst(
-  props: Readonly<CustomBattleEventProps>,
-): Promise<void> {
+export async function selfInitiatedBurst(props: Readonly<CustomBattleEventProps>): Promise<void> {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「いま${wbr}君が${wbr}発動したのは${wbr}バーストと${wbr}いい`],

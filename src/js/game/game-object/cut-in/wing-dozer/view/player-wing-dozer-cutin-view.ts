@@ -7,10 +7,7 @@ import { HorizontalAnimationMesh } from "../../../../../web-gl/mesh/horizontal-a
 import { PreRender } from "../../../../game-loop/pre-render";
 import { HUD_CUT_IN_Z } from "../../../hud-position";
 import { hudScale } from "../../../scale";
-import {
-  AnimationType,
-  WingDozerCutInModel,
-} from "../model/wing-dozer-cutin-model";
+import { AnimationType, WingDozerCutInModel } from "../model/wing-dozer-cutin-model";
 import { WingDozerCutInView } from "./wing-dozer-cutin-view";
 
 /** メッシュの大きさ */
@@ -33,20 +30,14 @@ export class PlayerWingDozerCutInView implements WingDozerCutInView {
    * @param resources リソース管理オブジェクト
    */
   constructor(resources: Resources) {
-    const burstUp = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.WING_DOZER_BURST_UP,
-    ).texture;
+    const burstUp = findTextureOrThrow(resources, TEXTURE_IDS.WING_DOZER_BURST_UP).texture;
     this.#burstUp = new HorizontalAnimationMesh({
       texture: burstUp,
       width: MESH_SIZE,
       height: MESH_SIZE,
       maxAnimation: 4,
     });
-    const burstDown = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.WING_DOZER_BURST_DOWN,
-    ).texture;
+    const burstDown = findTextureOrThrow(resources, TEXTURE_IDS.WING_DOZER_BURST_DOWN).texture;
     this.#burstDown = new HorizontalAnimationMesh({
       texture: burstDown,
       width: MESH_SIZE,
@@ -87,14 +78,11 @@ export class PlayerWingDozerCutInView implements WingDozerCutInView {
     const activeMesh = this.#getActiveMesh(model.animation.type);
     activeMesh.opacity(model.opacity);
     activeMesh.animate(model.animation.frame);
-    const disactiveMeshes = this.#getAllMeshes().filter(
-      (v) => v !== activeMesh,
-    );
+    const disactiveMeshes = this.#getAllMeshes().filter((v) => v !== activeMesh);
     disactiveMeshes.forEach((v) => {
       v.opacity(0);
     });
-    const scale =
-      hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
+    const scale = hudScale(preRender.rendererDOM, preRender.safeAreaInset) * model.scale;
     this.#group.scale.set(scale, scale, scale);
     this.#group.position.x = model.tracking.x;
     this.#group.position.y = model.tracking.y - BASE_PADDING_TOP * scale;

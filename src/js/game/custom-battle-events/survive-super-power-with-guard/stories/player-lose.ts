@@ -24,9 +24,7 @@ export async function playerLose(props: CustomBattleEventProps) {
   await scrollRightMessages(props, [
     ["ツバサ", `「防御用の${wbr}バッテリーが${wbr}足りなかった`],
     [`${highlight("0攻撃")}でバッテリーの節約`],
-    [
-      `${highlight("バースト")}や${highlight("パイロットスキル")}で${wbr}バッテリー回復`,
-    ],
+    [`${highlight("バースト")}や${highlight("パイロットスキル")}で${wbr}バッテリー回復`],
     [`こうすれば${wbr}負けなかった」`],
   ]);
   props.view.dom.rightMessageWindow.darken();

@@ -6,10 +6,7 @@ import { EpisodeSelectorProps } from "../props";
  * @param props 画面プロパティ
  * @param episodeID エピソードID
  */
-export function selectEpisodeElement(
-  props: Readonly<EpisodeSelectorProps>,
-  episodeID: EpisodeID,
-) {
+export function selectEpisodeElement(props: Readonly<EpisodeSelectorProps>, episodeID: EpisodeID) {
   props.episodeElements.forEach((episodeElement) => {
     episodeElement.checked(episodeElement.id === episodeID);
   });

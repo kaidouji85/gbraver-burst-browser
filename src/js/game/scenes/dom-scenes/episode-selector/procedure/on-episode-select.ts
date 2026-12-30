@@ -17,9 +17,7 @@ export function onEpisodeSelect(
     return;
   }
 
-  const episodeDetail = props.episodeDetails.find(
-    (v) => v.id === episodeElement.id,
-  );
+  const episodeDetail = props.episodeDetails.find((v) => v.id === episodeElement.id);
   if (!episodeDetail) {
     return;
   }

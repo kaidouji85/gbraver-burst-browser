@@ -14,7 +14,6 @@ export type Elements = {
  */
 export function extractElements(root: HTMLElement, ids: DataIDs): Elements {
   const batteries: HTMLElement =
-    root.querySelector(`[data-id="${ids.batteries}"]`) ??
-    document.createElement("div");
+    root.querySelector(`[data-id="${ids.batteries}"]`) ?? document.createElement("div");
   return { batteries };
 }

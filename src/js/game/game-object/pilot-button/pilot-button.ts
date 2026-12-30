@@ -7,10 +7,7 @@ import { decide } from "./animation/decide";
 import { open } from "./animation/open";
 import { bindEventListener } from "./procedure/bind-event-listner";
 import { notifyPressed } from "./procedure/notify-pressed";
-import {
-  createPilotButtonProps,
-  PropsCreatorParams,
-} from "./props/create-pilot-button-props";
+import { createPilotButtonProps, PropsCreatorParams } from "./props/create-pilot-button-props";
 import { PilotButtonProps } from "./props/pilot-button-props";
 
 /** コンストラクタのパラメータ */

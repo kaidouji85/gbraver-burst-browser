@@ -27,14 +27,7 @@ type Options = Readonly<AbortManagerContainer> &
  * @param options シーン切り替えオプション
  */
 export const switchDOMScene = (options: Options): void => {
-  const {
-    abort,
-    postBattle,
-    domSceneBinder,
-    tdSceneBinder,
-    scene,
-    unsubscribers,
-  } = options;
+  const { abort, postBattle, domSceneBinder, tdSceneBinder, scene, unsubscribers } = options;
   abort.getAbortController().abort(createAbortError("switch scene"));
   postBattle.hide();
   if (tdSceneBinder.isSceneBound()) {

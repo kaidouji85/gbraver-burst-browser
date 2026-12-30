@@ -1,10 +1,4 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import { canBeatDown } from "./can-beat-down";
 import { getExpectedPlayer } from "./get-expected-player";
@@ -24,12 +18,8 @@ const ZERO_BATTERY: Command = {
 
 /** @override 攻撃ルーチン */
 const attackRoutine: SimpleRoutine = (data) => {
-  const battery4 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 4,
-  );
-  const pilotSkill = data.commands.find(
-    (v) => v.type === "PILOT_SKILL_COMMAND",
-  );
+  const battery4 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 4);
+  const pilotSkill = data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND");
   const { expectedPlayer } = getExpectedPlayer(data);
 
   if (data.enemy.armdozer.maxBattery === 4 && battery4) {
@@ -81,15 +71,9 @@ const attackRoutine: SimpleRoutine = (data) => {
 /** @override 防御ルーチン */
 const defenseRoutine: SimpleRoutine = (data) => {
   const burst = data.commands.find((v) => v.type === "BURST_COMMAND");
-  const pilotSkill = data.commands.find(
-    (v) => v.type === "PILOT_SKILL_COMMAND",
-  );
-  const battery3 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 3,
-  );
-  const battery1 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const pilotSkill = data.commands.find((v) => v.type === "PILOT_SKILL_COMMAND");
+  const battery3 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 3);
+  const battery1 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   const { expectedPlayer, expectedPlayerBattery } = getExpectedPlayer(data);
 
   if (burst && data.enemy.armdozer.battery <= 0) {
@@ -151,8 +135,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function genesisBraverNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.GENESIS_BRAVER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.YUUYA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

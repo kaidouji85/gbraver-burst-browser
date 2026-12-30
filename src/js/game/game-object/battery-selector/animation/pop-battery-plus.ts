@@ -8,9 +8,7 @@ import { BatterySelectorAnimationProps } from "./animation-props";
  * @param props アニメーションプロパティ
  * @returns アニメーション
  */
-export function popBatteryPlusSilently(
-  props: BatterySelectorAnimationProps,
-): Animate {
+export function popBatteryPlusSilently(props: BatterySelectorAnimationProps): Animate {
   const { model } = props;
   return tween(model, (t) => t.to({ plusButtonScale: 1.1 }, 100)).chain(
     tween(model, (t) => t.to({ plusButtonScale: 1 }, 100)),

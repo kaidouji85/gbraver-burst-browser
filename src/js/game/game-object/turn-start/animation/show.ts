@@ -9,9 +9,7 @@ import { TurnStartModel } from "../model/turn-start-model";
  * @returns アニメーション
  */
 export function show(model: TurnStartModel): Animate {
-  return tween(model, (t) =>
-    t.to({ opacity: 0, position: { x: 180 } }, 0),
-  ).chain(
+  return tween(model, (t) => t.to({ opacity: 0, position: { x: 180 } }, 0)).chain(
     all(
       tween(model, (t) => t.to({ opacity: 1 }, 200)),
       tween(model, (t) => t.to({ position: { x: 0 } }, 400)),

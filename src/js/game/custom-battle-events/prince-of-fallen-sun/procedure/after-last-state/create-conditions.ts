@@ -7,12 +7,9 @@ import { Conditions } from "./conditions";
  * @param props イベントプロパティ
  * @returns 条件オブジェクト
  */
-export function createConditions(
-  props: LastStateEventProps & PrinceOfFallenSunProps,
-): Conditions {
+export function createConditions(props: LastStateEventProps & PrinceOfFallenSunProps): Conditions {
   const { update } = props;
-  const player =
-    update.at(-1)?.players.find((p) => p.playerId === props.playerId) ?? null;
+  const player = update.at(-1)?.players.find((p) => p.playerId === props.playerId) ?? null;
   const gameEnd =
     update
       .map((s) => s.effect)

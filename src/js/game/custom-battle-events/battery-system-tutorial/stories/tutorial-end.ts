@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -23,14 +24,9 @@ export async function tutorialEnd(props: CustomBattleEventProps) {
   ]);
   await refreshConversation(props);
   activeLeftMessageWindowWithFace(props, "Tsubasa");
-  props.view.dom.leftMessageWindow.messages([
-    "ツバサ",
-    `「ありがとう${wbr}ございました」`,
-  ]);
+  props.view.dom.leftMessageWindow.messages(["ツバサ", `「ありがとう${wbr}ございました」`]);
   props.view.dom.leftMessageWindow.scrollUp();
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「ありがとう${wbr}ございました」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「ありがとう${wbr}ございました」`]]);
   invisibleAllMessageWindows(props);
 }

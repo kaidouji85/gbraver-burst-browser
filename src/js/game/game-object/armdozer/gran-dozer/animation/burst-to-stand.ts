@@ -1,9 +1,6 @@
 import { delay } from "../../../../../animation/delay";
 import { tween } from "../../../../../animation/tween";
-import {
-  ARMDOZER_SPRITE_FRONT_Z,
-  ARMDOZER_SPRITE_STANDARD_Z,
-} from "../../../td-position";
+import { ARMDOZER_SPRITE_FRONT_Z, ARMDOZER_SPRITE_STANDARD_Z } from "../../../td-position";
 import { GranDozerAnimationProps } from "./animation-props";
 
 /**

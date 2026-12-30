@@ -8,9 +8,7 @@ import { LightningBarrierAnimationProps } from "./animation-props";
  * @param props アニメーションプロパティ
  * @returns アニメーション
  */
-export function electrification(
-  props: LightningBarrierAnimationProps,
-): Animate {
+export function electrification(props: LightningBarrierAnimationProps): Animate {
   const { model } = props;
   return onStart(() => {
     model.animation.frame = 0;

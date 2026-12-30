@@ -23,9 +23,7 @@ type EffectOverView = {
  * @returns エフェクト有効期間の概要
  */
 const getEffectPeriodOverview = (period: EffectPeriod) => {
-  return period.type === "TurnLimit"
-    ? `（残り${period.remainingTurn}ターン）`
-    : "";
+  return period.type === "TurnLimit" ? `（残り${period.remainingTurn}ターン）` : "";
 };
 
 /**
@@ -33,9 +31,7 @@ const getEffectPeriodOverview = (period: EffectPeriod) => {
  * @param effect 攻撃補正エフェクト
  * @returns 攻撃補正の概要
  */
-export const getCorrectPowerOverview = (
-  effect: CorrectPower,
-): EffectOverView => {
+export const getCorrectPowerOverview = (effect: CorrectPower): EffectOverView => {
   const sign = 0 < effect.power ? "+" : "-";
   return {
     effect: `攻撃${sign}${effect.power}`,
@@ -47,9 +43,7 @@ export const getCorrectPowerOverview = (
  * 攻撃補正半減の概要を取得する
  * @returns 攻撃補正半減の概要
  */
-export const getHalveCorrectPowerOverView = (
-  effect: HalveCorrectPower,
-): EffectOverView => {
+export const getHalveCorrectPowerOverView = (effect: HalveCorrectPower): EffectOverView => {
   return {
     effect: `攻撃アップ半減`,
     annotation: getEffectPeriodOverview(effect.period),
@@ -84,9 +78,7 @@ export const getContinuousActivePlayerOverview = (): EffectOverView => {
  * @param effect バッテリー補正のエフェクト
  * @returns バッテリー補正の概要
  */
-export const getBatteryCorrectionOverview = (
-  effect: BatteryCorrection,
-): EffectOverView => {
+export const getBatteryCorrectionOverview = (effect: BatteryCorrection): EffectOverView => {
   const sign = 0 < effect.batteryCorrection ? "+" : "-";
   return {
     effect: `バッテリー${sign}${effect.batteryCorrection}`,
@@ -98,9 +90,7 @@ export const getBatteryCorrectionOverview = (
  * ダメージ半減の概要を取得する
  * @returns ダメージ半減の概要
  */
-export const getDamageHalvedOverview = (
-  effect: DamageHalved,
-): EffectOverView => {
+export const getDamageHalvedOverview = (effect: DamageHalved): EffectOverView => {
   return {
     effect: `被ダメージ半減`,
     annotation: getEffectPeriodOverview(effect.period),
@@ -137,9 +127,7 @@ export const getTurnStartBatteryCorrectOverview = (
  * @param effect アームドーザエフェクト
  * @returns アームドーザエフェクトの概要、概要が存在しない場合はnull
  */
-export function getEffectOverView(
-  effect: ArmdozerEffect,
-): EffectOverView | null {
+export function getEffectOverView(effect: ArmdozerEffect): EffectOverView | null {
   switch (effect.type) {
     case "CorrectPower":
       return getCorrectPowerOverview(effect);

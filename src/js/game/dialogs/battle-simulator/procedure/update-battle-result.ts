@@ -1,9 +1,4 @@
-import {
-  BattleResult,
-  battleResult,
-  correctedBattery,
-  PlayerState,
-} from "gbraver-burst-core";
+import { BattleResult, battleResult, correctedBattery, PlayerState } from "gbraver-burst-core";
 
 import { updateBatteryCorrect } from "../dom/update-battery-correct";
 import { updateBattleResultName } from "../dom/update-battle-result-name";
@@ -31,14 +26,7 @@ const getCorrectedBattery = (player: PlayerState, battery: number) =>
  * @returns 分割結果
  */
 const divideOnPlayerAttacker = (props: BattleSimulatorProps) => {
-  const {
-    player,
-    playerBattery,
-    playerElements,
-    enemy,
-    enemyBattery,
-    enemyElements,
-  } = props;
+  const { player, playerBattery, playerElements, enemy, enemyBattery, enemyElements } = props;
   return {
     attacker: player,
     originAttackerBattery: playerBattery,
@@ -57,14 +45,7 @@ const divideOnPlayerAttacker = (props: BattleSimulatorProps) => {
  * @returns 分割結果
  */
 const divideOnEnemyAttacker = (props: BattleSimulatorProps) => {
-  const {
-    player,
-    playerBattery,
-    playerElements,
-    enemy,
-    enemyBattery,
-    enemyElements,
-  } = props;
+  const { player, playerBattery, playerElements, enemy, enemyBattery, enemyElements } = props;
   return {
     attacker: enemy,
     originAttackerBattery: enemyBattery,
@@ -82,9 +63,7 @@ const divideOnEnemyAttacker = (props: BattleSimulatorProps) => {
  * @param result
  */
 const getDamageValue = (result: BattleResult) =>
-  result.name === "NormalHit" ||
-  result.name === "CriticalHit" ||
-  result.name === "Guard"
+  result.name === "NormalHit" || result.name === "CriticalHit" || result.name === "Guard"
     ? result.damage
     : 0;
 
@@ -103,15 +82,8 @@ export const updateBattleResult = (props: BattleSimulatorProps) => {
     originDefenderBattery,
     defenderBattery,
     defenderElements,
-  } = isPlayerAttacker
-    ? divideOnPlayerAttacker(props)
-    : divideOnEnemyAttacker(props);
-  const result = battleResult(
-    attacker,
-    attackerBattery,
-    defender,
-    defenderBattery,
-  );
+  } = isPlayerAttacker ? divideOnPlayerAttacker(props) : divideOnEnemyAttacker(props);
+  const result = battleResult(attacker, attackerBattery, defender, defenderBattery);
   const damage = getDamageValue(result);
   const isDeath = defender.armdozer.hp <= damage;
   updateBattleResultName({

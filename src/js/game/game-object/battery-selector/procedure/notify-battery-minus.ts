@@ -8,9 +8,7 @@ import { BatterySelectorProps } from "../props/battery-selector-props";
  * @param props プロパティ
  * @returns 通知ストリーム
  */
-export function notifyBatteryMinus(
-  props: BatterySelectorProps,
-): Observable<unknown> {
+export function notifyBatteryMinus(props: BatterySelectorProps): Observable<unknown> {
   const { view, model } = props;
   return view.notifyMinusButtonPushed().pipe(
     filter(() => !model.shouldPushNotifierStop),

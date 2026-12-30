@@ -6,9 +6,7 @@ import { isEvenMatch } from "../../../is-even-match";
  * @param props イベントプロパティ
  * @returns 判定結果、trueの場合は「raitoAttackWhenEven」
  */
-export function isRaitoAttackWhenEven(
-  props: Readonly<CustomStateAnimationProps>,
-): boolean {
+export function isRaitoAttackWhenEven(props: Readonly<CustomStateAnimationProps>): boolean {
   const { currentState, enemy, player } = props;
   const isEvent = isEvenMatch({ player, enemy });
   return (

@@ -7,10 +7,7 @@ import { TextureId, type TextureResource } from "./texture/resource";
  * @param id テクスチャID
  * @returns テクスチャリソース
  */
-export function findTextureOrThrow(
-  resources: Resources,
-  id: TextureId,
-): TextureResource {
+export function findTextureOrThrow(resources: Resources, id: TextureId): TextureResource {
   const texture = resources.textures.find((texture) => texture.id === id);
   if (!texture) {
     throw Error(`Texture not found: ${id}`);

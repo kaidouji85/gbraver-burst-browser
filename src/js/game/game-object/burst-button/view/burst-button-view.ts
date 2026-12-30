@@ -2,15 +2,16 @@ import { Observable } from "rxjs";
 import * as THREE from "three";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
-import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
 import type { PreRender } from "../../../game-loop/pre-render";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { PushDetector } from "../../push-detector";
-import { circlePushDetector } from "../../push-detector/circle-push-detector";
-import { hudUIScale } from "../../scale";
 import type { BurstButtonModel } from "../model/burst-button-model";
 import type { ArmdozerIcon } from "./armdozer-icon";
+
+import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
+import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
+import { circlePushDetector } from "../../push-detector/circle-push-detector";
+import { hudUIScale } from "../../scale";
 
 /** コンストラクタのパラメータ */
 type Param = ResourcesContainer & {
@@ -42,9 +43,8 @@ export class BurstButtonView {
   constructor(param: Param) {
     this.#group = new THREE.Group();
     const burstButton =
-      param.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BURST_BUTTON,
-      )?.image ?? new Image();
+      param.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BURST_BUTTON)?.image ??
+      new Image();
     this.#burstButton = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -53,13 +53,11 @@ export class BurstButtonView {
     });
     this.#group.add(this.#burstButton.getObject3D());
     this.#armdozerIcon = param.armdozerIcon;
-    this.#armdozerIcon.getObject3D().position.z =
-      this.#burstButton.getObject3D().position.z + 1;
+    this.#armdozerIcon.getObject3D().position.z = this.#burstButton.getObject3D().position.z + 1;
     this.#group.add(this.#armdozerIcon.getObject3D());
     const label =
-      param.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BURST_BUTTON_LABEL,
-      )?.image ?? new Image();
+      param.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BURST_BUTTON_LABEL)
+        ?.image ?? new Image();
     this.#label = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -68,9 +66,8 @@ export class BurstButtonView {
     });
     this.#group.add(this.#label.getObject3D());
     const buttonDisabled =
-      param.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BIG_BUTTON_DISABLED,
-      )?.image ?? new Image();
+      param.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BIG_BUTTON_DISABLED)
+        ?.image ?? new Image();
     this.#buttonDisabled = new SimpleImageMesh({
       canvasSize: 512,
       meshSize: 512,
@@ -111,10 +108,7 @@ export class BurstButtonView {
     this.#label.getObject3D().position.y = -80;
     const disabledOpacity = model.canActivateBurst ? 0 : model.opacity;
     this.#buttonDisabled.setOpacity(disabledOpacity);
-    const devicePerScale = hudUIScale(
-      preRender.rendererDOM,
-      preRender.safeAreaInset,
-    );
+    const devicePerScale = hudUIScale(preRender.rendererDOM, preRender.safeAreaInset);
     const frontScale = devicePerScale * model.scale * 0.3;
     this.#group.scale.set(frontScale, frontScale, 0.3);
     const paddingLeft = 175;

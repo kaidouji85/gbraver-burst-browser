@@ -13,8 +13,7 @@ export function isRaitoBurstWhenIgnoreComboAttack(
     stateHistoryUntilNow
       .at(-2)
       ?.players.find((p) => p.playerId === player.playerId)
-      ?.armdozer.effects.some((e) => e.type === "ContinuousActivePlayer") ??
-    false;
+      ?.armdozer.effects.some((e) => e.type === "ContinuousActivePlayer") ?? false;
   return (
     currentState.effect.name === "BurstEffect" &&
     currentState.effect.burstPlayer === enemy.playerId &&

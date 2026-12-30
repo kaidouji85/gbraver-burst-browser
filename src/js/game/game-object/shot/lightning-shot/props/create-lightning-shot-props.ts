@@ -14,9 +14,7 @@ export type lightningShotPropsOptions = ResourcesContainer & {
  * @param options オプション
  * @returns 電撃ショットのプロパティ
  */
-export function createLightningShotProps(
-  options: lightningShotPropsOptions,
-): LightningShotProps {
+export function createLightningShotProps(options: lightningShotPropsOptions): LightningShotProps {
   const { view } = options;
   const model = createModelInitialValue();
   const sounds = createLightningShotSounds(options);

@@ -8,6 +8,4 @@ import { QueenOfTragedyProps } from "../../props";
 export const yuuyaPilotSkill: ConditionalAnimation<
   CustomStateAnimationProps & QueenOfTragedyProps
 > = (props) =>
-  isPlayerPilotSkillActivatedFromCurrentState(props)
-    ? yuuyaPilotSkillShout(props)
-    : null;
+  isPlayerPilotSkillActivatedFromCurrentState(props) ? yuuyaPilotSkillShout(props) : null;

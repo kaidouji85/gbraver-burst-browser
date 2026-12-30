@@ -2,12 +2,13 @@ import { Observable } from "rxjs";
 import * as THREE from "three";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
-import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
 import type { GameObjectAction } from "../../action/game-object-action";
 import type { PushDetector } from "../../push-detector";
-import { circlePushDetector } from "../../push-detector/circle-push-detector";
 import type { BatterySelectorModel } from "../model";
+
+import { CANVAS_IMAGE_IDS } from "../../../../resource/canvas-image/ids";
+import { SimpleImageMesh } from "../../../../web-gl/mesh/simple-image-mesh";
+import { circlePushDetector } from "../../push-detector/circle-push-detector";
 import { canBatteryMinus } from "../model/can-battery-minus";
 
 /** コンストラクタのパラメータ */
@@ -30,9 +31,8 @@ export class BatteryMinus {
    */
   constructor(param: Param) {
     const active =
-      param.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.BATTERY_MINUS,
-      )?.image ?? new Image();
+      param.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.BATTERY_MINUS)?.image ??
+      new Image();
     this.#activeButton = new SimpleImageMesh({
       canvasSize: 256,
       meshSize: 256,
@@ -40,9 +40,8 @@ export class BatteryMinus {
       imageWidth: 172,
     });
     const buttonDisabled =
-      param.resources.canvasImages.find(
-        (v) => v.id === CANVAS_IMAGE_IDS.SMALL_BUTTON_DISABLED,
-      )?.image ?? new Image();
+      param.resources.canvasImages.find((v) => v.id === CANVAS_IMAGE_IDS.SMALL_BUTTON_DISABLED)
+        ?.image ?? new Image();
     this.#buttonDisabled = new SimpleImageMesh({
       canvasSize: 256,
       meshSize: 256,
@@ -72,21 +71,13 @@ export class BatteryMinus {
     this.#activeButton.setOpacity(model.opacity);
     this.#activeButton
       .getObject3D()
-      .scale.set(
-        model.minusButtonScale,
-        model.minusButtonScale,
-        model.minusButtonScale,
-      );
+      .scale.set(model.minusButtonScale, model.minusButtonScale, model.minusButtonScale);
     const isDisabledVisible = !canBatteryMinus(model);
     const disabledOpacity = isDisabledVisible ? model.opacity : 0;
     this.#buttonDisabled.setOpacity(disabledOpacity);
     this.#buttonDisabled
       .getObject3D()
-      .scale.set(
-        model.minusButtonScale,
-        model.minusButtonScale,
-        model.minusButtonScale,
-      );
+      .scale.set(model.minusButtonScale, model.minusButtonScale, model.minusButtonScale);
   }
 
   /**

@@ -2,7 +2,7 @@ import { EndBattle } from "../../../game-actions/end-battle";
 import { GameProps } from "../../../game-props";
 import { InProgress } from "../../../in-progress";
 import { CasualMatch } from "../../../in-progress/casual-match";
-import { showPlayerPickerDialog } from "./show-player-picker-dialog";
+import { showPlayerPickerDialogWhenRematch } from "./show-player-picker-dialog-when-rematch";
 
 /**
  * カジュアルマッチを終了する
@@ -27,6 +27,6 @@ export async function endCasualMatch(
 
   props.suddenlyBattleEnd.unbind();
   props.rematchCancelled.bind(rematchRoom);
-  await showPlayerPickerDialog(props, action);
+  await showPlayerPickerDialogWhenRematch(props, action);
   return { ...inProgress, casualMatch: { type: "Rematch", rematchRoom } };
 }

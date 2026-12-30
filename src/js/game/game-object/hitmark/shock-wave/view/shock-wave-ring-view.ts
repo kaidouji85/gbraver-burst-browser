@@ -20,10 +20,7 @@ export class ShockWaveRingView {
   #mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
 
   constructor(resources: Resources) {
-    const { texture } = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.HITMARK_SHOCK_WAVE_RING,
-    );
+    const { texture } = findTextureOrThrow(resources, TEXTURE_IDS.HITMARK_SHOCK_WAVE_RING);
     const material = new THREE.MeshBasicMaterial({
       side: THREE.FrontSide,
       blending: THREE.AdditiveBlending,

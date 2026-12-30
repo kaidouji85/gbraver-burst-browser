@@ -4,7 +4,6 @@ import type {
   Burst,
   ContinuousAttack,
   EffectClear,
-  ForceTurnEnd,
   Ineffective,
   LightningBarrier,
   RecoverBattery,
@@ -55,15 +54,6 @@ function batteryLimitBreakOverview(burst: BatteryLimitBreak): string {
 }
 
 /**
- * 強制ターンエンド概要
- * @param burst バースト情報
- * @returns 説明文
- */
-function forceTurnEndOverview(burst: ForceTurnEnd): string {
-  return `バッテリー${burst.recoverBattery}回復、強制的に自分ターンにする`;
-}
-
-/**
  * 効果無効化概要
  * @param burst バースト情報
  * @returns 説明文
@@ -98,8 +88,6 @@ export function burstOverview(burst: Burst): string {
       return continuousAttackOverview(burst);
     case "BatteryLimitBreak":
       return batteryLimitBreakOverview(burst);
-    case "ForceTurnEnd":
-      return forceTurnEndOverview(burst);
     case "Ineffective":
       return ineffectiveOverview(burst);
     case "EffectClear":

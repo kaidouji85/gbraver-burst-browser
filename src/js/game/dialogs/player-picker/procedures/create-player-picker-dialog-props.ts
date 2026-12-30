@@ -42,14 +42,7 @@ export type CreatePlayerPickerDialogPropsOptions = ResourcesContainer &
 export const createPlayerPickerDialogProps = (
   options: CreatePlayerPickerDialogPropsOptions,
 ): PlayerPickerDialogProps => {
-  const {
-    resources,
-    se,
-    armdozerIds,
-    pilotIds,
-    initialArmdozerId,
-    initialPilotId,
-  } = options;
+  const { resources, se, armdozerIds, pilotIds, initialArmdozerId, initialPilotId } = options;
 
   const root = document.createElement("div");
   root.className = ROOT;
@@ -65,9 +58,7 @@ export const createPlayerPickerDialogProps = (
   const armdozerPicker = extractArmdozerPicker(root);
   armdozerPicker.append(...armdozerIcons.map((icon) => icon.getRootElement()));
 
-  const pilotIcons = pilotIds.map((pilotId) =>
-    createPilotIcon({ resources, pilotId }),
-  );
+  const pilotIcons = pilotIds.map((pilotId) => createPilotIcon({ resources, pilotId }));
   pilotIcons.forEach((icon) => {
     const isChecked = icon.pilotId === initialPilotId;
     icon.checked(isChecked);
@@ -76,11 +67,9 @@ export const createPlayerPickerDialogProps = (
   pilotPicker.append(...pilotIcons.map((icon) => icon.getRootElement()));
 
   const changeValueSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
   const pushButtonSound =
-    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((s) => s.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
 
   return {
     selectedArmdozerId: initialArmdozerId,

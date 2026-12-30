@@ -7,10 +7,7 @@ import { SecretPlayerSelectProps } from "../props";
  * @param props 画面プロパティ
  * @param action アクション
  */
-export function onPrevButtonPush(
-  props: SecretPlayerSelectProps,
-  action: PushDOM,
-) {
+export function onPrevButtonPush(props: SecretPlayerSelectProps, action: PushDOM) {
   action.event.preventDefault();
   action.event.stopPropagation();
   props.exclusive.execute(async () => {

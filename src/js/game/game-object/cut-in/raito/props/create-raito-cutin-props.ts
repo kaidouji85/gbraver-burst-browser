@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createRaitoCutInProps(
-  params: PropsCreatorParams,
-): RaitoCutInProps {
+export function createRaitoCutInProps(params: PropsCreatorParams): RaitoCutInProps {
   const { resources } = params;
   return {
     ...params,

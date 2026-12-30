@@ -11,9 +11,7 @@ import { onPrevButtonPush } from "./on-prev-button-push";
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListener(
-  props: Readonly<ArmdozerSelectorProps>,
-): Unsubscribable[] {
+export function bindEventListener(props: Readonly<ArmdozerSelectorProps>): Unsubscribable[] {
   return [
     ...props.armdozerIcons.map((icon) =>
       icon.notifySelection().subscribe(() => {

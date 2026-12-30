@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -12,21 +13,14 @@ import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export async function burstIsTrumpCard(
-  props: CustomBattleEventProps,
-): Promise<void> {
+export async function burstIsTrumpCard(props: CustomBattleEventProps): Promise<void> {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
-    [
-      "ツバサ",
-      `「シンヤ${wbr} 今は${wbr}まだ${wbr}バーストする${wbr}タイミングでは${wbr}ない」`,
-    ],
+    ["ツバサ", `「シンヤ${wbr} 今は${wbr}まだ${wbr}バーストする${wbr}タイミングでは${wbr}ない」`],
   ]);
   props.view.dom.leftMessageWindow.darken();
   activeRightMessageWindowWithFace(props, "Shinya");
-  await scrollRightMessages(props, [
-    ["シンヤ", `「へ？${wbr} どうして${wbr}ッスか」`],
-  ]);
+  await scrollRightMessages(props, [["シンヤ", `「へ？${wbr} どうして${wbr}ッスか」`]]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [

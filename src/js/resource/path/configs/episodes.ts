@@ -25,13 +25,11 @@ export const EpisodePathConfigs: PathConfig[] = [
   },
   {
     id: PathIds.IMAGE_CUT_CONFRONTATION_TWO_BRAVER,
-    path: (root) =>
-      `${root.get()}/episodes/image-cut-confrontation-two-braver.webp`,
+    path: (root) => `${root.get()}/episodes/image-cut-confrontation-two-braver.webp`,
   },
   {
     id: PathIds.IMAGE_CUT_PRINCE_OF_FALLEN_SUN,
-    path: (root) =>
-      `${root.get()}/episodes/image-cut-prince-of-fallen-sun.webp`,
+    path: (root) => `${root.get()}/episodes/image-cut-prince-of-fallen-sun.webp`,
   },
   {
     id: PathIds.IMAGE_CUT_QUEEN_OF_TRAGEDY,
@@ -39,7 +37,6 @@ export const EpisodePathConfigs: PathConfig[] = [
   },
   {
     id: PathIds.IMAGE_CUT_SURVIVE_SUPER_POWER_WITH_GUARD,
-    path: (root) =>
-      `${root.get()}/episodes/image-cut-survive-super-power-with-guard.webp`,
+    path: (root) => `${root.get()}/episodes/image-cut-survive-super-power-with-guard.webp`,
   },
 ];

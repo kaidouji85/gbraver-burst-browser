@@ -17,9 +17,7 @@ export type GranDozerPropsCreatorOptions = SEPlayerContainer &
  * @param options オプション
  * @returns 生成したプロパティ
  */
-export function createGranDozerProps(
-  options: GranDozerPropsCreatorOptions,
-): GranDozerProps {
+export function createGranDozerProps(options: GranDozerPropsCreatorOptions): GranDozerProps {
   return {
     ...options,
     model: createInitialValue(),

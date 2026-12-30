@@ -11,8 +11,7 @@ export function switchEpisodeTab(
   props: Readonly<EpisodeSelectorProps>,
   episodeType: EpisodeType,
 ): void {
-  props.mainEpisodeTab.className =
-    episodeType === "Episode" ? EPISODE_TYPE_SELECTED : EPISODE_TYPE;
+  props.mainEpisodeTab.className = episodeType === "Episode" ? EPISODE_TYPE_SELECTED : EPISODE_TYPE;
   props.sideEpisodeTab.className =
     episodeType === "Side Episode" ? EPISODE_TYPE_SELECTED : EPISODE_TYPE;
 }

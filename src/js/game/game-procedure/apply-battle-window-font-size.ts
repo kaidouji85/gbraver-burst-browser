@@ -17,9 +17,7 @@ const BattleWindowFontSizeMap = {
  * 戦闘ウィンドウのフォントサイズを適用する
  * @param battleWindowFontSize 戦闘ウィンドウのフォントサイズ値
  */
-export function applyBattleWindowFontSize(
-  battleWindowFontSize: BattleWindowFontSize,
-) {
+export function applyBattleWindowFontSize(battleWindowFontSize: BattleWindowFontSize) {
   const value = BattleWindowFontSizeMap[battleWindowFontSize];
   setBattleWindowFontSize(value);
 }

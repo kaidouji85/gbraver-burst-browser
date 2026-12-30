@@ -8,18 +8,11 @@ import { GameProps } from "../../game-props";
  * @param props ゲームプロパティ
  * @param dialog アカウント削除同意ダイアログ
  */
-export const switchAccountConsentDialog = (
-  props: GameProps,
-  dialog: DeleteAccountConsentDialog,
-) =>
+export const switchAccountConsentDialog = (props: GameProps, dialog: DeleteAccountConsentDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
-      dialog
-        .notifyAccountDeletion()
-        .pipe(map(() => ({ type: "DeleteAccount" }))),
-      dialog
-        .notifyClosed()
-        .pipe(map(() => ({ type: "CancelAccountDeletion" }))),
+      dialog.notifyAccountDeletion().pipe(map(() => ({ type: "DeleteAccount" }))),
+      dialog.notifyClosed().pipe(map(() => ({ type: "CancelAccountDeletion" }))),
     ]),
   );

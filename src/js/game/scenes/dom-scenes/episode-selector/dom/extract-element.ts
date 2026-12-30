@@ -11,11 +11,8 @@ export const extractEpisodes = (root: HTMLElement): HTMLElement =>
  * @param root ルート要素
  * @returns 取得結果
  */
-export const extractEpisodeImageCutContainer = (
-  root: HTMLElement,
-): HTMLElement =>
-  root.querySelector(`[data-id="episodeImageCutContainer"]`) ??
-  document.createElement("div");
+export const extractEpisodeImageCutContainer = (root: HTMLElement): HTMLElement =>
+  root.querySelector(`[data-id="episodeImageCutContainer"]`) ?? document.createElement("div");
 
 /**
  * メインエピソードタブを抽出する
@@ -23,8 +20,7 @@ export const extractEpisodeImageCutContainer = (
  * @returns 取得結果
  */
 export const extractMainEpisodeTab = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="mainEpisodeTab"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="mainEpisodeTab"]`) ?? document.createElement("div");
 
 /**
  * サイドエピソードタブを抽出する
@@ -32,8 +28,7 @@ export const extractMainEpisodeTab = (root: HTMLElement): HTMLElement =>
  * @returns 取得結果
  */
 export const extractSideEpisodeTab = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="sideEpisodeTab"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="sideEpisodeTab"]`) ?? document.createElement("div");
 
 /**
  * エピソードタイトルを抽出する
@@ -41,8 +36,7 @@ export const extractSideEpisodeTab = (root: HTMLElement): HTMLElement =>
  * @returns 取得結果
  */
 export const extractEpisodeTitle = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="episodeTitle"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="episodeTitle"]`) ?? document.createElement("div");
 
 /**
  * エピソード導入を抽出する
@@ -50,8 +44,7 @@ export const extractEpisodeTitle = (root: HTMLElement): HTMLElement =>
  * @returns 取得結果
  */
 export const extractEpisodeIntroduction = (root: HTMLElement): HTMLElement =>
-  root.querySelector(`[data-id="episodeIntroduction"]`) ??
-  document.createElement("div");
+  root.querySelector(`[data-id="episodeIntroduction"]`) ?? document.createElement("div");
 
 /**
  * 戻るボタンを抽出する

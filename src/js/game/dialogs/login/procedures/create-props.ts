@@ -6,11 +6,7 @@ import { createEmptySoundResource } from "../../../../resource/sound/empty-sound
 import { SOUND_IDS } from "../../../../resource/sound/ids";
 import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { ROOT_CLASS_NAME } from "../dom/class-name";
-import {
-  extractCloseButton,
-  extractCloser,
-  extractLoginButton,
-} from "../dom/extract-element";
+import { extractCloseButton, extractCloser, extractLoginButton } from "../dom/extract-element";
 import { rootInnerHTML } from "../dom/root-inner-html";
 import { LoginDialogProps } from "../props";
 
@@ -39,11 +35,9 @@ export function createProps(params: PropsCreatorParams): LoginDialogProps {
   const closeDialog = new Subject<void>();
   const login = new Subject<void>();
   const changeValue =
-    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.CHANGE_VALUE) ?? createEmptySoundResource();
   const pushButton =
-    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ??
-    createEmptySoundResource();
+    resources.sounds.find((v) => v.id === SOUND_IDS.PUSH_BUTTON) ?? createEmptySoundResource();
   const exclusive = new Exclusive();
 
   return {

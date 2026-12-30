@@ -14,20 +14,14 @@ import { ShinBraverBattle } from "./shin-braver-battle";
  * @param param パラメータ
  * @returns アニメーション
  */
-export function shinBraverAttack(
-  param: ShinBraverBattle<BattleResult>,
-): Animate {
+export function shinBraverAttack(param: ShinBraverBattle<BattleResult>): Animate {
   const { result } = param;
   switch (result.name) {
     case "NormalHit":
     case "CriticalHit":
-      return param.isDeath
-        ? down({ ...param, result })
-        : attack({ ...param, result });
+      return param.isDeath ? down({ ...param, result }) : attack({ ...param, result });
     case "Guard":
-      return param.isDeath
-        ? down({ ...param, result })
-        : guard({ ...param, result });
+      return param.isDeath ? down({ ...param, result }) : guard({ ...param, result });
     case "Miss":
       return miss({ ...param, result });
     case "Feint":

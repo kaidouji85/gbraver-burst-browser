@@ -8,9 +8,7 @@ import { Conditions } from "./conditions";
  * @param props イベントプロパティ
  * @returns 条件オブジェクト
  */
-export function createConditions(
-  props: LastStateEventProps & PrinceOfFallenSunProps,
-): Conditions {
+export function createConditions(props: LastStateEventProps & PrinceOfFallenSunProps): Conditions {
   const turn = turnCount(props.stateHistory);
   const { isRetry } = props;
   return { turn, isRetry };

@@ -1,9 +1,10 @@
+import type { GenesisBraverModel } from "./genesis-braver-model";
+
 import {
   ARMDOZER_SPRITE_STANDARD_X,
   ARMDOZER_SPRITE_STANDARD_Y,
   ARMDOZER_SPRITE_STANDARD_Z,
 } from "../../../td-position";
-import type { GenesisBraverModel } from "./genesis-braver-model";
 
 /**
  * ジェネシスブレイバーモデル初期値生成

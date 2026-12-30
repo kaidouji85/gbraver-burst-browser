@@ -6,10 +6,7 @@ import { BatterySelectorProps } from "../props/battery-selector-props";
  * @param props ゲームオブジェクトプロパティ
  * @param action アクション
  */
-export function onPreRender(
-  props: Readonly<BatterySelectorProps>,
-  action: PreRender,
-): void {
+export function onPreRender(props: Readonly<BatterySelectorProps>, action: PreRender): void {
   const { view, model } = props;
   view.engage(model, action);
 }

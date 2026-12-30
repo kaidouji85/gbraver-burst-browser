@@ -27,10 +27,7 @@ function focusToBurstPlayer(param: NeoLandozerBurst<Burst>) {
   const duration = 500;
   const x = param.burstArmdozerTD.neoLandozer.getObject3D().position.x;
   const z = "-60";
-  return all(
-    param.tdCamera.move({ x, z }, duration),
-    param.tdCamera.lookAt({ x, z }, duration),
-  );
+  return all(param.tdCamera.move({ x, z }, duration), param.tdCamera.lookAt({ x, z }, duration));
 }
 
 /**
@@ -50,19 +47,14 @@ function neoLandozerBuffPower(param: NeoLandozerBurst<BuffPower>): Animate {
   )
     .chain(delay(800))
     .chain(
-      all(
-        param.burstArmdozerHUD.cutIn.hidden(),
-        param.hudObjects.rearmostFader.opacity(0, 300),
-      ),
+      all(param.burstArmdozerHUD.cutIn.hidden(), param.hudObjects.rearmostFader.opacity(0, 300)),
     )
     .chain(delay(300))
     .chain(param.burstPlayerTD.armdozerEffects.powerUp.popUp())
     .chain(delay(200))
     .chain(
       all(
-        param.burstPlayerHUD.gauge.battery(
-          param.burstPlayerState.armdozer.battery,
-        ),
+        param.burstPlayerHUD.gauge.battery(param.burstPlayerState.armdozer.battery),
         param.burstPlayerTD.recoverBattery.popUp(param.burst.recoverBattery),
       ),
     )

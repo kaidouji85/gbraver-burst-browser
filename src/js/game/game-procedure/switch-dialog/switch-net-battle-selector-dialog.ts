@@ -8,19 +8,12 @@ import { GameProps } from "../../game-props";
  * @param props ゲームプロパティ
  * @param dialog ネットバトルセレクターダイアログ
  */
-export const switchNetBattleSelectorDialog = (
-  props: GameProps,
-  dialog: NetBattleSelectorDialog,
-) =>
+export const switchNetBattleSelectorDialog = (props: GameProps, dialog: NetBattleSelectorDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([
-      dialog
-        .notifyCasualMatchSelection()
-        .pipe(map(() => ({ type: "CasualMatchStart" }))),
-      dialog
-        .notifyPrivateMatchHostSelection()
-        .pipe(map(() => ({ type: "PrivateMatchHostStart" }))),
+      dialog.notifyCasualMatchSelection().pipe(map(() => ({ type: "CasualMatchStart" }))),
+      dialog.notifyPrivateMatchHostSelection().pipe(map(() => ({ type: "PrivateMatchHostStart" }))),
       dialog
         .notifyPrivateMatchGuestSelection()
         .pipe(map(() => ({ type: "PrivateMatchGuestStart" }))),

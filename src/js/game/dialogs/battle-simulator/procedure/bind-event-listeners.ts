@@ -24,9 +24,7 @@ const pushStreamIfNotDisabled = (button: HTMLButtonElement) =>
  * @param props プロパティ
  * @returns アンサブスクライバ
  */
-export function bindEventListeners(
-  props: BattleSimulatorProps,
-): Unsubscribable[] {
+export function bindEventListeners(props: BattleSimulatorProps): Unsubscribable[] {
   const { backGround, closer, playerElements, enemyElements } = props;
   return [
     pushStreamIfNotDisabled(playerElements.batteryPlus).subscribe((action) => {

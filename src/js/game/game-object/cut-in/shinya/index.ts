@@ -1,8 +1,9 @@
 import { Observable } from "rxjs";
 
 import type { ResourcesContainer } from "../../../../resource";
-import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import type { GameObjectAction } from "../../action/game-object-action";
+
+import { SEPlayerContainer } from "../../../../sounds/se/se-player";
 import { ShinyaCutIn } from "./shinya";
 import { EnemyShinyaView } from "./view/enemy-shinya-view";
 import { PlayerShinyaView } from "./view/player-shinya-view";
@@ -19,9 +20,7 @@ export type ShinyaCutInCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns シンヤ カットイン
  */
-export function playerShinyaCutIn(
-  params: ShinyaCutInCreatorParams,
-): ShinyaCutIn {
+export function playerShinyaCutIn(params: ShinyaCutInCreatorParams): ShinyaCutIn {
   const { resources } = params;
   const view = new PlayerShinyaView(resources);
   return new ShinyaCutIn({ ...params, view });
@@ -32,9 +31,7 @@ export function playerShinyaCutIn(
  * @param params 生成パラメータ
  * @returns シンヤ カットイン
  */
-export function enemyShinyaCutIn(
-  params: ShinyaCutInCreatorParams,
-): ShinyaCutIn {
+export function enemyShinyaCutIn(params: ShinyaCutInCreatorParams): ShinyaCutIn {
   const { resources } = params;
   const view = new EnemyShinyaView(resources);
   return new ShinyaCutIn({ ...params, view });

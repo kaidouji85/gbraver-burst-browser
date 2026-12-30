@@ -20,15 +20,11 @@ export type EpisodeDetail = {
  * @param origin エピソード情報
  * @returns 生成結果
  */
-export function createEpisodeDetail(
-  resources: Resources,
-  origin: Episode,
-): EpisodeDetail {
+export function createEpisodeDetail(resources: Resources, origin: Episode): EpisodeDetail {
   return {
     id: origin.id,
     title: `Episode${origin.number}. ${origin.title}`,
-    imageCutPath:
-      resources.paths.find((v) => v.id === origin.imageCutPathId)?.path ?? "",
+    imageCutPath: resources.paths.find((v) => v.id === origin.imageCutPathId)?.path ?? "",
     introduction: origin.introduction,
   };
 }

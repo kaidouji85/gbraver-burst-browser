@@ -8,9 +8,7 @@ import { enemyPilotOnlyShout } from "../../pilot-shout";
  * @param props イベントプロパティ
  * @returns アニメーション
  */
-export const gaiBattleShoutWhenHit = (
-  props: Readonly<CustomBattleEventProps>,
-) =>
+export const gaiBattleShoutWhenHit = (props: Readonly<CustomBattleEventProps>) =>
   onStart(() => {
     enemyPilotOnlyShout(props, "Gai", `よし 手応え${wbr}ありだ`);
   });

@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import {
   activeLeftMessageWindowWithFace,
   activeRightMessageWindowWithFace,
@@ -14,10 +15,7 @@ import { scrollLeftMessages, scrollRightMessages } from "../../scroll-messages";
  */
 export const zeroDefenseWin = async (props: CustomBattleEventProps) => {
   activeRightMessageWindowWithFace(props, "Tsubasa");
-  await scrollRightMessages(props, [
-    ["ツバサ", "「そこまで!!"],
-    ["勝者 シンヤ」"],
-  ]);
+  await scrollRightMessages(props, [["ツバサ", "「そこまで!!"], ["勝者 シンヤ」"]]);
   await refreshConversation(props);
   activeRightMessageWindowWithFace(props, "Shinya");
   await scrollRightMessages(props, [
@@ -25,8 +23,6 @@ export const zeroDefenseWin = async (props: CustomBattleEventProps) => {
   ]);
   props.view.dom.rightMessageWindow.darken();
   activeLeftMessageWindowWithFace(props, "Gai");
-  await scrollLeftMessages(props, [
-    ["ガイ", `「バカな${wbr} この俺が${wbr}負ける${wbr}なんて」`],
-  ]);
+  await scrollLeftMessages(props, [["ガイ", `「バカな${wbr} この俺が${wbr}負ける${wbr}なんて」`]]);
   props.view.dom.leftMessageWindow.darken();
 };

@@ -1,8 +1,9 @@
 import * as THREE from "three";
 
 import type { MouseRaycaster } from "../../raycaster/mouse-raycaster";
-import { createMouseRaycaster } from "../../raycaster/mouse-raycaster";
 import type { MouseUp } from "../dom-event/mouse";
+
+import { createMouseRaycaster } from "../../raycaster/mouse-raycaster";
 
 /** マウスアップレイキャスター*/
 export type MouseUpRaycaster = {
@@ -26,11 +27,7 @@ export function toMouseUpRaycaster(
   renderer: HTMLElement,
   camera: THREE.Camera,
 ): MouseUpRaycaster {
-  const mouseRaycaster: MouseRaycaster = createMouseRaycaster(
-    origin.event,
-    renderer,
-    camera,
-  );
+  const mouseRaycaster: MouseRaycaster = createMouseRaycaster(origin.event, renderer, camera);
   return {
     type: "mouseUpRaycaster",
     mouse: mouseRaycaster,

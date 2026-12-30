@@ -1,4 +1,5 @@
 import type { GBraverBurstBrowserConfig } from "../../../../src/js/game/config/browser-config";
+
 import { isConfigChanged } from "../../../../src/js/game/config/config-changed";
 
 const origin: GBraverBurstBrowserConfig = {

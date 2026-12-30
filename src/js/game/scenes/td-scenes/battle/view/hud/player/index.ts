@@ -49,9 +49,7 @@ function createHUDPlayer(props: HUDPlayerProps): HUDPlayer {
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function playerHUDObjects(
-  params: HUDLayerObjectCreatorParams,
-): HUDPlayer {
+export function playerHUDObjects(params: HUDLayerObjectCreatorParams): HUDPlayer {
   const props = createPlayerProps(params);
   return createHUDPlayer(props);
 }
@@ -61,9 +59,7 @@ export function playerHUDObjects(
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function enemyHUDObjects(
-  params: HUDLayerObjectCreatorParams,
-): HUDPlayer {
+export function enemyHUDObjects(params: HUDLayerObjectCreatorParams): HUDPlayer {
   const props = createEnemyProps(params);
   return createHUDPlayer(props);
 }

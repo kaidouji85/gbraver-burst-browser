@@ -5,10 +5,7 @@ import { Animate } from "../../../../animation/animate";
 import { PreRender } from "../../../game-loop/pre-render";
 import { GameObjectAction } from "../../action/game-object-action";
 import { popUp } from "./animation/pop-up";
-import {
-  createShockWaveProps,
-  PropsCreatorParams,
-} from "./props/create-shock-wave-props";
+import { createShockWaveProps, PropsCreatorParams } from "./props/create-shock-wave-props";
 import { ShockWaveProps } from "./props/shock-wave-props";
 
 /** コンストラクタのパラメータ */

@@ -2,6 +2,7 @@ import { Observable } from "rxjs";
 
 import type { Resources } from "../../../resource";
 import type { GameObjectAction } from "../action/game-object-action";
+
 import { ReflectIndicator } from "./reflect-indicator";
 import { EnemyReflectIndicatorView } from "./view/enemy-reflect-indicator-view";
 import { PlayerReflectIndicatorView } from "./view/player-reflect-indicator-view";

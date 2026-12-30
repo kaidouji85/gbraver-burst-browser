@@ -17,9 +17,7 @@ export type PropsCreatorParams = ResourcesContainer &
  * @param params 生成パラメータ
  * @returns 生成結果
  */
-export function createNeoLandozerProps(
-  params: PropsCreatorParams,
-): NeoLandozerProps {
+export function createNeoLandozerProps(params: PropsCreatorParams): NeoLandozerProps {
   return {
     ...params,
     model: createInitialValue(),

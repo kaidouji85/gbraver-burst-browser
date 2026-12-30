@@ -8,10 +8,7 @@ import { GameProps } from "../../game-props";
  * @param props ゲームプロパティ
  * @param dialog 通信エラーダイアログ
  */
-export const switchNetworkErrorDialog = (
-  props: GameProps,
-  dialog: NetworkErrorDialog,
-) =>
+export const switchNetworkErrorDialog = (props: GameProps, dialog: NetworkErrorDialog) =>
   props.domDialogBinder.bind(
     dialog,
     props.gameAction.connect([

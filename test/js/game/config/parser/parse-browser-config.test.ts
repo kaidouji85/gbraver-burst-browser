@@ -60,9 +60,7 @@ test("指定なしのプロパティは、デフォルト値で補完される",
 });
 
 test("旧画像解像度値はデフォルト値autoで補完される", () => {
-  expect(
-    parseBrowserConfig({ imageResolution: "system-default" }).imageResolution,
-  ).toBe("auto");
+  expect(parseBrowserConfig({ imageResolution: "system-default" }).imageResolution).toBe("auto");
 });
 
 test("空オブジェクトは、デフォルト設定にパースされる", () => {

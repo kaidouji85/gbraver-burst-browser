@@ -1,13 +1,8 @@
-import {
-  ArmdozerIds,
-  Armdozers,
-  Command,
-  PilotIds,
-  Pilots,
-} from "gbraver-burst-core";
+import { ArmdozerIds, Armdozers, Command, PilotIds, Pilots } from "gbraver-burst-core";
 
 import type { NPC } from "./npc";
 import type { SimpleRoutine } from "./simple-npc";
+
 import { SimpleNPC } from "./simple-npc";
 
 /** 0バッテリー */
@@ -21,9 +16,7 @@ const ZERO_BATTERY: Command = {
  * 攻撃ルーチン
  */
 const attackRoutine: SimpleRoutine = ({ commands, enemy }) => {
-  const battery4 = commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 4,
-  );
+  const battery4 = commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 4);
 
   if (5 <= enemy.armdozer.battery && battery4) {
     return battery4;
@@ -37,9 +30,7 @@ const attackRoutine: SimpleRoutine = ({ commands, enemy }) => {
  * 防御ルーチン
  */
 const defenseRoutine: SimpleRoutine = (data) => {
-  const battery1 = data.commands.find(
-    (v) => v.type === "BATTERY_COMMAND" && v.battery === 1,
-  );
+  const battery1 = data.commands.find((v) => v.type === "BATTERY_COMMAND" && v.battery === 1);
   return battery1 ?? ZERO_BATTERY;
 };
 
@@ -49,8 +40,7 @@ const defenseRoutine: SimpleRoutine = (data) => {
  * @returns NPC
  */
 export function attack4Defense1LightningDozerNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.LIGHTNING_DOZER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.LIGHTNING_DOZER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.RAITO) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }
@@ -61,8 +51,7 @@ export function attack4Defense1LightningDozerNPC(): NPC {
  * @returns NPC
  */
 export function attack4Defense1ShinBraverNPC(): NPC {
-  const armdozer =
-    Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
+  const armdozer = Armdozers.find((v) => v.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0];
   const pilot = Pilots.find((v) => v.id === PilotIds.SHINYA) ?? Pilots[0];
   return new SimpleNPC(armdozer, pilot, attackRoutine, defenseRoutine);
 }

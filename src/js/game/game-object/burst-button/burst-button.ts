@@ -8,10 +8,7 @@ import { open } from "./animation/open";
 import { bindEventListener } from "./procedure/bind-event-listener";
 import { notifyPressed } from "./procedure/notify-pressed";
 import { BurstButtonProps } from "./props/burst-button-props";
-import {
-  createBurstButtonProps,
-  PropsCreatorParams,
-} from "./props/create-burst-button-props";
+import { createBurstButtonProps, PropsCreatorParams } from "./props/create-burst-button-props";
 
 /** コンストラクタのパラメータ */
 type BurstButtonParams = PropsCreatorParams;

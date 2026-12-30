@@ -7,10 +7,7 @@ import { startPrivateMatch } from "./start-private-match";
  * @param props ダイアログプロパティ
  * @param event submitイベント
  */
-export function onRoomIDFormSubmit(
-  props: PrivateMatchGuestDialogProps,
-  event: SubmitEvent,
-): void {
+export function onRoomIDFormSubmit(props: PrivateMatchGuestDialogProps, event: SubmitEvent): void {
   event.preventDefault();
   event.stopPropagation();
   props.exclusive.execute(async () => {

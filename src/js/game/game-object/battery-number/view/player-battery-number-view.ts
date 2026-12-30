@@ -26,10 +26,7 @@ export class PlayerBatteryNumberView implements BatteryNumberView {
   #numberMesh: HorizontalAnimationMesh;
 
   constructor(resources: Resources) {
-    const batteryNumber = findTextureOrThrow(
-      resources,
-      TEXTURE_IDS.BATTERY_NUMBER,
-    ).texture;
+    const batteryNumber = findTextureOrThrow(resources, TEXTURE_IDS.BATTERY_NUMBER).texture;
     this.#numberMesh = new HorizontalAnimationMesh({
       texture: batteryNumber,
       maxAnimation: MAX_BATTERY_ANIMATION,
@@ -49,16 +46,13 @@ export class PlayerBatteryNumberView implements BatteryNumberView {
    * @param model モデル
    */
   engage(model: BatteryNumberModel): void {
-    const battery =
-      Math.min(model.battery, MAX_BATTERY_VALUE) / MAX_BATTERY_ANIMATION;
+    const battery = Math.min(model.battery, MAX_BATTERY_VALUE) / MAX_BATTERY_ANIMATION;
     this.#numberMesh.animate(battery);
     this.#numberMesh.opacity(model.opacity);
     this.#numberMesh.getObject3D().position.x = ARMDOZER_EFFECT_STANDARD_X;
     this.#numberMesh.getObject3D().position.y = ARMDOZER_EFFECT_STANDARD_Y;
     this.#numberMesh.getObject3D().position.z = ARMDOZER_EFFECT_STANDARD_Z;
-    this.#numberMesh
-      .getObject3D()
-      .scale.set(model.scale, model.scale, model.scale);
+    this.#numberMesh.getObject3D().scale.set(model.scale, model.scale, model.scale);
   }
 
   /** カメラの方向を向く */

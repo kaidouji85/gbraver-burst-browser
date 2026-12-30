@@ -23,11 +23,9 @@ export class RematchCancelled {
    */
   bind(room: RematchRoom | AnonymousRematchRoom): void {
     this.unbind();
-    this.#unsubscriber = room
-      .opponentCancelledRematchNotifier()
-      .subscribe(() => {
-        this.#notifier.next();
-      });
+    this.#unsubscriber = room.opponentCancelledRematchNotifier().subscribe(() => {
+      this.#notifier.next();
+    });
   }
 
   /**

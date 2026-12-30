@@ -1,4 +1,5 @@
 import { ArmdozerIds, correctPower, PlayerState } from "gbraver-burst-core";
+import Mustache from "mustache";
 
 import { ResourcesContainer } from "../../../../resource";
 import { PathIds } from "../../../../resource/path/ids";
@@ -10,11 +11,8 @@ import {
   TURN_INDICATOR,
   TURN_INDICATOR_ENEMY,
 } from "./class-name";
-import {
-  getEnemyArmdozerClassName,
-  getPlayerArmdozerClassName,
-} from "./get-armdozer-class-name";
-import template from "./root-inner-html.hbs";
+import { getEnemyArmdozerClassName, getPlayerArmdozerClassName } from "./get-armdozer-class-name";
+import template from "./root-inner-html.mustache?raw";
 
 /** 生成パラメータ */
 type RootInnerHtmlParams = ResourcesContainer & {
@@ -33,38 +31,28 @@ type RootInnerHtmlParams = ResourcesContainer & {
 export function rootInnerHTML(params: RootInnerHtmlParams) {
   const { resources, player, enemy, isPlayerAttacker } = params;
 
-  const playerPower =
-    player.armdozer.power + correctPower(player.armdozer.effects);
-  const enemyPower =
-    enemy.armdozer.power + correctPower(enemy.armdozer.effects);
+  const playerPower = player.armdozer.power + correctPower(player.armdozer.effects);
+  const enemyPower = enemy.armdozer.power + correctPower(enemy.armdozer.effects);
 
   const playerArmdozerId = player?.armdozer.id ?? ArmdozerIds.SHIN_BRAVER;
   const playerArmdozerClass = getPlayerArmdozerClassName(playerArmdozerId);
   const playerArmdozerPath =
-    resources.paths.find(
-      (p) => p.id === getArmdozerStandPathId(playerArmdozerId),
-    )?.path ?? "";
+    resources.paths.find((p) => p.id === getArmdozerStandPathId(playerArmdozerId))?.path ?? "";
 
   const enemyArmdozerId = enemy?.armdozer.id ?? ArmdozerIds.SHIN_BRAVER;
   const enemyArmdozerClass = getEnemyArmdozerClassName(enemyArmdozerId);
   const enemyArmdozerPath =
-    resources.paths.find(
-      (p) => p.id === getArmdozerStandPathId(enemyArmdozerId),
-    )?.path ?? "";
+    resources.paths.find((p) => p.id === getArmdozerStandPathId(enemyArmdozerId))?.path ?? "";
 
-  const turnIndicatorClass = isPlayerAttacker
-    ? TURN_INDICATOR
-    : TURN_INDICATOR_ENEMY;
+  const turnIndicatorClass = isPlayerAttacker ? TURN_INDICATOR : TURN_INDICATOR_ENEMY;
 
   const turnIndicatorPath =
     resources.paths.find((p) => p.id === PathIds.TURN_INDICATOR)?.path ?? "";
 
-  const closerPath =
-    resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
+  const closerPath = resources.paths.find((p) => p.id === PathIds.CLOSER)?.path ?? "";
 
-  const batteryIconPath =
-    resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
-  return template({
+  const batteryIconPath = resources.paths.find((p) => p.id === PathIds.BATTERY_ICON)?.path ?? "";
+  return Mustache.render(template, {
     player,
     playerPower,
     enemy,

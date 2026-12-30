@@ -1,5 +1,6 @@
-import { wbr } from "../../../../dom/wbr";
 import type { CustomBattleEventProps } from "../../../scenes/td-scenes/battle/custom-battle-event";
+
+import { wbr } from "../../../../dom/wbr";
 import { activeLeftMessageWindowWithFace } from "../../active-message-window";
 import { scrollLeftMessages } from "../../scroll-messages";
 
@@ -8,9 +9,7 @@ import { scrollLeftMessages } from "../../scroll-messages";
  * @param props イベントプロパティ
  * @returns ストーリーが完了したら発火するPromise
  */
-export const completeAttackAndDefense = async (
-  props: CustomBattleEventProps,
-) => {
+export const completeAttackAndDefense = async (props: CustomBattleEventProps) => {
   activeLeftMessageWindowWithFace(props, "Tsubasa");
   await scrollLeftMessages(props, [
     ["ツバサ", `「これで${wbr}攻撃・防御${wbr}を一通り体験${wbr}したな`],
